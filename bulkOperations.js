@@ -1,0 +1,254 @@
+console.log("bulkOperations.js loaded");
+
+// Circuit breaker for handling repeated failures
+const circuitBreaker = {
+  failureThreshold: 5,
+  failureCount: 0,
+  resetTimeout: 5000,
+
+  async execute(operation) {
+    if (this.failureCount >= this.failureThreshold) {
+      console.log("Circuit breaker open, pausing operations for 5 seconds");
+      await window.TidyDom.delay(this.resetTimeout);
+      this.failureCount = 0;
+    }
+
+    try {
+      const result = await operation();
+      if (result) {
+        this.failureCount = 0;
+      } else {
+        this.failureCount++;
+      }
+      return result;
+    } catch (error) {
+      this.failureCount++;
+      throw error;
+    }
+  },
+};
+
+async function runWithRetry(checkbox, currentIndex, totalCount, successRate, menuMutex, maxRetries = 3) {
+  const adapter = window.TidySiteAdapter;
+  for (let attempt = 1; attempt <= maxRetries; attempt++) {
+    try {
+      const result = await adapter.performAction(checkbox, {
+        index: currentIndex,
+        totalCount,
+        successRate,
+        menuMutex,
+      });
+      if (result) return true;
+
+      if (attempt < maxRetries) {
+        const retryDelay = window.TidyDom.adaptiveDelay(100 * Math.pow(2, attempt - 1), totalCount, successRate);
+        console.log(`Retry ${attempt}/${maxRetries} for conversation ${currentIndex} in ${retryDelay}ms`);
+        await window.TidyDom.delay(retryDelay);
+      }
+    } catch (error) {
+      console.error(`Attempt ${attempt} failed for conversation ${currentIndex}:`, error);
+      if (attempt < maxRetries) {
+        const retryDelay = window.TidyDom.adaptiveDelay(200 * Math.pow(2, attempt - 1), totalCount, successRate);
+        await window.TidyDom.delay(retryDelay);
+      }
+    }
+  }
+  return false;
+}
+
+function getSelectedConversations() {
+  return [...document.querySelectorAll(`.${window.CHECKBOX_CLASS}:checked`)];
+}
+
+function removeAllCheckboxes() {
+  const allCheckboxes = document.querySelectorAll(`.${window.CHECKBOX_CLASS || "conversation-checkbox"}`);
+  allCheckboxes.forEach((checkbox) => checkbox.remove());
+}
+
+async function bulkRunConversations() {
+  const adapter = window.TidySiteAdapter;
+  if (!adapter) {
+    console.error("TidyGPT: no site adapter available, aborting bulk run");
+    return;
+  }
+
+  const selectedConversations = getSelectedConversations();
+
+  if (selectedConversations.length === 0) {
+    console.log("No conversations to process.");
+    removeAllCheckboxes();
+    return;
+  }
+
+  const total = selectedConversations.length;
+  console.log(`Starting bulk ${adapter.actionVerb} of ${total} conversations`);
+
+  showProgressIndicator(total, adapter);
+
+  let successCount = 0;
+  let errorCount = 0;
+  let processedCount = 0;
+  let currentSuccessRate = 1.0;
+
+  // Phase B (menu open -> click -> optional confirm) is serialized behind
+  // this mutex so only one site menu is ever open at once; Phase A (row
+  // lookup, hover) for the next `concurrencyPrefetch` items overlaps with
+  // whichever item currently holds the mutex.
+  const menuMutex = new window.TidySemaphore(1);
+  const concurrency = Math.max(1, Math.min(adapter.concurrencyPrefetch || 1, total));
+
+  let nextIndex = 0;
+
+  async function worker() {
+    while (nextIndex < total) {
+      const i = nextIndex++;
+      const checkbox = selectedConversations[i];
+      const currentIndex = i + 1;
+
+      try {
+        const result = await circuitBreaker.execute(() =>
+          runWithRetry(checkbox, currentIndex, total, currentSuccessRate, menuMutex)
+        );
+        if (result) {
+          successCount++;
+        } else {
+          errorCount++;
+        }
+      } catch (error) {
+        console.error(`Error processing conversation ${currentIndex}:`, error);
+        errorCount++;
+      }
+
+      processedCount++;
+      updateProgressIndicator(processedCount, total);
+      currentSuccessRate = successCount / processedCount;
+
+      // Allow the UI to breathe every 10 conversations for large operations
+      if (total > 20 && processedCount % 10 === 0 && processedCount < total) {
+        await new Promise((resolve) => setTimeout(resolve, 50));
+      }
+    }
+  }
+
+  await Promise.all(Array.from({ length: concurrency }, worker));
+
+  hideProgressIndicator();
+
+  console.log(
+    `Bulk ${adapter.actionVerb} completed. Success: ${successCount}, Errors: ${errorCount}, Success Rate: ${Math.round(currentSuccessRate * 100)}%`
+  );
+
+  showSummary(successCount, errorCount, total, adapter);
+}
+
+// One surface for the whole run: it opens as progress and resolves in place
+// into the result, rather than swapping a modal for a separate toast.
+const PROGRESS_ID = "tidy-run-panel";
+
+function ensureRunPanelStyles() {
+  if (document.getElementById("tidy-run-panel-styles")) return;
+  const style = document.createElement("style");
+  style.id = "tidy-run-panel-styles";
+  style.textContent = `
+    #${PROGRESS_ID} {
+      position: fixed;
+      left: 50%;
+      top: 50%;
+      transform: translate(-50%, -50%);
+      z-index: 2147483100;
+      width: min(330px, calc(100vw - 32px));
+      padding: 20px;
+      border-radius: 12px;
+      background: #17161a;
+      color: #f2f0ec;
+      border: 1px solid rgba(255,255,255,0.13);
+      box-shadow: 0 18px 52px rgba(0,0,0,0.45);
+      font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      animation: tidy-run-in 0.2s cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+    #${PROGRESS_ID} .tidy-run-figure {
+      font-size: 30px;
+      font-weight: 600;
+      letter-spacing: -0.035em;
+      font-variant-numeric: tabular-nums;
+      line-height: 1;
+    }
+    #${PROGRESS_ID} .tidy-run-caption {
+      margin-top: 8px;
+      font-size: 13px;
+      color: rgba(242,240,236,0.62);
+    }
+    #${PROGRESS_ID} .tidy-run-track {
+      margin-top: 16px;
+      height: 2px;
+      background: rgba(255,255,255,0.12);
+      overflow: hidden;
+    }
+    #${PROGRESS_ID} .tidy-run-fill {
+      height: 100%;
+      width: 0%;
+      background: #f2f0ec;
+      transition: width 0.24s ease;
+    }
+    #${PROGRESS_ID} .tidy-run-failed { color: #ff8b76; }
+    @keyframes tidy-run-in {
+      from { opacity: 0; transform: translate(-50%, calc(-50% + 8px)); }
+      to { opacity: 1; transform: translate(-50%, -50%); }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      #${PROGRESS_ID} { animation: none !important; }
+      #${PROGRESS_ID} .tidy-run-fill { transition: none !important; }
+    }
+  `;
+  document.head.appendChild(style);
+}
+
+function showProgressIndicator(totalCount, adapter) {
+  ensureRunPanelStyles();
+  hideProgressIndicator();
+
+  const panel = document.createElement("div");
+  panel.id = PROGRESS_ID;
+  panel.setAttribute("role", "status");
+  panel.setAttribute("aria-live", "polite");
+  panel.innerHTML = `
+    <div class="tidy-run-figure"><span id="tidy-run-done">0</span> / ${totalCount}</div>
+    <div class="tidy-run-caption">${adapter.actionVerbIng} your ${adapter.displayName} chats…</div>
+    <div class="tidy-run-track"><div class="tidy-run-fill" id="tidy-run-fill"></div></div>
+  `;
+  document.body.appendChild(panel);
+}
+
+function updateProgressIndicator(current, total) {
+  const done = document.getElementById("tidy-run-done");
+  const fill = document.getElementById("tidy-run-fill");
+  if (done) done.textContent = String(current);
+  if (fill) fill.style.width = `${Math.round((current / total) * 100)}%`;
+}
+
+function hideProgressIndicator() {
+  document.getElementById(PROGRESS_ID)?.remove();
+}
+
+// Resolves the same panel into its result state, then dismisses itself.
+function showSummary(successCount, errorCount, totalCount, adapter) {
+  const panel = document.getElementById(PROGRESS_ID);
+  if (!panel) return;
+
+  const past = `${adapter.actionVerbPast[0].toUpperCase()}${adapter.actionVerbPast.slice(1)}`;
+  const failedLine = errorCount
+    ? `<div class="tidy-run-caption tidy-run-failed">${errorCount} couldn’t be ${adapter.actionVerbPast} — try those again.</div>`
+    : "";
+
+  panel.innerHTML = `
+    <div class="tidy-run-figure">${successCount}</div>
+    <div class="tidy-run-caption">${past} in ${adapter.displayName}.</div>
+    ${failedLine}
+  `;
+
+  setTimeout(hideProgressIndicator, errorCount ? 6000 : 2600);
+}
+
+// Export for use in other modules
+window.bulkRunConversations = bulkRunConversations;
+window.removeAllCheckboxes = removeAllCheckboxes;

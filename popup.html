@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>TidyGPT — Bulk Delete &amp; Archive Chats</title>
+  <style>
+    /* ------------------------------------------------------------------
+       Monochrome, warm-neutral. Exactly one color in the whole interface
+       (--cut) and it is never decorative — it marks destructive actions
+       only. "On" reads as full-strength white, not as an accent hue.
+       ------------------------------------------------------------------ */
+    :root {
+      --void: #121110;
+      --raise: #1b1917;
+      --line: rgba(247, 243, 236, 0.11);
+      --line-soft: rgba(247, 243, 236, 0.06);
+      --paper: #f7f3ec;
+      --mid: rgba(247, 243, 236, 0.62);
+      --mute: rgba(247, 243, 236, 0.40);
+      --faint: rgba(247, 243, 236, 0.26);
+      --cut: #e0523c;
+
+      --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, sans-serif;
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      width: 318px;
+      background: var(--void);
+      color: var(--paper);
+      font-family: var(--sans);
+      font-size: 12.5px;
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+      text-rendering: optimizeLegibility;
+    }
+
+    .pad { padding: 15px 16px; }
+
+    /* --- Masthead ------------------------------------------------------ */
+    header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding-bottom: 14px;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .wordmark {
+      font-size: 14px;
+      font-weight: 640;
+      letter-spacing: -0.02em;
+    }
+
+    .switchgroup { display: flex; align-items: center; gap: 9px; }
+
+    .state {
+      font-size: 9.5px;
+      font-weight: 600;
+      letter-spacing: 0.13em;
+      text-transform: uppercase;
+      color: var(--faint);
+    }
+    .state[data-on="true"] { color: var(--paper); }
+
+    .switch { position: relative; width: 34px; height: 19px; flex-shrink: 0; }
+    .switch input {
+      position: absolute; inset: 0; width: 100%; height: 100%;
+      opacity: 0; margin: 0; cursor: pointer; z-index: 2;
+    }
+    .track {
+      position: absolute; inset: 0;
+      border-radius: 3px;
+      border: 1px solid var(--line);
+      background: transparent;
+      transition: background 0.18s ease, border-color 0.18s ease;
+    }
+    .knob {
+      position: absolute;
+      top: 4px; left: 4px;
+      width: 11px; height: 11px;
+      border-radius: 2px;
+      background: var(--faint);
+      transition: transform 0.18s ease, background 0.18s ease;
+    }
+    .switch input:checked ~ .track { border-color: var(--paper); }
+    .switch input:checked ~ .knob { transform: translateX(15px); background: var(--paper); }
+    .switch input:focus-visible ~ .track { outline: 1px solid var(--paper); outline-offset: 2px; }
+
+    /* --- Signature: what's on this page, as a sentence ----------------- */
+    .reading { padding: 20px 0 18px; border-bottom: 1px solid var(--line); }
+
+    .count {
+      font-size: 42px;
+      font-weight: 600;
+      letter-spacing: -0.04em;
+      line-height: 0.94;
+      font-variant-numeric: tabular-nums;
+      display: block;
+    }
+    .count[data-empty="true"] { color: var(--faint); }
+
+    .reading-line {
+      margin-top: 9px;
+      font-size: 12.5px;
+      color: var(--mid);
+    }
+    .reading-line b {
+      font-weight: 600;
+      color: var(--paper);
+    }
+    .reading-line b[data-destructive="true"] { color: var(--cut); }
+
+    .reading[data-unsupported="true"] .count { display: none; }
+
+    /* --- Supported sites (shown when we can't read the page) ----------- */
+    .sites { display: none; margin-top: 14px; }
+    .reading[data-unsupported="true"] .sites { display: block; }
+    .sites div {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 6px 0;
+      font-size: 12px;
+      color: var(--mid);
+      border-top: 1px solid var(--line-soft);
+    }
+    .sites div:first-child { border-top: 0; }
+    .sites span {
+      font-size: 9px;
+      font-weight: 600;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--faint);
+    }
+    .sites span[data-destructive="true"] { color: rgba(224, 82, 60, 0.8); }
+
+    /* --- Steps --------------------------------------------------------- */
+    .label {
+      font-size: 9.5px;
+      font-weight: 600;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--faint);
+      padding: 16px 0 10px;
+    }
+
+    ol { list-style: none; counter-reset: s; }
+    li {
+      counter-increment: s;
+      display: grid;
+      grid-template-columns: 16px 1fr;
+      gap: 10px;
+      padding: 4px 0;
+      color: var(--mid);
+      font-size: 12.5px;
+    }
+    li::before {
+      content: counter(s);
+      font-size: 10px;
+      font-variant-numeric: tabular-nums;
+      color: var(--faint);
+      padding-top: 1.5px;
+    }
+    li b { font-weight: 600; color: var(--paper); }
+
+    kbd {
+      font-family: inherit;
+      font-size: 10.5px;
+      font-weight: 500;
+      padding: 0.5px 4px;
+      border-radius: 3px;
+      border: 1px solid var(--line);
+      color: var(--paper);
+      white-space: nowrap;
+    }
+
+    /* --- Footer -------------------------------------------------------- */
+    footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-top: 16px;
+      padding-top: 12px;
+      border-top: 1px solid var(--line-soft);
+      font-size: 10px;
+      letter-spacing: 0.08em;
+      color: var(--faint);
+      font-variant-numeric: tabular-nums;
+    }
+    .review {
+      color: var(--mute);
+      text-decoration: none;
+      letter-spacing: 0.02em;
+      font-size: 11.5px;
+      border-bottom: 1px solid transparent;
+      padding-bottom: 1px;
+      transition: color 0.15s ease, border-color 0.15s ease;
+    }
+    .review:hover { color: var(--paper); border-bottom-color: var(--line); }
+    .review:focus-visible { outline: 1px solid var(--paper); outline-offset: 3px; }
+
+    @media (prefers-reduced-motion: reduce) {
+      * { transition: none !important; }
+    }
+  </style>
+</head>
+<body>
+  <div class="pad">
+    <header>
+      <div class="wordmark">TidyGPT</div>
+      <div class="switchgroup">
+        <span class="state" id="tidy-toggle-state">Off</span>
+        <div class="switch">
+          <input type="checkbox" id="tidy-toggle" aria-label="Enable TidyGPT">
+          <span class="track"></span>
+          <span class="knob"></span>
+        </div>
+      </div>
+    </header>
+
+    <div class="reading" id="tidy-reading" data-unsupported="true">
+      <span class="count" id="tidy-count">—</span>
+      <div class="reading-line" id="tidy-reading-line">Open ChatGPT, Claude, or Gemini to start.</div>
+      <div class="sites">
+        <div>ChatGPT<span>Archive</span></div>
+        <div>Claude<span data-destructive="true">Delete</span></div>
+        <div>Gemini<span data-destructive="true">Delete</span></div>
+      </div>
+    </div>
+
+    <div class="label">How to use</div>
+    <ol>
+      <li><span>Find the TidyGPT card in the sidebar</span></li>
+      <li><span>Click <b>Select</b> to add checkboxes</span></li>
+      <li><span>Click chats, or <kbd>Shift</kbd>-click for a range</span></li>
+      <li><span>Run the action and confirm</span></li>
+    </ol>
+
+    <footer>
+      <span id="tidy-version"></span>
+      <a href="#" class="review" id="review-button">Leave a review</a>
+    </footer>
+  </div>
+
+  <script src="popup.js"></script>
+</body>
+</html>

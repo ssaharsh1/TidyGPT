@@ -1,0 +1,234 @@
+console.log("addCheckboxes.js loaded");
+
+function tidyCheckboxClass() {
+  return window.CHECKBOX_CLASS || "conversation-checkbox";
+}
+
+function tidyClickIsOnOurCheckbox(target) {
+  if (!target || target.nodeType !== Node.ELEMENT_NODE) return false;
+  const cbClass = tidyCheckboxClass();
+  const input = target.closest?.(`input[type="checkbox"].${cbClass}`);
+  return !!input;
+}
+
+// Cache for conversation elements
+let conversationCache = null;
+let conversationCacheTime = 0;
+const CONVERSATION_CACHE_DURATION = 2000; // 2 second cache
+
+// Batch processing for better performance
+const BATCH_SIZE = 10;
+const BATCH_DELAY = 5; // 5ms between batches
+
+// Create a new checkbox element with specific styles
+function createCheckbox(index) {
+  const checkbox = document.createElement("input");
+  checkbox.type = "checkbox";
+  checkbox.className = tidyCheckboxClass();
+  checkbox.dataset.index = index;
+  checkbox.style.cssText = `
+    margin-right: 8px;
+    margin-left: 4px;
+    position: relative;
+    top: 1px;
+    flex-shrink: 0;
+    z-index: 5;
+    pointer-events: auto;
+  `;
+  checkbox.addEventListener("click", handleCheckboxClick);
+  return checkbox;
+}
+
+function handleCheckboxClick(event) {
+  event.stopPropagation(); // Prevent parent click handler from running
+  // Allow normal toggle
+  if (window.shiftPressed && window.lastCheckedCheckbox) {
+    checkPreviousCheckboxes(event.target);
+  }
+  window.lastCheckedCheckbox = event.target;
+}
+
+function toggleCheckboxInConversation(conversation, event) {
+  event.preventDefault();
+  event.stopPropagation();
+
+  const checkbox = conversation.querySelector(`.${tidyCheckboxClass()}`);
+  if (checkbox) {
+    checkbox.checked = !checkbox.checked;
+    checkPreviousCheckboxes(checkbox);
+    if (checkbox.checked) {
+      window.lastCheckedCheckbox = checkbox;
+    }
+  }
+}
+
+function checkPreviousCheckboxes(clickedCheckbox) {
+  if (window.shiftPressed && window.lastCheckedCheckbox) {
+    const allCheckboxes = Array.from(
+      document.querySelectorAll(`.${tidyCheckboxClass()}`)
+    );
+    const start = allCheckboxes.indexOf(window.lastCheckedCheckbox);
+    const end = allCheckboxes.indexOf(clickedCheckbox);
+
+    const [lower, upper] = start < end ? [start, end] : [end, start];
+
+    for (let i = lower; i <= upper; i++) {
+      allCheckboxes[i].checked = true;
+    }
+  }
+}
+
+function addShiftKeyEventListeners() {
+  console.log("Adding Shift key event listeners...");
+  
+  // Use passive listeners for better performance
+  document.addEventListener("keydown", (event) => {
+    if (event.key === "Shift") {
+      console.log("Shift key pressed");
+      window.shiftPressed = true;
+    }
+  }, { passive: true });
+
+  document.addEventListener("keyup", (event) => {
+    if (event.key === "Shift") {
+      console.log("Shift key released");
+      window.shiftPressed = false;
+    }
+  }, { passive: true });
+}
+
+// Optimized conversation query with caching
+function getCachedConversations() {
+  const now = Date.now();
+  if (conversationCache && now - conversationCacheTime < CONVERSATION_CACHE_DURATION) {
+    return conversationCache;
+  }
+  
+  const history =
+    typeof window.findHistoryContainer === "function"
+      ? window.findHistoryContainer()
+      : document.querySelector(window.Selectors.HISTORY);
+  if (history) {
+    conversationCache = history.querySelectorAll(window.Selectors.CONVERSATION_SELECTOR);
+    conversationCacheTime = now;
+    return conversationCache;
+  }
+  return [];
+}
+
+// Clear cache when needed
+function clearConversationCache() {
+  conversationCache = null;
+  conversationCacheTime = 0;
+}
+
+// Process conversations in batches for better performance
+async function processConversationBatch(conversations, startIndex, endIndex) {
+  const fragment = document.createDocumentFragment();
+  const processedConversations = [];
+  
+  for (let i = startIndex; i < endIndex && i < conversations.length; i++) {
+    const conversation = conversations[i];
+    const processed = processSingleConversation(conversation, i);
+    if (processed) {
+      processedConversations.push(processed);
+    }
+  }
+  
+  // Apply all changes at once using document fragment
+  if (fragment.children.length > 0) {
+    conversations[0].parentNode.appendChild(fragment);
+  }
+  
+  return processedConversations;
+}
+
+// Process a single conversation with optimized DOM manipulation
+function processSingleConversation(conversation, index) {
+  let existingCheckbox = conversation.querySelector(`.${tidyCheckboxClass()}`);
+
+  // If checkbox already exists, get its checked state and remove it
+  let isChecked = existingCheckbox ? existingCheckbox.checked : false;
+  if (existingCheckbox) {
+    existingCheckbox.remove();
+  }
+
+  // Create a new flexbox container
+  const flexContainer = document.createElement("div");
+  flexContainer.style.cssText = `
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    width: 100%;
+    padding: 0;
+    min-height: 32px;
+  `;
+
+  // Create new checkbox and add to flexContainer
+  const checkbox = createCheckbox(index);
+  checkbox.checked = isChecked;
+  flexContainer.appendChild(checkbox);
+
+  // Move all existing content to flexContainer efficiently
+  const children = Array.from(conversation.children);
+  children.forEach(child => flexContainer.appendChild(child));
+
+  // Add flexContainer to conversation
+  conversation.appendChild(flexContainer);
+
+  // Do not set pointer-events: none on the row <a> — it blocks checkbox hits in newer ChatGPT layouts.
+  // Navigation is blocked in toggleCheckboxInConversation via preventDefault when toggling from the row.
+
+  // Add click event (capture) so we run before React and can skip only our checkbox reliably.
+  const clickHandler = (event) => {
+    if (tidyClickIsOnOurCheckbox(event.target)) {
+      return;
+    }
+    toggleCheckboxInConversation(conversation, event);
+  };
+
+  conversation.addEventListener("click", clickHandler, { passive: false, capture: true });
+  conversation.style.cursor = "pointer";
+  
+  return { conversation, flexContainer, clickHandler };
+}
+
+// 添加复选框到每个对话 - optimized version
+async function addCheckboxes() {
+  if (window.TidySiteAdapter?.isActivePage && !window.TidySiteAdapter.isActivePage()) {
+    console.log("TidyGPT: not on an active page for this site, skipping checkbox injection");
+    return;
+  }
+
+  console.log("Adding checkboxes to conversations...", window.Selectors);
+
+  // Use cached conversations for better performance
+  const conversations = getCachedConversations();
+  
+  if (conversations.length === 0) {
+    console.log("No conversations found");
+    return;
+  }
+  
+  console.log(`Processing ${conversations.length} conversations in batches of ${BATCH_SIZE}`);
+  
+  // Process conversations in batches
+  for (let i = 0; i < conversations.length; i += BATCH_SIZE) {
+    const endIndex = Math.min(i + BATCH_SIZE, conversations.length);
+    
+    // Process batch
+    await processConversationBatch(conversations, i, endIndex);
+    
+    // Small delay between batches to prevent UI blocking
+    if (endIndex < conversations.length) {
+      await new Promise(resolve => setTimeout(resolve, BATCH_DELAY));
+    }
+  }
+  
+  addShiftKeyEventListeners();
+  console.log("Finished adding checkboxes to all conversations");
+}
+
+// Export functions for use in other modules
+window.addCheckboxes = addCheckboxes;
+window.clearConversationCache = clearConversationCache;

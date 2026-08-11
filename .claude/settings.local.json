@@ -1,0 +1,16 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(cat ~/.claude/plans/i-want-to-make-partitioned-hippo.md)",
+      "mcp__claude-in-chrome__tabs_context_mcp",
+      "Bash(node --check embeddedUI.js)",
+      "Bash(node --check globals.js)",
+      "Bash(node --check bulkOperations.js)",
+      "Bash(node --check addCheckboxes.js)",
+      "Bash(node --check utils.js)",
+      "mcp__claude-in-chrome__navigate",
+      "mcp__claude-in-chrome__computer",
+      "mcp__claude-in-chrome__tabs_create_mcp"
+    ]
+  }
+}

@@ -1,0 +1,73 @@
+{
+  "manifest_version": 3,
+  "name": "Bulk Delete & Archive Chats — ChatGPT, Claude, Gemini",
+  "version": "2.0.0",
+  "description": "Delete multiple Claude/Gemini chats and archive ChatGPT conversations in bulk. Select many, clean up fast. Works with chat.openai.com, chatgpt.com, claude.ai, gemini.google.com.",
+  "icons": {
+    "16": "TidyGPT-icon.png",
+    "32": "TidyGPT-icon.png",
+    "48": "TidyGPT-icon.png",
+    "128": "TidyGPT-icon.png"
+  },
+  "action": {
+    "default_icon": "TidyGPT-icon.png",
+    "default_title": "TidyGPT - Bulk Delete & Archive Chats",
+    "default_popup": "popup.html"
+  },
+  "permissions": ["storage", "tabs"],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "content_scripts": [
+    {
+      "matches": ["*://chat.openai.com/*", "*://chatgpt.com/*"],
+      "js": [
+        "sites/chatgpt.js",
+        "globals.js",
+        "utils.js",
+        "addCheckboxes.js",
+        "bulkOperations.js",
+        "embeddedUI.js"
+      ],
+      "run_at": "document_idle",
+      "all_frames": false
+    },
+    {
+      "matches": ["*://claude.ai/*"],
+      "js": [
+        "sites/claude.js",
+        "globals.js",
+        "utils.js",
+        "addCheckboxes.js",
+        "bulkOperations.js",
+        "embeddedUI.js"
+      ],
+      "run_at": "document_idle",
+      "all_frames": false
+    },
+    {
+      "matches": ["*://gemini.google.com/*"],
+      "js": [
+        "sites/gemini.js",
+        "globals.js",
+        "utils.js",
+        "addCheckboxes.js",
+        "bulkOperations.js",
+        "embeddedUI.js"
+      ],
+      "run_at": "document_idle",
+      "all_frames": false
+    }
+  ],
+  "web_accessible_resources": [
+    {
+      "resources": ["TidyGPT-icon.png"],
+      "matches": [
+        "*://chat.openai.com/*",
+        "*://chatgpt.com/*",
+        "*://claude.ai/*",
+        "*://gemini.google.com/*"
+      ]
+    }
+  ]
+}
