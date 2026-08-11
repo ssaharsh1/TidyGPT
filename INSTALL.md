@@ -51,7 +51,6 @@ Chrome Web Store:
 - `brand/render-icons.py` — regenerates `icons/` from that SVG (`python3 brand/render-icons.py`)
 - `brand/tidygpt-icon-1024.png` — high-res master for store listings
 - `brand/legacy-icon-1024.png` — the pre-2.0 icon, kept for reference
-- `assets/` — screenshots used by the README
 
 ## Usage
 

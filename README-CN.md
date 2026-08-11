@@ -2,16 +2,6 @@
 
 `TidyGPT` 是一个 Chrome 扩展程序，用于批量清理 **ChatGPT**、**Claude**、**Gemini** 三个平台上的对话记录。在 ChatGPT 上执行归档（可恢复），在 Claude 和 Gemini 上执行删除（不可恢复）——所有操作都通过每个网站自身真实的界面按钮完成，不依赖任何逆向工程的内部接口。
 
-# 截图
-
-<table>
-  <tr>
-    <td><img src="./assets/1.jpg" alt="图片1" style="max-width: 100%;"></td>
-    <td><img src="./assets/2.jpg" alt="图片2" style="max-width: 100%;"></td>
-    <td><img src="./assets/3.jpg" alt="图片3" style="max-width: 100%;"></td>
-  </tr>
-</table>
-
 # 使用说明
 
 1. 在 `chrome://extensions/` 中开启开发者模式，点击"加载已解压的扩展程序"，选择本项目文件夹。
