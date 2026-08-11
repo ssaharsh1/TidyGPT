@@ -119,7 +119,10 @@ async function bulkRunConversations() {
   let nextIndex = 0;
 
   async function worker() {
-    while (nextIndex < total) {
+    // Checked only between items, not mid-sequence: aborting a click
+    // sequence partway (menu open, confirm pending) would leave the site's
+    // own UI in a state we didn't put it in and can't clean up.
+    while (nextIndex < total && !cancelRequested) {
       const i = nextIndex++;
       const checkbox = selectedConversations[i];
       const currentIndex = i + 1;
@@ -151,17 +154,23 @@ async function bulkRunConversations() {
 
   await Promise.all(Array.from({ length: concurrency }, worker));
 
+  const wasCancelled = cancelRequested;
   console.log(
-    `Bulk ${adapter.actionVerb} completed. Success: ${successCount}, Errors: ${errorCount}, Success Rate: ${Math.round(currentSuccessRate * 100)}%`
+    `Bulk ${adapter.actionVerb} ${wasCancelled ? "stopped" : "completed"}. Success: ${successCount}, Errors: ${errorCount}, Success Rate: ${Math.round(currentSuccessRate * 100)}%`
   );
 
-  showSummary(successCount, errorCount, total, adapter);
+  showSummary(successCount, errorCount, total, adapter, wasCancelled);
 }
 
 // One surface for the whole run: it opens as progress and resolves in place
 // into the result, rather than swapping a modal for a separate toast.
 const PROGRESS_ID = "tidy-run-panel";
 const BACKDROP_ID = "tidy-run-backdrop";
+
+// Set by the Stop button, read by the worker loop between items. The panel
+// blocks the page for the duration of a run — for a destructive, unattended
+// batch that can run for minutes, that has to come with a way out.
+let cancelRequested = false;
 
 function ensureRunPanelStyles() {
   if (document.getElementById("tidy-run-panel-styles")) return;
@@ -214,6 +223,21 @@ function ensureRunPanelStyles() {
       transition: width 0.24s ease;
     }
     #${PROGRESS_ID} .tidy-run-failed { color: #ff8b76; }
+    #${PROGRESS_ID} .tidy-run-cancel {
+      margin-top: 16px;
+      width: 100%;
+      padding: 8px 0;
+      border-radius: 8px;
+      border: 1px solid rgba(255,255,255,0.16);
+      background: transparent;
+      color: rgba(242,240,236,0.7);
+      font: inherit;
+      font-size: 12.5px;
+      cursor: pointer;
+      transition: background 0.14s ease, color 0.14s ease;
+    }
+    #${PROGRESS_ID} .tidy-run-cancel:hover { background: rgba(255,255,255,0.08); color: #f2f0ec; }
+    #${PROGRESS_ID} .tidy-run-cancel:disabled { opacity: 0.5; cursor: default; }
     @keyframes tidy-run-in {
       from { opacity: 0; transform: translateY(8px); }
       to { opacity: 1; transform: translateY(0); }
@@ -231,6 +255,7 @@ function ensureRunPanelStyles() {
 }
 
 function showProgressIndicator(totalCount, adapter) {
+  cancelRequested = false;
   ensureRunPanelStyles();
   hideProgressIndicator();
 
@@ -243,11 +268,23 @@ function showProgressIndicator(totalCount, adapter) {
   panel.setAttribute("aria-live", "polite");
   panel.innerHTML = `
     <div class="tidy-run-figure"><span id="tidy-run-done">0</span> / ${totalCount}</div>
-    <div class="tidy-run-caption">${adapter.actionVerbIng} your ${adapter.displayName} chats…</div>
+    <div class="tidy-run-caption" id="tidy-run-caption">${adapter.actionVerbIng} your ${adapter.displayName} chats…</div>
     <div class="tidy-run-track"><div class="tidy-run-fill" id="tidy-run-fill"></div></div>
+    <button type="button" class="tidy-run-cancel" id="tidy-run-cancel">Stop</button>
   `;
   backdrop.appendChild(panel);
   document.body.appendChild(backdrop);
+
+  panel.querySelector("#tidy-run-cancel").addEventListener("click", () => {
+    cancelRequested = true;
+    const btn = panel.querySelector("#tidy-run-cancel");
+    if (btn) {
+      btn.disabled = true;
+      btn.textContent = "Stopping…";
+    }
+    const caption = panel.querySelector("#tidy-run-caption");
+    if (caption) caption.textContent = "Finishing the current chat, then stopping…";
+  });
 }
 
 function updateProgressIndicator(current, total) {
@@ -263,7 +300,7 @@ function hideProgressIndicator() {
 }
 
 // Resolves the same panel into its result state, then dismisses itself.
-function showSummary(successCount, errorCount, totalCount, adapter) {
+function showSummary(successCount, errorCount, totalCount, adapter, wasCancelled) {
   // Resolve the running panel in place. If something removed it mid-run,
   // rebuild it rather than finishing with no feedback at all.
   ensureRunPanelStyles();
@@ -281,17 +318,24 @@ function showSummary(successCount, errorCount, totalCount, adapter) {
   // Reads as one sentence with the figure above it — "12 / chats deleted in
   // Claude." — matching the confirmation dialog's phrasing.
   const noun = successCount === 1 ? "chat" : "chats";
+  const skipped = totalCount - successCount - errorCount;
+
   const failedLine = errorCount
     ? `<div class="tidy-run-caption tidy-run-failed">${errorCount} couldn’t be ${adapter.actionVerbPast}. Select those again to retry.</div>`
     : "";
+  const stoppedLine =
+    wasCancelled && skipped > 0
+      ? `<div class="tidy-run-caption">Stopped — ${skipped} left untouched. Select them again to finish.</div>`
+      : "";
 
   panel.innerHTML = `
     <div class="tidy-run-figure">${successCount}</div>
     <div class="tidy-run-caption">${noun} ${adapter.actionVerbPast} in ${adapter.displayName}.</div>
     ${failedLine}
+    ${stoppedLine}
   `;
 
-  setTimeout(hideProgressIndicator, errorCount ? 6000 : 2200);
+  setTimeout(hideProgressIndicator, errorCount || (wasCancelled && skipped > 0) ? 6000 : 2200);
 }
 
 // Export for use in other modules

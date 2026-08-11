@@ -19,6 +19,30 @@ if (window.tidyGPTInitialized) {
   // every remaining item in the batch.
   let runInProgress = false;
 
+  // A toggle or SPA navigation that arrives mid-run is deferred rather than
+  // dropped: applying it immediately would tear down checkboxes the run is
+  // still iterating, but discarding it left the popup's stored state and
+  // the card visibly disagreeing until the page was reloaded, or a
+  // navigation mid-run leaving the card mounted against a page structure
+  // that no longer existed. runFinishedHook() reconciles whichever one — or
+  // both — arrived, once it's safe to act on them.
+  let pendingToggle = null;
+  let pendingReinit = false;
+
+  function runFinishedHook() {
+    if (pendingToggle !== null) {
+      const enabled = pendingToggle;
+      pendingToggle = null;
+      pendingReinit = false; // toggling supersedes a plain re-init
+      toggleButtonVisibility(enabled);
+      return;
+    }
+    if (pendingReinit) {
+      pendingReinit = false;
+      initializeEmbeddedUI();
+    }
+  }
+
   // Cache for frequently used selectors and elements
   const elementCache = new Map();
   const EMBEDDED_CACHE_DURATION = 1000; // 1 second cache
@@ -280,6 +304,15 @@ if (window.tidyGPTInitialized) {
       color: #f2f0ec;
       border-color: rgba(255,255,255,0.13);
       box-shadow: 0 8px 26px rgba(0,0,0,0.34);
+    }
+
+    /* A run's own backdrop already blocks the page, but the trigger stays
+       reachable by keyboard — this marks it inert rather than leaving Enter
+       produce a silent no-op. */
+    #tidy-gpt-sidebar-buttons[data-tidy-running="true"] .tidy-gpt-shell,
+    #tidy-gpt-button-container[data-tidy-running="true"] .tidy-gpt-shell {
+      opacity: 0.55;
+      pointer-events: none;
     }
 
     #tidy-gpt-sidebar-buttons .tidy-gpt-row,
@@ -682,9 +715,11 @@ if (window.tidyGPTInitialized) {
       const confirmed = await showTidyConfirmDialog(selectedCount);
       if (!confirmed) return;
 
+      const trigger = buttonContainer.querySelector("#tidy-gpt-trigger");
       try {
         runInProgress = true;
         buttonContainer.dataset.tidyRunning = "true";
+        trigger?.setAttribute("aria-busy", "true");
         actionButton.setAttribute("aria-busy", "true");
         actionText.textContent = `${a.actionVerbIng}…`;
 
@@ -696,8 +731,10 @@ if (window.tidyGPTInitialized) {
       } finally {
         runInProgress = false;
         delete buttonContainer.dataset.tidyRunning;
+        trigger?.removeAttribute("aria-busy");
         actionButton.removeAttribute("aria-busy");
         renderIdleLabel();
+        runFinishedHook();
       }
     });
 
@@ -971,24 +1008,35 @@ if (window.tidyGPTInitialized) {
 
   function startSelectionWatch() {
     if (selectionWatchHandler) return;
-    selectionWatchHandler = () => {
+    const refresh = () => {
       // setTimeout rather than rAF: this must still run in a throttled tab,
       // and it only needs to land after the row's own click handlers.
       setTimeout(refreshSelectionUi, 0);
     };
+    const onKeyup = (e) => {
+      // Scoped to Shift: it's the only key a selection click depends on
+      // (range-select), and a range is already fully applied by the time
+      // the originating click's own handler returns, so this key handler
+      // isn't strictly load-bearing for correctness either — but keeping
+      // it scoped means selecting text or typing in a chat's composer
+      // while selection mode is open doesn't trigger a full recount, which
+      // an unscoped listener did on every keystroke.
+      if (e.key === "Shift") refresh();
+    };
+    selectionWatchHandler = { click: refresh, keyup: onKeyup };
     // Capture phase is required, not incidental: the row and checkbox
     // handlers both call stopPropagation(), so a bubble-phase listener here
     // would never see a selection click and the count would only move when
     // the user clicked somewhere else entirely. Capture runs before them,
     // and the deferred read above still lands after they have toggled.
-    document.addEventListener("click", selectionWatchHandler, true);
-    document.addEventListener("keyup", selectionWatchHandler, true);
+    document.addEventListener("click", selectionWatchHandler.click, true);
+    document.addEventListener("keyup", selectionWatchHandler.keyup, true);
   }
 
   function stopSelectionWatch() {
     if (!selectionWatchHandler) return;
-    document.removeEventListener("click", selectionWatchHandler, true);
-    document.removeEventListener("keyup", selectionWatchHandler, true);
+    document.removeEventListener("click", selectionWatchHandler.click, true);
+    document.removeEventListener("keyup", selectionWatchHandler.keyup, true);
     selectionWatchHandler = null;
   }
 
@@ -1050,7 +1098,8 @@ if (window.tidyGPTInitialized) {
   // Function to toggle panel visibility
   function toggleButtonVisibility(enabled) {
     if (runInProgress) {
-      console.log("TidyGPT: ignoring toggle while a run is in progress");
+      console.log("TidyGPT: deferring toggle until the run in progress finishes");
+      pendingToggle = enabled;
       return;
     }
     embeddedUIEnabled = enabled;
@@ -1072,7 +1121,10 @@ if (window.tidyGPTInitialized) {
   // Function to initialize the embedded UI system with performance optimizations
   function initializeEmbeddedUI() {
     console.log("Initializing embedded UI...");
-    if (runInProgress) return;
+    if (runInProgress) {
+      pendingReinit = true;
+      return;
+    }
 
     if (!isActivePage()) {
       removeTidyPanelDom();
