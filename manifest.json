@@ -2,7 +2,7 @@
   "manifest_version": 3,
   "name": "Bulk Delete & Archive Chats — ChatGPT, Claude, Gemini",
   "version": "2.0.0",
-  "description": "Delete multiple Claude/Gemini chats and archive ChatGPT conversations in bulk. Select many, clean up fast. Works with chat.openai.com, chatgpt.com, claude.ai, gemini.google.com.",
+  "description": "Delete multiple Claude/Gemini chats and archive ChatGPT conversations in bulk. Select many, clean up fast.",
   "icons": {
     "16": "icons/icon16.png",
     "32": "icons/icon32.png",
