@@ -682,7 +682,7 @@ if (window.tidyGPTInitialized) {
 
         await window.bulkRunConversations();
 
-        window.removeAllCheckboxes();
+        window.tidyRemoveAllCheckboxes();
         hideActionButtons(buttonContainer);
         stopDynamicCheckboxObserver();
         setTimeout(() => cleanupDuplicateButtons(), 400);
@@ -772,7 +772,7 @@ if (window.tidyGPTInitialized) {
     const debouncedClickHandler = debounce(() => {
       if (selectionIsOpen()) {
         hideActionButtons(buttonContainer);
-        window.removeAllCheckboxes();
+        window.tidyRemoveAllCheckboxes();
         hideTidyInstructions();
         stopDynamicCheckboxObserver();
         setTimeout(() => aggressiveCheckboxCleanup(), 80);
@@ -982,9 +982,10 @@ if (window.tidyGPTInitialized) {
       clearMountAttempts();
       stopSidebarMountObserver();
       removeTidyPanelDom();
-      window.removeAllCheckboxes?.();
+      window.tidyRemoveAllCheckboxes();
       hideTidyInstructions();
       stopDynamicCheckboxObserver();
+      stopSelectionWatch();
     }
   }
 
@@ -1009,7 +1010,6 @@ if (window.tidyGPTInitialized) {
     setInterval(() => {
       clearElementCache();
       if (typeof clearConversationCache === "function") clearConversationCache();
-      if (typeof clearUserInfoCache === "function") clearUserInfoCache();
     }, 60000);
 
     console.log("Embedded UI initialization complete");
@@ -1069,78 +1069,17 @@ if (window.tidyGPTInitialized) {
     if (instructions) instructions.remove();
   }
 
-  // Optimized function to remove all tidy checkboxes
-  function removeAllTidyCheckboxes() {
-    const allCheckboxes = document.querySelectorAll(`.${window.CHECKBOX_CLASS || "conversation-checkbox"}`);
-
-    allCheckboxes.forEach((checkbox) => {
-      try {
-        const flexContainer = checkbox.parentElement;
-        if (flexContainer && flexContainer.style.display === "flex") {
-          const conversation = flexContainer.parentElement;
-          if (conversation) {
-            while (flexContainer.firstChild) {
-              conversation.appendChild(flexContainer.firstChild);
-            }
-            flexContainer.remove();
-          }
-        } else {
-          checkbox.remove();
-        }
-      } catch (error) {
-        console.error("Error removing checkbox:", error);
-        if (checkbox.parentElement) {
-          checkbox.parentElement.removeChild(checkbox);
-        }
-      }
-    });
-
-    // Re-enable conversation links
-    document.querySelectorAll("a").forEach((link) => {
-      link.style.pointerEvents = "auto";
-    });
-
-    clearElementCache();
-    if (typeof clearConversationCache === "function") clearConversationCache();
-  }
-  window.removeAllTidyCheckboxes = removeAllTidyCheckboxes;
-
-  // Optimized aggressive checkbox cleanup
+  // Both teardown paths now delegate to the single implementation in
+  // utils.js, which unwraps rows by their marker class. The two bespoke
+  // copies that used to live here disagreed with each other: one removed
+  // checkboxes without unwrapping, which made the other's unwrap guard
+  // ("does this container hold a checkbox?") permanently false.
   function aggressiveCheckboxCleanup() {
-    const conversationSelector = window.Selectors.CONVERSATION_SELECTOR;
-    const allPossibleSelectors = [
-      ".conversation-checkbox",
-      'input[style*="position: absolute"]',
-      'input[style*="z-index"]',
-    ];
-
-    allPossibleSelectors.forEach((selector) => {
-      document.querySelectorAll(selector).forEach((element) => {
-        try {
-          element.remove();
-        } catch (error) {
-          console.error("Error in aggressive removal:", error);
-          if (element.parentElement) element.parentElement.removeChild(element);
-        }
-      });
-    });
-
-    document.querySelectorAll(conversationSelector).forEach((conversation) => {
+    window.tidyRemoveAllCheckboxes();
+    document.querySelectorAll(window.Selectors.CONVERSATION_SELECTOR).forEach((conversation) => {
       conversation.style.pointerEvents = "auto";
-      const flexContainers = conversation.querySelectorAll('div[style*="display: flex"]');
-      flexContainers.forEach((container) => {
-        if (container.children.length >= 1 && container.querySelector('input[type="checkbox"]')) {
-          while (container.firstChild) {
-            conversation.appendChild(container.firstChild);
-          }
-          container.remove();
-        }
-      });
     });
-
     clearElementCache();
-    if (typeof clearConversationCache === "function") clearConversationCache();
-    if (typeof clearUserInfoCache === "function") clearUserInfoCache();
   }
 
   // Optimized cleanup duplicate buttons
@@ -1194,7 +1133,13 @@ if (window.tidyGPTInitialized) {
   // Optimized function to process new conversations
   function processNewConversations() {
     const conversationSelector = window.Selectors.CONVERSATION_SELECTOR;
-    const allConversations = document.querySelectorAll(conversationSelector);
+    // Scope to the chat list, matching addCheckboxes(). A document-wide
+    // query also picks up other lists of the same links — on
+    // claude.ai/recents the sidebar and the table both match, which would
+    // give one conversation two checkboxes and inflate the count.
+    const root = window.findHistoryContainer?.() || null;
+    if (!root) return;
+    const allConversations = root.querySelectorAll(conversationSelector);
 
     allConversations.forEach((conversation) => {
       const existingCheckbox = conversation.querySelector(`.${window.CHECKBOX_CLASS || "conversation-checkbox"}`);
@@ -1244,36 +1189,31 @@ if (window.tidyGPTInitialized) {
         window.lastCheckedCheckbox = clickedCheckbox;
       });
 
-      const flexContainer = document.createElement("div");
-      flexContainer.style.cssText = `
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      width: 100%;
-      padding: 0;
-      min-height: 32px;
-    `;
-
-      flexContainer.appendChild(checkbox);
-
-      const children = Array.from(conversation.children);
-      children.forEach((child) => flexContainer.appendChild(child));
-
-      conversation.appendChild(flexContainer);
+      // Reuse an existing wrapper rather than nesting a second one inside it.
+      let flexContainer = conversation.querySelector(`:scope > .${window.CHECKBOX_WRAP_CLASS}`);
+      if (flexContainer) {
+        flexContainer.insertBefore(checkbox, flexContainer.firstChild);
+      } else {
+        flexContainer = window.tidyWrapRow(conversation, checkbox);
+      }
 
       const clickIsCheckbox = (target) => !!(target && target.closest && target.closest(`input[type="checkbox"].${cbClass}`));
 
-      // Add click event (capture): avoid pointer-events:none on the row so
-      // the checkbox stays clickable.
-      conversation.addEventListener(
-        "click",
-        (event) => {
-          if (clickIsCheckbox(event.target)) return;
-          event.preventDefault();
-          event.stopPropagation();
+      // Bound once and left in place, so it has to stand down when selection
+      // mode is off — otherwise its preventDefault() would keep swallowing
+      // clicks and the chat link would never navigate again.
+      if (conversation.dataset.tidyBound !== "1") {
+        conversation.dataset.tidyBound = "1";
+        conversation.addEventListener(
+          "click",
+          (event) => {
+            if (clickIsCheckbox(event.target)) return;
 
-          const rowCheckbox = conversation.querySelector(`input.${cbClass}`);
-          if (rowCheckbox) {
+            const rowCheckbox = conversation.querySelector(`input.${cbClass}`);
+            if (!rowCheckbox) return; // not selecting — let the click through
+
+            event.preventDefault();
+            event.stopPropagation();
             rowCheckbox.checked = !rowCheckbox.checked;
 
             if (window.shiftPressed && window.lastCheckedCheckbox) {
@@ -1289,10 +1229,10 @@ if (window.tidyGPTInitialized) {
             if (rowCheckbox.checked) {
               window.lastCheckedCheckbox = rowCheckbox;
             }
-          }
-        },
-        { passive: false, capture: true }
-      );
+          },
+          { passive: false, capture: true }
+        );
+      }
 
       conversation.style.cursor = "pointer";
     } catch (error) {

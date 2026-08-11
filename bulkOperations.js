@@ -1,16 +1,28 @@
 console.log("bulkOperations.js loaded");
 
-// Circuit breaker for handling repeated failures
+// Circuit breaker for handling repeated failures.
+//
+// The pause is held as a shared promise that every worker awaits, rather
+// than as a counter each worker checks alone. With bounded concurrency the
+// latter did nothing useful: one worker would sleep and reset the counter
+// while its peers kept hammering a page that was clearly failing.
 const circuitBreaker = {
   failureThreshold: 5,
   failureCount: 0,
   resetTimeout: 5000,
+  pause: null,
 
   async execute(operation) {
+    // Wait out a pause another worker already opened.
+    while (this.pause) await this.pause;
+
     if (this.failureCount >= this.failureThreshold) {
       console.log("Circuit breaker open, pausing operations for 5 seconds");
-      await window.TidyDom.delay(this.resetTimeout);
-      this.failureCount = 0;
+      this.pause = window.TidyDom.delay(this.resetTimeout).then(() => {
+        this.failureCount = 0;
+        this.pause = null;
+      });
+      await this.pause;
     }
 
     try {
@@ -25,6 +37,11 @@ const circuitBreaker = {
       this.failureCount++;
       throw error;
     }
+  },
+
+  reset() {
+    this.failureCount = 0;
+    this.pause = null;
   },
 };
 
@@ -60,9 +77,10 @@ function getSelectedConversations() {
   return [...document.querySelectorAll(`.${window.CHECKBOX_CLASS}:checked`)];
 }
 
+// Kept as a named export for callers; the implementation lives in utils.js
+// so wrapping and unwrapping can never drift apart again.
 function removeAllCheckboxes() {
-  const allCheckboxes = document.querySelectorAll(`.${window.CHECKBOX_CLASS || "conversation-checkbox"}`);
-  allCheckboxes.forEach((checkbox) => checkbox.remove());
+  window.tidyRemoveAllCheckboxes();
 }
 
 async function bulkRunConversations() {
@@ -83,6 +101,7 @@ async function bulkRunConversations() {
   const total = selectedConversations.length;
   console.log(`Starting bulk ${adapter.actionVerb} of ${total} conversations`);
 
+  circuitBreaker.reset();
   showProgressIndicator(total, adapter);
 
   let successCount = 0;
@@ -131,8 +150,6 @@ async function bulkRunConversations() {
   }
 
   await Promise.all(Array.from({ length: concurrency }, worker));
-
-  hideProgressIndicator();
 
   console.log(
     `Bulk ${adapter.actionVerb} completed. Success: ${successCount}, Errors: ${errorCount}, Success Rate: ${Math.round(currentSuccessRate * 100)}%`
@@ -232,8 +249,16 @@ function hideProgressIndicator() {
 
 // Resolves the same panel into its result state, then dismisses itself.
 function showSummary(successCount, errorCount, totalCount, adapter) {
-  const panel = document.getElementById(PROGRESS_ID);
-  if (!panel) return;
+  // Resolve the running panel in place. If something removed it mid-run,
+  // rebuild it rather than finishing with no feedback at all.
+  ensureRunPanelStyles();
+  let panel = document.getElementById(PROGRESS_ID);
+  if (!panel) {
+    panel = document.createElement("div");
+    panel.id = PROGRESS_ID;
+    panel.setAttribute("role", "status");
+    document.body.appendChild(panel);
+  }
 
   const past = `${adapter.actionVerbPast[0].toUpperCase()}${adapter.actionVerbPast.slice(1)}`;
   const failedLine = errorCount

@@ -7,6 +7,9 @@ if (typeof window.globalsLoaded === "undefined") {
   window.shiftPressed = false;
   window.lastCheckedCheckbox = null;
   window.CHECKBOX_CLASS = CHECKBOX_CLASS;
+  // Marks the flex wrapper we insert around a row's original content, so
+  // teardown can find it by identity instead of sniffing inline styles.
+  window.CHECKBOX_WRAP_CLASS = "tidy-gpt-rowwrap";
 
   // Each site's own sites/<site>.js script (loaded earlier in the
   // manifest's content_scripts list for that origin) defines

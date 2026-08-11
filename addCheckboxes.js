@@ -143,54 +143,52 @@ async function processConversationBatch(conversations, startIndex, endIndex) {
   return processedConversations;
 }
 
-// Process a single conversation with optimized DOM manipulation
+// Binds the row-click handler exactly once per row. The handler stays bound
+// for the life of the row, so it must stand down when selection mode is off
+// — otherwise its preventDefault() would keep swallowing clicks and the
+// chat link would stop navigating for the rest of the page's life.
+function bindRowClickOnce(conversation) {
+  if (conversation.dataset.tidyBound === "1") return;
+  conversation.dataset.tidyBound = "1";
+
+  // Capture phase, so we run before the site's own React handlers.
+  conversation.addEventListener(
+    "click",
+    (event) => {
+      if (tidyClickIsOnOurCheckbox(event.target)) return;
+      // No checkbox in the row means we are not selecting — let it through.
+      if (!conversation.querySelector(`.${tidyCheckboxClass()}`)) return;
+      toggleCheckboxInConversation(conversation, event);
+    },
+    { passive: false, capture: true }
+  );
+}
+
+// Process a single conversation with optimized DOM manipulation. Idempotent:
+// re-running on an already-wrapped row reuses its wrapper instead of nesting
+// a second one inside it.
 function processSingleConversation(conversation, index) {
-  let existingCheckbox = conversation.querySelector(`.${tidyCheckboxClass()}`);
+  const existingCheckbox = conversation.querySelector(`.${tidyCheckboxClass()}`);
+  const isChecked = existingCheckbox ? existingCheckbox.checked : false;
+  if (existingCheckbox) existingCheckbox.remove();
 
-  // If checkbox already exists, get its checked state and remove it
-  let isChecked = existingCheckbox ? existingCheckbox.checked : false;
-  if (existingCheckbox) {
-    existingCheckbox.remove();
-  }
-
-  // Create a new flexbox container
-  const flexContainer = document.createElement("div");
-  flexContainer.style.cssText = `
-    display: flex;
-    align-items: center;
-    gap: 10px;
-    width: 100%;
-    padding: 0;
-    min-height: 32px;
-  `;
-
-  // Create new checkbox and add to flexContainer
   const checkbox = createCheckbox(index);
   checkbox.checked = isChecked;
-  flexContainer.appendChild(checkbox);
 
-  // Move all existing content to flexContainer efficiently
-  const children = Array.from(conversation.children);
-  children.forEach(child => flexContainer.appendChild(child));
-
-  // Add flexContainer to conversation
-  conversation.appendChild(flexContainer);
+  let wrapper = conversation.querySelector(`:scope > .${window.CHECKBOX_WRAP_CLASS}`);
+  if (wrapper) {
+    wrapper.insertBefore(checkbox, wrapper.firstChild);
+  } else {
+    // Shared wrapper helper, so creation and teardown agree on what a
+    // wrapped row looks like (see tidyRemoveAllCheckboxes in utils.js).
+    wrapper = window.tidyWrapRow(conversation, checkbox);
+  }
 
   // Do not set pointer-events: none on the row <a> — it blocks checkbox hits in newer ChatGPT layouts.
-  // Navigation is blocked in toggleCheckboxInConversation via preventDefault when toggling from the row.
-
-  // Add click event (capture) so we run before React and can skip only our checkbox reliably.
-  const clickHandler = (event) => {
-    if (tidyClickIsOnOurCheckbox(event.target)) {
-      return;
-    }
-    toggleCheckboxInConversation(conversation, event);
-  };
-
-  conversation.addEventListener("click", clickHandler, { passive: false, capture: true });
+  bindRowClickOnce(conversation);
   conversation.style.cursor = "pointer";
-  
-  return { conversation, flexContainer, clickHandler };
+
+  return { conversation, flexContainer: wrapper };
 }
 
 // 添加复选框到每个对话 - optimized version

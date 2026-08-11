@@ -1,40 +1,3 @@
-// Cache for user info to reduce API calls
-let userInfoCache = null;
-let userInfoCacheTime = 0;
-const USER_INFO_CACHE_DURATION = 300000; // 5 minutes cache
-
-// Define getUserInfo function with caching
-function getUserInfo() {
-  return new Promise((resolve, reject) => {
-    const now = Date.now();
-    
-    // Check cache first
-    if (userInfoCache && now - userInfoCacheTime < USER_INFO_CACHE_DURATION) {
-      resolve(userInfoCache);
-      return;
-    }
-    
-    chrome.runtime.sendMessage({ action: "getUserInfo" }, (response) => {
-      if (chrome.runtime.lastError) {
-        reject(chrome.runtime.lastError);
-      } else if (response.error) {
-        reject(new Error(response.error));
-      } else {
-        // Cache the user info
-        userInfoCache = response.userInfo;
-        userInfoCacheTime = now;
-        resolve(response.userInfo);
-      }
-    });
-  });
-}
-
-// Clear user info cache when needed
-function clearUserInfoCache() {
-  userInfoCache = null;
-  userInfoCacheTime = 0;
-}
-
 // Bounded-concurrency gate used by bulkOperations.js to overlap row prep
 // (Phase A) while serializing the actual menu-open/click/confirm sequence
 // (Phase B) so only one site menu is ever open at a time.
@@ -129,10 +92,59 @@ function tidyAdaptiveDelay(baseDelay, batchSize, successRate) {
   return Math.round(baseDelay * multiplier);
 }
 
+// Wraps a conversation row's original content alongside our checkbox. The
+// wrapper is tagged so teardown can find it by identity — earlier versions
+// sniffed for `div[style*="display: flex"]` containing a checkbox, which
+// silently stopped matching as soon as the checkbox had been removed first.
+function tidyWrapRow(conversation, checkbox) {
+  const wrapper = document.createElement("div");
+  wrapper.className = window.CHECKBOX_WRAP_CLASS;
+  wrapper.style.cssText = `
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    width: 100%;
+    padding: 0;
+    min-height: 32px;
+  `;
+  wrapper.appendChild(checkbox);
+  Array.from(conversation.children).forEach((child) => wrapper.appendChild(child));
+  conversation.appendChild(wrapper);
+  return wrapper;
+}
+
+// The single teardown path: unwraps every row we touched and drops our
+// checkboxes. Safe to call repeatedly, and safe to call on rows that were
+// never wrapped.
+function tidyRemoveAllCheckboxes() {
+  const wrapClass = window.CHECKBOX_WRAP_CLASS;
+  const cbClass = window.CHECKBOX_CLASS || "conversation-checkbox";
+
+  document.querySelectorAll(`.${wrapClass}`).forEach((wrapper) => {
+    const row = wrapper.parentElement;
+    try {
+      wrapper.querySelectorAll(`.${cbClass}`).forEach((cb) => cb.remove());
+      if (row) {
+        while (wrapper.firstChild) row.appendChild(wrapper.firstChild);
+      }
+      wrapper.remove();
+    } catch (error) {
+      console.error("TidyGPT: could not unwrap a row:", error);
+    }
+  });
+
+  // Any checkbox whose wrapper is already gone (or that predates the
+  // wrapper marker) still needs clearing.
+  document.querySelectorAll(`.${cbClass}`).forEach((cb) => cb.remove());
+
+  window.lastCheckedCheckbox = null;
+  if (typeof window.clearConversationCache === "function") window.clearConversationCache();
+}
+
 // Export functions for use in other modules
-window.getUserInfo = getUserInfo;
-window.clearUserInfoCache = clearUserInfoCache;
 window.TidySemaphore = TidySemaphore;
+window.tidyWrapRow = tidyWrapRow;
+window.tidyRemoveAllCheckboxes = tidyRemoveAllCheckboxes;
 window.TidyDom = {
   delay: tidyDelay,
   waitForElement: tidyWaitForElement,
