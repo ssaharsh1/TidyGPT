@@ -42,7 +42,16 @@ The extension requests two permissions: **storage** (to remember whether TidyGPT
 - `globals.js` — shared state and adapter dispatcher
 - `utils.js` — utility functions
 - `background.js` — background service worker
-- `TidyGPT-icon.png` — extension icon
+- `icons/icon{16,32,48,128}.png` — extension icons, one PNG per size
+
+Not part of the packaged extension — omit these from the zip you upload to the
+Chrome Web Store:
+
+- `brand/tidygpt-icon.svg` — the icon artwork, and the source of truth for it
+- `brand/render-icons.py` — regenerates `icons/` from that SVG (`python3 brand/render-icons.py`)
+- `brand/tidygpt-icon-1024.png` — high-res master for store listings
+- `brand/legacy-icon-1024.png` — the pre-2.0 icon, kept for reference
+- `assets/` — screenshots used by the README
 
 ## Usage
 
