@@ -161,18 +161,24 @@ async function bulkRunConversations() {
 // One surface for the whole run: it opens as progress and resolves in place
 // into the result, rather than swapping a modal for a separate toast.
 const PROGRESS_ID = "tidy-run-panel";
+const BACKDROP_ID = "tidy-run-backdrop";
 
 function ensureRunPanelStyles() {
   if (document.getElementById("tidy-run-panel-styles")) return;
   const style = document.createElement("style");
   style.id = "tidy-run-panel-styles";
   style.textContent = `
-    #${PROGRESS_ID} {
+    #${BACKDROP_ID} {
       position: fixed;
-      left: 50%;
-      top: 50%;
-      transform: translate(-50%, -50%);
+      inset: 0;
       z-index: 2147483100;
+      background: rgba(0, 0, 0, 0.5);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      animation: tidy-run-fade 0.15s ease both;
+    }
+    #${PROGRESS_ID} {
       width: min(330px, calc(100vw - 32px));
       padding: 20px;
       border-radius: 12px;
@@ -209,11 +215,15 @@ function ensureRunPanelStyles() {
     }
     #${PROGRESS_ID} .tidy-run-failed { color: #ff8b76; }
     @keyframes tidy-run-in {
-      from { opacity: 0; transform: translate(-50%, calc(-50% + 8px)); }
-      to { opacity: 1; transform: translate(-50%, -50%); }
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes tidy-run-fade {
+      from { opacity: 0; }
+      to { opacity: 1; }
     }
     @media (prefers-reduced-motion: reduce) {
-      #${PROGRESS_ID} { animation: none !important; }
+      #${PROGRESS_ID}, #${BACKDROP_ID} { animation: none !important; }
       #${PROGRESS_ID} .tidy-run-fill { transition: none !important; }
     }
   `;
@@ -224,6 +234,9 @@ function showProgressIndicator(totalCount, adapter) {
   ensureRunPanelStyles();
   hideProgressIndicator();
 
+  const backdrop = document.createElement("div");
+  backdrop.id = BACKDROP_ID;
+
   const panel = document.createElement("div");
   panel.id = PROGRESS_ID;
   panel.setAttribute("role", "status");
@@ -233,7 +246,8 @@ function showProgressIndicator(totalCount, adapter) {
     <div class="tidy-run-caption">${adapter.actionVerbIng} your ${adapter.displayName} chats…</div>
     <div class="tidy-run-track"><div class="tidy-run-fill" id="tidy-run-fill"></div></div>
   `;
-  document.body.appendChild(panel);
+  backdrop.appendChild(panel);
+  document.body.appendChild(backdrop);
 }
 
 function updateProgressIndicator(current, total) {
@@ -244,6 +258,7 @@ function updateProgressIndicator(current, total) {
 }
 
 function hideProgressIndicator() {
+  document.getElementById(BACKDROP_ID)?.remove();
   document.getElementById(PROGRESS_ID)?.remove();
 }
 
@@ -254,24 +269,29 @@ function showSummary(successCount, errorCount, totalCount, adapter) {
   ensureRunPanelStyles();
   let panel = document.getElementById(PROGRESS_ID);
   if (!panel) {
+    const backdrop = document.createElement("div");
+    backdrop.id = BACKDROP_ID;
     panel = document.createElement("div");
     panel.id = PROGRESS_ID;
     panel.setAttribute("role", "status");
-    document.body.appendChild(panel);
+    backdrop.appendChild(panel);
+    document.body.appendChild(backdrop);
   }
 
-  const past = `${adapter.actionVerbPast[0].toUpperCase()}${adapter.actionVerbPast.slice(1)}`;
+  // Reads as one sentence with the figure above it — "12 / chats deleted in
+  // Claude." — matching the confirmation dialog's phrasing.
+  const noun = successCount === 1 ? "chat" : "chats";
   const failedLine = errorCount
-    ? `<div class="tidy-run-caption tidy-run-failed">${errorCount} couldn’t be ${adapter.actionVerbPast} — try those again.</div>`
+    ? `<div class="tidy-run-caption tidy-run-failed">${errorCount} couldn’t be ${adapter.actionVerbPast}. Select those again to retry.</div>`
     : "";
 
   panel.innerHTML = `
     <div class="tidy-run-figure">${successCount}</div>
-    <div class="tidy-run-caption">${past} in ${adapter.displayName}.</div>
+    <div class="tidy-run-caption">${noun} ${adapter.actionVerbPast} in ${adapter.displayName}.</div>
     ${failedLine}
   `;
 
-  setTimeout(hideProgressIndicator, errorCount ? 6000 : 2600);
+  setTimeout(hideProgressIndicator, errorCount ? 6000 : 2200);
 }
 
 // Export for use in other modules

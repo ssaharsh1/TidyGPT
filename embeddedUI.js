@@ -13,6 +13,12 @@ if (window.tidyGPTInitialized) {
   // Global variable to track the dynamic checkbox observer
   let dynamicCheckboxObserver = null;
 
+  // True while a bulk run is executing. The run iterates over checkbox
+  // elements captured up front, so anything that detaches them mid-flight
+  // (Done, Escape, the popup toggle, an SPA re-init) would silently break
+  // every remaining item in the batch.
+  let runInProgress = false;
+
   // Cache for frequently used selectors and elements
   const elementCache = new Map();
   const EMBEDDED_CACHE_DURATION = 1000; // 1 second cache
@@ -677,18 +683,19 @@ if (window.tidyGPTInitialized) {
       if (!confirmed) return;
 
       try {
+        runInProgress = true;
+        buttonContainer.dataset.tidyRunning = "true";
         actionButton.setAttribute("aria-busy", "true");
         actionText.textContent = `${a.actionVerbIng}…`;
 
         await window.bulkRunConversations();
 
-        window.tidyRemoveAllCheckboxes();
-        hideActionButtons(buttonContainer);
-        stopDynamicCheckboxObserver();
-        setTimeout(() => cleanupDuplicateButtons(), 400);
+        exitSelectionMode(buttonContainer);
       } catch (error) {
         console.error(`Error during ${a.actionVerb}:`, error);
       } finally {
+        runInProgress = false;
+        delete buttonContainer.dataset.tidyRunning;
         actionButton.removeAttribute("aria-busy");
         renderIdleLabel();
       }
@@ -769,41 +776,81 @@ if (window.tidyGPTInitialized) {
       return ex?.getAttribute("data-tidy-open") === "true";
     };
 
-    const debouncedClickHandler = debounce(() => {
+    // Acts on the leading edge: a click must register immediately. The
+    // previous trailing debounce delayed every toggle by 120ms, so the
+    // button felt dead, and a quick double-click collapsed into a single
+    // toggle. The guard below still swallows accidental repeat-fires.
+    let busyUntil = 0;
+
+    const toggleSelection = () => {
+      if (runInProgress) return; // never tear down mid-run
+      const now = Date.now();
+      if (now < busyUntil) return;
+      busyUntil = now + 250;
+
       if (selectionIsOpen()) {
-        hideActionButtons(buttonContainer);
-        window.tidyRemoveAllCheckboxes();
-        hideTidyInstructions();
-        stopDynamicCheckboxObserver();
-        setTimeout(() => aggressiveCheckboxCleanup(), 80);
+        exitSelectionMode(buttonContainer);
         return;
       }
 
       showActionButtons(buttonContainer);
 
       if (typeof window.addCheckboxes === "function") {
-        void window.addCheckboxes();
+        void window.addCheckboxes().then(refreshSelectionUi);
       } else {
         console.error("addCheckboxes function not found");
         return;
       }
 
       maybeShowFirstRunHint();
-    }, 120);
+    };
 
     trigger.addEventListener("click", (e) => {
       e.preventDefault();
       e.stopPropagation();
-      debouncedClickHandler();
+      toggleSelection();
     });
 
     trigger.addEventListener("keydown", (e) => {
       if (e.key === "Enter" || e.key === " ") {
         e.preventDefault();
-        debouncedClickHandler();
+        toggleSelection();
       }
     });
   }
+
+  // Single exit path, so Done, Escape, and teardown all leave the same state.
+  function exitSelectionMode(buttonContainer) {
+    const container =
+      buttonContainer ||
+      document.getElementById("tidy-gpt-sidebar-buttons") ||
+      document.getElementById("tidy-gpt-button-container");
+    if (container) hideActionButtons(container);
+    window.tidyRemoveAllCheckboxes();
+    hideTidyInstructions();
+    stopDynamicCheckboxObserver();
+    stopSelectionWatch();
+    // Clears the trigger's tally, which would otherwise keep displaying the
+    // count from the selection that was just acted on.
+    refreshSelectionUi();
+  }
+
+  function selectionModeActive() {
+    return !!document.querySelector('.tidy-gpt-expand[data-tidy-open="true"]');
+  }
+
+  // Escape is the conventional way out of a selection mode, and without it
+  // the only exit is finding the card again.
+  document.addEventListener(
+    "keydown",
+    (e) => {
+      if (e.key !== "Escape" || runInProgress) return;
+      if (document.getElementById("tidy-gpt-confirm-backdrop")) return; // dialog owns Escape
+      if (!selectionModeActive()) return;
+      exitSelectionMode(null);
+    },
+    true
+  );
 
   // Function to add the Tidy panel (sidebar-mounted, or fixed fallback)
   function mountSidebarPanel(sidebarRoot, anchor) {
@@ -863,11 +910,29 @@ if (window.tidyGPTInitialized) {
         existingFixedContainer.remove();
       }
       mountSidebarPanel(sidebarRoot, anchor);
+      restoreSelectionStateIfNeeded();
       return;
     }
 
     if (existingFixedContainer) return; // Already showing the fallback; keep retrying for a sidebar via the observer.
     mountFixedPanel();
+    restoreSelectionStateIfNeeded();
+  }
+
+  // A host sidebar that re-renders can take our card with it while the
+  // checkboxes we injected are still sitting on the rows. Remounting into a
+  // default, collapsed state would leave the page showing checkboxes that
+  // the card claims not to have — so adopt the existing selection instead.
+  function restoreSelectionStateIfNeeded() {
+    const stillSelecting = document.querySelector(`.${window.CHECKBOX_CLASS || "conversation-checkbox"}`);
+    if (!stillSelecting) return;
+
+    const container =
+      document.getElementById("tidy-gpt-sidebar-buttons") || document.getElementById("tidy-gpt-button-container");
+    if (!container) return;
+
+    showActionButtons(container);
+    refreshSelectionUi();
   }
 
   // Expand action row smoothly (reserved slot + max-height) to avoid layout snapping
@@ -882,10 +947,14 @@ if (window.tidyGPTInitialized) {
       slot.appendChild(tidyBuildActionRow(buttonContainer));
     }
 
-    requestAnimationFrame(() => {
-      expand.setAttribute("data-tidy-open", "true");
-      tidySetTriggerState(buttonContainer, true);
-    });
+    // Set state synchronously. This used to run inside requestAnimationFrame,
+    // which never fires in a hidden or throttled tab — leaving the card stuck
+    // showing "Select" with a collapsed, invisible action row while the
+    // checkboxes were already on the page, and leaving every later click on
+    // the wrong branch of the toggle. Only the CSS transition needs a frame;
+    // the state does not.
+    expand.setAttribute("data-tidy-open", "true");
+    tidySetTriggerState(buttonContainer, true);
 
     startSelectionWatch();
     startDynamicCheckboxObserver();
@@ -903,16 +972,23 @@ if (window.tidyGPTInitialized) {
   function startSelectionWatch() {
     if (selectionWatchHandler) return;
     selectionWatchHandler = () => {
-      requestAnimationFrame(refreshSelectionUi);
+      // setTimeout rather than rAF: this must still run in a throttled tab,
+      // and it only needs to land after the row's own click handlers.
+      setTimeout(refreshSelectionUi, 0);
     };
-    document.addEventListener("click", selectionWatchHandler, false);
-    document.addEventListener("keyup", selectionWatchHandler, false);
+    // Capture phase is required, not incidental: the row and checkbox
+    // handlers both call stopPropagation(), so a bubble-phase listener here
+    // would never see a selection click and the count would only move when
+    // the user clicked somewhere else entirely. Capture runs before them,
+    // and the deferred read above still lands after they have toggled.
+    document.addEventListener("click", selectionWatchHandler, true);
+    document.addEventListener("keyup", selectionWatchHandler, true);
   }
 
   function stopSelectionWatch() {
     if (!selectionWatchHandler) return;
-    document.removeEventListener("click", selectionWatchHandler, false);
-    document.removeEventListener("keyup", selectionWatchHandler, false);
+    document.removeEventListener("click", selectionWatchHandler, true);
+    document.removeEventListener("keyup", selectionWatchHandler, true);
     selectionWatchHandler = null;
   }
 
@@ -973,6 +1049,10 @@ if (window.tidyGPTInitialized) {
 
   // Function to toggle panel visibility
   function toggleButtonVisibility(enabled) {
+    if (runInProgress) {
+      console.log("TidyGPT: ignoring toggle while a run is in progress");
+      return;
+    }
     embeddedUIEnabled = enabled;
 
     if (enabled) {
@@ -992,6 +1072,7 @@ if (window.tidyGPTInitialized) {
   // Function to initialize the embedded UI system with performance optimizations
   function initializeEmbeddedUI() {
     console.log("Initializing embedded UI...");
+    if (runInProgress) return;
 
     if (!isActivePage()) {
       removeTidyPanelDom();
@@ -1084,13 +1165,21 @@ if (window.tidyGPTInitialized) {
 
   // Optimized cleanup duplicate buttons
   function cleanupDuplicateButtons() {
-    ["#tidy-gpt-button-container", "#tidy-gpt-sidebar-buttons"].forEach((selector) => {
-      document.querySelectorAll(selector).forEach((el) => el.remove());
+    ["#tidy-gpt-sidebar-buttons", "#tidy-gpt-button-container"].forEach((selector) => {
+      const found = document.querySelectorAll(selector);
+      // Keep the first, drop any strays. Removing all of them and
+      // rebuilding made the card blink out and back after every run.
+      for (let i = 1; i < found.length; i++) found[i].remove();
     });
 
-    setTimeout(() => {
+    // A sidebar mount always wins over the floating fallback.
+    if (document.getElementById("tidy-gpt-sidebar-buttons")) {
+      document.getElementById("tidy-gpt-button-container")?.remove();
+    }
+
+    if (!document.getElementById("tidy-gpt-sidebar-buttons") && !document.getElementById("tidy-gpt-button-container")) {
       addTidyPanel();
-    }, 100);
+    }
   }
 
   // Dynamic checkbox observer: watches for newly-rendered conversation rows
@@ -1118,7 +1207,10 @@ if (window.tidyGPTInitialized) {
       });
 
       if (shouldProcess) {
-        setTimeout(() => processNewConversations(), 100);
+        setTimeout(() => {
+          processNewConversations();
+          refreshSelectionUi();
+        }, 100);
       }
     });
 
