@@ -19,7 +19,7 @@
     "default_title": "TidyGPT - Bulk Delete & Archive Chats",
     "default_popup": "popup.html"
   },
-  "permissions": ["storage", "tabs"],
+  "permissions": ["storage"],
   "background": {
     "service_worker": "background.js"
   },

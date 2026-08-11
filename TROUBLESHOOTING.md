@@ -64,12 +64,9 @@ If you're still experiencing issues:
 - `globals.js` / `utils.js` — shared state and helpers
 
 ### Permissions
-The extension requests two permissions:
+The extension requests one permission: **storage** — it remembers whether TidyGPT is enabled, and whether you've seen the first-run hint.
 
-- **storage** — remembers whether TidyGPT is enabled, and whether you've seen the first-run hint.
-- **tabs** — lets the popup reach the supported tabs it needs to: applying the enable/disable toggle without a refresh, and asking the current tab how many chats are in view.
-
-It does not request `host_permissions`, `scripting`, or `activeTab` — all site interaction happens through the content scripts declared in `manifest.json` for chat.openai.com, chatgpt.com, claude.ai, and gemini.google.com.
+It does not request `tabs`, `host_permissions`, `scripting`, or `activeTab`. The popup can still message tabs and read their URL on chat.openai.com, chatgpt.com, claude.ai, and gemini.google.com without requesting `tabs`, because Chrome grants that implicitly for any origin already declared in `content_scripts` — which is where all the actual site interaction happens.
 
 ### Browser Compatibility
 - Chrome 88+

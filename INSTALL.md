@@ -30,7 +30,7 @@
 - Check that the extension is enabled in Chrome extensions and in the TidyGPT popup toggle
 
 ### Permission Issues
-The extension requests two permissions: **storage** (to remember whether TidyGPT is turned on) and **tabs** (so the popup can apply the on/off toggle to open tabs without a refresh, and read how many chats are in view on the current one). It does not request access to your browsing history or any API beyond the sites listed in `manifest.json`.
+The extension requests one permission: **storage**, to remember whether TidyGPT is turned on. It does not request `tabs` or access to your browsing history — the popup's on/off toggle and live count work through the host access Chrome already grants for the sites listed in `manifest.json`.
 
 ## Files Included
 
