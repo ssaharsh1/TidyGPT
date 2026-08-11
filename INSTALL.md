@@ -47,10 +47,9 @@ The extension requests one permission: **storage**, to remember whether TidyGPT 
 Not part of the packaged extension — omit these from the zip you upload to the
 Chrome Web Store:
 
-- `brand/tidygpt-icon.svg` — the icon artwork, and the source of truth for it
-- `brand/render-icons.py` — regenerates `icons/` from that SVG (`python3 brand/render-icons.py`)
-- `brand/tidygpt-icon-1024.png` — high-res master for store listings
-- `brand/legacy-icon-1024.png` — the pre-2.0 icon, kept for reference
+- `brand/icon-source.png` — the icon artwork (128px), source of truth for `icons/`
+- `brand/render-icons.py` — regenerates `icons/` from that source (`python3 brand/render-icons.py`)
+- `brand/legacy-icon-1024.png` — an earlier icon, kept for reference
 
 ## Usage
 
