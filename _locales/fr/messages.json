@@ -1,0 +1,341 @@
+{
+  "lang": {
+    "message": "fr"
+  },
+  "extName": {
+    "message": "Supprimer et archiver des chats en masse — ChatGPT, Claude, Gemini"
+  },
+  "extDescription": {
+    "message": "Nettoyez ChatGPT, Claude et Gemini : filtrez par date ou mot-clé, sauvegardez, puis supprimez ou archivez en masse. Sans compte."
+  },
+  "cleanUp": {
+    "message": "Faire le tri"
+  },
+  "title": {
+    "message": "Faire le tri dans $1"
+  },
+  "close": {
+    "message": "Fermer"
+  },
+  "viewActive": {
+    "message": "Chats"
+  },
+  "viewArchived": {
+    "message": "Archivés"
+  },
+  "loading": {
+    "message": "Chargement de vos chats"
+  },
+  "loadingCount_one": {
+    "message": "$1 chat pour l’instant"
+  },
+  "loadingCount_other": {
+    "message": "$1 chats pour l’instant"
+  },
+  "waiting": {
+    "message": "$1 demande une courte pause. Reprise dans $2 s."
+  },
+  "cutoffLabel": {
+    "message": "Afficher les chats utilisés pour la dernière fois avant"
+  },
+  "cutoffAll": {
+    "message": "Tous les chats, sans limite de date"
+  },
+  "cutoffBefore": {
+    "message": "Dernière utilisation avant $1"
+  },
+  "shown_one": {
+    "message": "$1 chat"
+  },
+  "shown_other": {
+    "message": "$1 chats"
+  },
+  "search": {
+    "message": "Rechercher dans les titres"
+  },
+  "keepSpecial": {
+    "message": "Garder les favoris et les chats de projets"
+  },
+  "selectAll_one": {
+    "message": "Sélectionner $1 chat"
+  },
+  "selectAll_other": {
+    "message": "Sélectionner les $1 chats"
+  },
+  "clearSelection": {
+    "message": "Tout désélectionner"
+  },
+  "selectMonth": {
+    "message": "Tout sélectionner : $1"
+  },
+  "undated": {
+    "message": "Sans date"
+  },
+  "untitled": {
+    "message": "Chat sans titre"
+  },
+  "open": {
+    "message": "Ouvrir dans un nouvel onglet : $1"
+  },
+  "keep": {
+    "message": "Garder"
+  },
+  "kept": {
+    "message": "Protégé"
+  },
+  "keepHint": {
+    "message": "Protéger ce chat des actions groupées"
+  },
+  "unkeepHint": {
+    "message": "Ne plus protéger ce chat"
+  },
+  "starred": {
+    "message": "Favori"
+  },
+  "project": {
+    "message": "En projet"
+  },
+  "selected_one": {
+    "message": "$1 sélectionné"
+  },
+  "selected_other": {
+    "message": "$1 sélectionnés"
+  },
+  "selectedNone": {
+    "message": "Aucune sélection"
+  },
+  "hiddenByFilter": {
+    "message": "$1 hors de la liste"
+  },
+  "showSelected": {
+    "message": "Voir la sélection"
+  },
+  "showAll": {
+    "message": "Voir tous les chats"
+  },
+  "delete": {
+    "message": "Supprimer"
+  },
+  "archive": {
+    "message": "Archiver"
+  },
+  "unarchive": {
+    "message": "Désarchiver"
+  },
+  "deleteN": {
+    "message": "Supprimer ($1)"
+  },
+  "archiveN": {
+    "message": "Archiver ($1)"
+  },
+  "unarchiveN": {
+    "message": "Désarchiver ($1)"
+  },
+  "emptyActive": {
+    "message": "Aucun chat ici. $1 est déjà en ordre."
+  },
+  "emptyArchived": {
+    "message": "Aucun chat archivé."
+  },
+  "noMatches": {
+    "message": "Aucun chat ne correspond. Essayez une date plus récente ou un autre mot."
+  },
+  "confirmDelete_one": {
+    "message": "Supprimer $1 chat ?"
+  },
+  "confirmDelete_other": {
+    "message": "Supprimer $1 chats ?"
+  },
+  "confirmArchive_one": {
+    "message": "Archiver $1 chat ?"
+  },
+  "confirmArchive_other": {
+    "message": "Archiver $1 chats ?"
+  },
+  "confirmUnarchive_one": {
+    "message": "Désarchiver $1 chat ?"
+  },
+  "confirmUnarchive_other": {
+    "message": "Désarchiver $1 chats ?"
+  },
+  "warnDelete": {
+    "message": "Cette action est irréversible."
+  },
+  "warnArchive": {
+    "message": "Ils quittent la barre latérale mais restent dans $1. Vous pourrez les récupérer depuis l’onglet Archivés."
+  },
+  "warnUnarchive": {
+    "message": "Ils reviennent dans votre liste de chats."
+  },
+  "backupFirst": {
+    "message": "Enregistrer d’abord une sauvegarde sur cet ordinateur"
+  },
+  "backupHint": {
+    "message": "Un ZIP avec tous les messages en texte lisible. Rien n’est envoyé en ligne."
+  },
+  "backUp_one": {
+    "message": "Sauvegarder $1 chat"
+  },
+  "backUp_other": {
+    "message": "Sauvegarder $1 chats"
+  },
+  "back": {
+    "message": "Retour"
+  },
+  "cancel": {
+    "message": "Annuler"
+  },
+  "backingUp": {
+    "message": "Sauvegarde en cours"
+  },
+  "backupDone_one": {
+    "message": "$1 chat sauvegardé"
+  },
+  "backupDone_other": {
+    "message": "$1 chats sauvegardés"
+  },
+  "backupCheck": {
+    "message": "Vérifiez que $1 se trouve dans vos téléchargements avant de supprimer quoi que ce soit."
+  },
+  "backupMissed_one": {
+    "message": "$1 chat n’a pas pu être sauvegardé en entier. Il sera donc conservé."
+  },
+  "backupMissed_other": {
+    "message": "$1 chats n’ont pas pu être sauvegardés en entier. Ils seront donc conservés."
+  },
+  "backupNone": {
+    "message": "Aucun chat n’a pu être sauvegardé. Rien n’a donc été supprimé."
+  },
+  "deleting": {
+    "message": "Suppression en cours"
+  },
+  "archiving": {
+    "message": "Archivage en cours"
+  },
+  "unarchiving": {
+    "message": "Désarchivage en cours"
+  },
+  "progress": {
+    "message": "$1 sur $2"
+  },
+  "verifying": {
+    "message": "Vérification : $1 a-t-il appliqué chaque modification ?"
+  },
+  "clicking": {
+    "message": "Fin du traitement avec les menus de $1. Gardez cet onglet ouvert."
+  },
+  "stop": {
+    "message": "Arrêter"
+  },
+  "stopping": {
+    "message": "Arrêt après les chats en cours"
+  },
+  "doneDelete_one": {
+    "message": "$1 chat supprimé"
+  },
+  "doneDelete_other": {
+    "message": "$1 chats supprimés"
+  },
+  "doneArchive_one": {
+    "message": "$1 chat archivé"
+  },
+  "doneArchive_other": {
+    "message": "$1 chats archivés"
+  },
+  "doneUnarchive_one": {
+    "message": "$1 chat désarchivé"
+  },
+  "doneUnarchive_other": {
+    "message": "$1 chats désarchivés"
+  },
+  "leftSkipped_one": {
+    "message": "$1 chat laissé intact."
+  },
+  "leftSkipped_other": {
+    "message": "$1 chats laissés intacts."
+  },
+  "leftUnknown_one": {
+    "message": "$1 chat n’a pas pu être vérifié. Actualisez la page pour voir s’il a disparu."
+  },
+  "leftUnknown_other": {
+    "message": "$1 chats n’ont pas pu être vérifiés. Actualisez la page pour voir s’ils ont disparu."
+  },
+  "leftFailed_one": {
+    "message": "$1 chat n’a pas pu être traité."
+  },
+  "leftFailed_other": {
+    "message": "$1 chats n’ont pas pu être traités."
+  },
+  "tryAgain": {
+    "message": "Réessayer"
+  },
+  "retryLeft": {
+    "message": "Réessayer ($1)"
+  },
+  "undo": {
+    "message": "Annuler l’action"
+  },
+  "refresh": {
+    "message": "Actualiser $1"
+  },
+  "keepCleaning": {
+    "message": "Continuer le tri"
+  },
+  "why_auth": {
+    "message": "Vous êtes déconnecté de $1. Connectez-vous, puis réessayez."
+  },
+  "why_blocked": {
+    "message": "$1 a bloqué la demande. Actualisez la page, puis réessayez."
+  },
+  "why_rate": {
+    "message": "$1 limite les demandes. Patientez quelques minutes, puis réessayez."
+  },
+  "why_network": {
+    "message": "La connexion a été coupée. Vérifiez votre accès à Internet, puis réessayez."
+  },
+  "why_server": {
+    "message": "$1 rencontre un problème. Réessayez dans quelques minutes."
+  },
+  "why_shape": {
+    "message": "$1 a modifié un élément dont dépend cette extension."
+  },
+  "loadFailed": {
+    "message": "Vos chats n’ont pas pu être chargés"
+  },
+  "useSidebar": {
+    "message": "Choisir dans la barre latérale"
+  },
+  "actionTitle": {
+    "message": "TidyGPT : nettoyez vos chats IA"
+  },
+  "popupIntro": {
+    "message": "Ouvrez ChatGPT, Claude ou Gemini pour faire le tri dans vos chats."
+  },
+  "popupReady": {
+    "message": "Tout votre historique $1, dans une seule liste."
+  },
+  "popupSwitch": {
+    "message": "Activer ou désactiver TidyGPT"
+  },
+  "on": {
+    "message": "Activé"
+  },
+  "off": {
+    "message": "Désactivé"
+  },
+  "deleteAndArchive": {
+    "message": "Supprimer, archiver"
+  },
+  "review": {
+    "message": "Laisser un avis"
+  },
+  "done": {
+    "message": "Terminé"
+  },
+  "pickTitle": {
+    "message": "Choisissez des chats dans la barre latérale"
+  },
+  "pickHelp": {
+    "message": "Cliquez sur un chat pour le sélectionner. Maintenez Maj et cliquez pour sélectionner une série. Choisissez ensuite « $1 » dans la barre latérale."
+  }
+}

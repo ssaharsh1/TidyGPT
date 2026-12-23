@@ -1,6 +1,13 @@
 // popup.js for TidyGPT
 
+const t = (key, ...subs) => chrome.i18n.getMessage(key, subs) || key;
+
 document.addEventListener('DOMContentLoaded', () => {
+  document.documentElement.lang = t('lang');
+  document.documentElement.dir = ['ar', 'he'].includes(t('lang')) ? 'rtl' : 'ltr';
+  document.querySelectorAll('[data-text]').forEach((el) => (el.textContent = t(el.dataset.text)));
+  document.querySelectorAll('[data-label]').forEach((el) => el.setAttribute('aria-label', t(el.dataset.label)));
+
   const toggle = document.getElementById('tidy-toggle');
   const toggleState = document.getElementById('tidy-toggle-state');
   const versionEl = document.getElementById('tidy-version');
@@ -16,7 +23,7 @@ document.addEventListener('DOMContentLoaded', () => {
   function renderToggleState(enabled) {
     toggle.checked = enabled;
     if (toggleState) {
-      toggleState.textContent = enabled ? 'On' : 'Off';
+      toggleState.textContent = t(enabled ? 'on' : 'off');
       toggleState.dataset.on = String(enabled);
     }
   }
@@ -38,8 +45,8 @@ document.addEventListener('DOMContentLoaded', () => {
     if (!tab?.id) return;
     chrome.tabs.sendMessage(tab.id, { type: 'TIDY_HELLO' }, (response) => {
       if (chrome.runtime.lastError || !response?.displayName) return;
-      readingLine.textContent = `Your whole ${response.displayName} history, in one list.`;
-      openButton.textContent = `Clean up ${response.displayName}`;
+      readingLine.textContent = t('popupReady', response.displayName);
+      openButton.textContent = t('title', response.displayName);
       openButton.hidden = false;
       sites.hidden = true;
       openButton.addEventListener('click', () => {

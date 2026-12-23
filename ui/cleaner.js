@@ -6,7 +6,7 @@
 // message box.
 (() => {
   const Tidy = globalThis.Tidy;
-  const { t, tn, n, monthYear, shortMonth, dayMonth } = Tidy.text;
+  const { t, tn, n, monthYear, shortMonth, dayMonth, language, direction } = Tidy.text;
 
   const ROWS_PER_CHUNK = 200;
   const SVG = "http://www.w3.org/2000/svg";
@@ -84,7 +84,7 @@
       sheet.replaceSync(Tidy.styles);
       root.adoptedStyleSheets = [sheet];
 
-      this.dialog = h("dialog", { "aria-labelledby": "tidy-title" });
+      this.dialog = h("dialog", { "aria-labelledby": "tidy-title", lang: language, dir: direction });
       // The site's text colour says which theme is on, whatever it calls it.
       if (isLight(getComputedStyle(document.body).color)) this.dialog.classList.add("dark");
       root.append(this.dialog);
@@ -446,7 +446,7 @@
       const row = h(
         "div",
         { class: "row" },
-        h("label", { class: "check" }, box, h("span", { class: "name", title }, title)),
+        h("label", { class: "check" }, box, h("span", { class: "name", title, dir: "auto" }, title)),
         item.updatedAt === null ? null : h("time", {}, dayMonth(item.updatedAt)),
         h(
           "a",
@@ -534,7 +534,7 @@
           { class: "count", role: "status" },
           chosen.length ? h("b", {}, tn("selected", chosen.length)) : t("selectedNone"),
           // Acting on chats that a filter is hiding would be a nasty surprise.
-          hidden ? `, ${t("hiddenByFilter", n(hidden))}` : null,
+          hidden ? h("span", {}, t("hiddenByFilter", n(hidden))) : null,
           hidden || this.onlySelected
             ? h(
                 "button",
@@ -641,7 +641,7 @@
         "ul",
         { class: "names", tabindex: "0" },
         items.map((item) =>
-          h("li", {}, h("span", {}, item.title || t("untitled")), h("span", {}, item.updatedAt === null ? "" : shortMonth(item.updatedAt)))
+          h("li", {}, h("span", { dir: "auto" }, item.title || t("untitled")), h("span", {}, item.updatedAt === null ? "" : shortMonth(item.updatedAt)))
         )
       );
     }

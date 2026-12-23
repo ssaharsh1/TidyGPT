@@ -1,0 +1,341 @@
+{
+  "lang": {
+    "message": "th"
+  },
+  "extName": {
+    "message": "ลบและเก็บถาวรแชททีละหลายรายการ — ChatGPT, Claude, Gemini"
+  },
+  "extDescription": {
+    "message": "จัดระเบียบ ChatGPT, Claude และ Gemini กรองตามวันที่หรือคำ สำรองข้อมูล แล้วลบหรือเก็บถาวรทีละมากๆ ไม่ต้องสมัคร"
+  },
+  "cleanUp": {
+    "message": "ล้างแชท"
+  },
+  "title": {
+    "message": "ล้างแชทใน $1"
+  },
+  "close": {
+    "message": "ปิด"
+  },
+  "viewActive": {
+    "message": "แชท"
+  },
+  "viewArchived": {
+    "message": "เก็บถาวร"
+  },
+  "loading": {
+    "message": "กำลังโหลดแชทของคุณ"
+  },
+  "loadingCount_one": {
+    "message": "โหลดแล้ว $1 แชท"
+  },
+  "loadingCount_other": {
+    "message": "โหลดแล้ว $1 แชท"
+  },
+  "waiting": {
+    "message": "$1 ขอให้พักสักครู่ จะทำต่อใน $2 วินาที"
+  },
+  "cutoffLabel": {
+    "message": "แสดงแชทที่ใช้ล่าสุดก่อน"
+  },
+  "cutoffAll": {
+    "message": "แชททั้งหมด ทุกช่วงเวลา"
+  },
+  "cutoffBefore": {
+    "message": "ใช้ล่าสุดก่อน $1"
+  },
+  "shown_one": {
+    "message": "$1 แชท"
+  },
+  "shown_other": {
+    "message": "$1 แชท"
+  },
+  "search": {
+    "message": "ค้นหาจากชื่อ"
+  },
+  "keepSpecial": {
+    "message": "เก็บแชทที่ติดดาวและแชทในโปรเจกต์ไว้"
+  },
+  "selectAll_one": {
+    "message": "เลือก $1 แชท"
+  },
+  "selectAll_other": {
+    "message": "เลือกทั้งหมด $1 แชท"
+  },
+  "clearSelection": {
+    "message": "ล้างการเลือก"
+  },
+  "selectMonth": {
+    "message": "เลือกทั้งหมด: $1"
+  },
+  "undated": {
+    "message": "ไม่มีวันที่"
+  },
+  "untitled": {
+    "message": "แชทไม่มีชื่อ"
+  },
+  "open": {
+    "message": "เปิดในแท็บใหม่: $1"
+  },
+  "keep": {
+    "message": "เก็บไว้"
+  },
+  "kept": {
+    "message": "ป้องกันแล้ว"
+  },
+  "keepHint": {
+    "message": "ป้องกันแชทนี้จากการทำงานทีละหลายรายการ"
+  },
+  "unkeepHint": {
+    "message": "เลิกป้องกันแชทนี้"
+  },
+  "starred": {
+    "message": "ติดดาว"
+  },
+  "project": {
+    "message": "ในโปรเจกต์"
+  },
+  "selected_one": {
+    "message": "เลือกแล้ว $1 รายการ"
+  },
+  "selected_other": {
+    "message": "เลือกแล้ว $1 รายการ"
+  },
+  "selectedNone": {
+    "message": "ยังไม่ได้เลือก"
+  },
+  "hiddenByFilter": {
+    "message": "ไม่ได้แสดง $1 รายการ"
+  },
+  "showSelected": {
+    "message": "ดูรายการที่เลือก"
+  },
+  "showAll": {
+    "message": "ดูแชททั้งหมด"
+  },
+  "delete": {
+    "message": "ลบ"
+  },
+  "archive": {
+    "message": "เก็บถาวร"
+  },
+  "unarchive": {
+    "message": "เลิกเก็บถาวร"
+  },
+  "deleteN": {
+    "message": "ลบ $1 รายการ"
+  },
+  "archiveN": {
+    "message": "เก็บถาวร $1 รายการ"
+  },
+  "unarchiveN": {
+    "message": "เลิกเก็บถาวร $1 รายการ"
+  },
+  "emptyActive": {
+    "message": "ไม่มีแชทที่นี่ $1 เรียบร้อยอยู่แล้ว"
+  },
+  "emptyArchived": {
+    "message": "ไม่มีแชทที่เก็บถาวร"
+  },
+  "noMatches": {
+    "message": "ไม่พบแชทที่ตรงกัน ลองเลือกวันที่ใหม่กว่านี้หรือใช้คำอื่น"
+  },
+  "confirmDelete_one": {
+    "message": "ลบ $1 แชทใช่ไหม"
+  },
+  "confirmDelete_other": {
+    "message": "ลบ $1 แชทใช่ไหม"
+  },
+  "confirmArchive_one": {
+    "message": "เก็บถาวร $1 แชทใช่ไหม"
+  },
+  "confirmArchive_other": {
+    "message": "เก็บถาวร $1 แชทใช่ไหม"
+  },
+  "confirmUnarchive_one": {
+    "message": "เลิกเก็บถาวร $1 แชทใช่ไหม"
+  },
+  "confirmUnarchive_other": {
+    "message": "เลิกเก็บถาวร $1 แชทใช่ไหม"
+  },
+  "warnDelete": {
+    "message": "การลบนี้ย้อนกลับไม่ได้"
+  },
+  "warnArchive": {
+    "message": "แชทจะหายจากแถบด้านข้างแต่ยังอยู่ใน $1 คุณนำกลับมาได้จากแท็บเก็บถาวร"
+  },
+  "warnUnarchive": {
+    "message": "แชทจะกลับไปอยู่ในรายการแชทของคุณ"
+  },
+  "backupFirst": {
+    "message": "บันทึกข้อมูลสำรองลงคอมพิวเตอร์นี้ก่อน"
+  },
+  "backupHint": {
+    "message": "ไฟล์ ZIP ที่มีทุกข้อความในรูปแบบที่อ่านได้ ไม่มีการอัปโหลดใดๆ"
+  },
+  "backUp_one": {
+    "message": "สำรอง $1 แชท"
+  },
+  "backUp_other": {
+    "message": "สำรอง $1 แชท"
+  },
+  "back": {
+    "message": "ย้อนกลับ"
+  },
+  "cancel": {
+    "message": "ยกเลิก"
+  },
+  "backingUp": {
+    "message": "กำลังบันทึกข้อมูลสำรอง"
+  },
+  "backupDone_one": {
+    "message": "สำรองแล้ว $1 แชท"
+  },
+  "backupDone_other": {
+    "message": "สำรองแล้ว $1 แชท"
+  },
+  "backupCheck": {
+    "message": "ก่อนลบ โปรดตรวจสอบว่ามีไฟล์ $1 อยู่ในโฟลเดอร์ดาวน์โหลด"
+  },
+  "backupMissed_one": {
+    "message": "มี $1 แชทที่บันทึกได้ไม่ครบ จึงจะเก็บไว้ไม่ลบ"
+  },
+  "backupMissed_other": {
+    "message": "มี $1 แชทที่บันทึกได้ไม่ครบ จึงจะเก็บไว้ไม่ลบ"
+  },
+  "backupNone": {
+    "message": "สำรองแชทไม่ได้เลย จึงยังไม่มีการลบ"
+  },
+  "deleting": {
+    "message": "กำลังลบ"
+  },
+  "archiving": {
+    "message": "กำลังเก็บถาวร"
+  },
+  "unarchiving": {
+    "message": "กำลังเลิกเก็บถาวร"
+  },
+  "progress": {
+    "message": "$1 จาก $2"
+  },
+  "verifying": {
+    "message": "กำลังตรวจสอบว่า $1 เปลี่ยนแปลงครบทุกรายการ"
+  },
+  "clicking": {
+    "message": "กำลังทำส่วนที่เหลือผ่านเมนูของ $1 โปรดเปิดแท็บนี้ไว้"
+  },
+  "stop": {
+    "message": "หยุด"
+  },
+  "stopping": {
+    "message": "กำลังทำแชทปัจจุบันให้เสร็จแล้วจะหยุด"
+  },
+  "doneDelete_one": {
+    "message": "ลบแล้ว $1 แชท"
+  },
+  "doneDelete_other": {
+    "message": "ลบแล้ว $1 แชท"
+  },
+  "doneArchive_one": {
+    "message": "เก็บถาวรแล้ว $1 แชท"
+  },
+  "doneArchive_other": {
+    "message": "เก็บถาวรแล้ว $1 แชท"
+  },
+  "doneUnarchive_one": {
+    "message": "เลิกเก็บถาวรแล้ว $1 แชท"
+  },
+  "doneUnarchive_other": {
+    "message": "เลิกเก็บถาวรแล้ว $1 แชท"
+  },
+  "leftSkipped_one": {
+    "message": "มี $1 แชทที่ไม่ได้เปลี่ยนแปลง"
+  },
+  "leftSkipped_other": {
+    "message": "มี $1 แชทที่ไม่ได้เปลี่ยนแปลง"
+  },
+  "leftUnknown_one": {
+    "message": "ตรวจสอบไม่ได้ $1 แชท โปรดรีเฟรชหน้านี้เพื่อดูว่าหายไปแล้วหรือยัง"
+  },
+  "leftUnknown_other": {
+    "message": "ตรวจสอบไม่ได้ $1 แชท โปรดรีเฟรชหน้านี้เพื่อดูว่าหายไปแล้วหรือยัง"
+  },
+  "leftFailed_one": {
+    "message": "ดำเนินการไม่สำเร็จ $1 แชท"
+  },
+  "leftFailed_other": {
+    "message": "ดำเนินการไม่สำเร็จ $1 แชท"
+  },
+  "tryAgain": {
+    "message": "ลองอีกครั้ง"
+  },
+  "retryLeft": {
+    "message": "ลองใหม่ $1 รายการ"
+  },
+  "undo": {
+    "message": "เลิกทำ"
+  },
+  "refresh": {
+    "message": "รีเฟรช $1"
+  },
+  "keepCleaning": {
+    "message": "ล้างต่อ"
+  },
+  "why_auth": {
+    "message": "คุณออกจากระบบ $1 อยู่ โปรดเข้าสู่ระบบแล้วลองอีกครั้ง"
+  },
+  "why_blocked": {
+    "message": "$1 บล็อกคำขอนี้ โปรดรีเฟรชหน้าแล้วลองอีกครั้ง"
+  },
+  "why_rate": {
+    "message": "$1 กำลังจำกัดจำนวนคำขอ โปรดรอสองสามนาทีแล้วลองอีกครั้ง"
+  },
+  "why_network": {
+    "message": "การเชื่อมต่อขาดหาย โปรดตรวจสอบอินเทอร์เน็ตแล้วลองอีกครั้ง"
+  },
+  "why_server": {
+    "message": "$1 กำลังมีปัญหา โปรดลองอีกครั้งในอีกไม่กี่นาที"
+  },
+  "why_shape": {
+    "message": "$1 เปลี่ยนแปลงบางอย่างที่ส่วนขยายนี้ต้องใช้"
+  },
+  "loadFailed": {
+    "message": "โหลดแชทของคุณไม่สำเร็จ"
+  },
+  "useSidebar": {
+    "message": "เลือกจากแถบด้านข้าง"
+  },
+  "actionTitle": {
+    "message": "TidyGPT: จัดระเบียบแชท AI ของคุณ"
+  },
+  "popupIntro": {
+    "message": "เปิด ChatGPT, Claude หรือ Gemini เพื่อจัดระเบียบแชทของคุณ"
+  },
+  "popupReady": {
+    "message": "ประวัติ $1 ทั้งหมดของคุณในรายการเดียว"
+  },
+  "popupSwitch": {
+    "message": "เปิดหรือปิด TidyGPT"
+  },
+  "on": {
+    "message": "เปิด"
+  },
+  "off": {
+    "message": "ปิด"
+  },
+  "deleteAndArchive": {
+    "message": "ลบ, เก็บถาวร"
+  },
+  "review": {
+    "message": "เขียนรีวิว"
+  },
+  "done": {
+    "message": "เสร็จสิ้น"
+  },
+  "pickTitle": {
+    "message": "เลือกแชทในแถบด้านข้าง"
+  },
+  "pickHelp": {
+    "message": "คลิกแชทเพื่อเลือก กด Shift ค้างแล้วคลิกเพื่อเลือกเป็นช่วง จากนั้นเลือก “$1” ในแถบด้านข้าง"
+  }
+}

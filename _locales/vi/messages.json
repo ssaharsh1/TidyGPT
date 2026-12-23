@@ -1,0 +1,341 @@
+{
+  "lang": {
+    "message": "vi"
+  },
+  "extName": {
+    "message": "Xóa & lưu trữ chat hàng loạt — ChatGPT, Claude, Gemini"
+  },
+  "extDescription": {
+    "message": "Dọn dẹp ChatGPT, Claude và Gemini: lọc theo ngày hoặc từ khóa, sao lưu, rồi xóa hay lưu trữ hàng loạt. Không cần đăng nhập."
+  },
+  "cleanUp": {
+    "message": "Dọn dẹp"
+  },
+  "title": {
+    "message": "Dọn dẹp $1"
+  },
+  "close": {
+    "message": "Đóng"
+  },
+  "viewActive": {
+    "message": "Đoạn chat"
+  },
+  "viewArchived": {
+    "message": "Đã lưu trữ"
+  },
+  "loading": {
+    "message": "Đang tải các đoạn chat"
+  },
+  "loadingCount_one": {
+    "message": "Đã tải $1 đoạn chat"
+  },
+  "loadingCount_other": {
+    "message": "Đã tải $1 đoạn chat"
+  },
+  "waiting": {
+    "message": "$1 yêu cầu tạm nghỉ. Tiếp tục sau $2 giây."
+  },
+  "cutoffLabel": {
+    "message": "Hiện các đoạn chat dùng lần cuối trước"
+  },
+  "cutoffAll": {
+    "message": "Tất cả đoạn chat, mọi thời điểm"
+  },
+  "cutoffBefore": {
+    "message": "Dùng lần cuối trước $1"
+  },
+  "shown_one": {
+    "message": "$1 đoạn chat"
+  },
+  "shown_other": {
+    "message": "$1 đoạn chat"
+  },
+  "search": {
+    "message": "Tìm theo tiêu đề"
+  },
+  "keepSpecial": {
+    "message": "Giữ đoạn chat có gắn sao và trong dự án"
+  },
+  "selectAll_one": {
+    "message": "Chọn $1 đoạn chat"
+  },
+  "selectAll_other": {
+    "message": "Chọn tất cả $1 đoạn chat"
+  },
+  "clearSelection": {
+    "message": "Bỏ chọn"
+  },
+  "selectMonth": {
+    "message": "Chọn tất cả: $1"
+  },
+  "undated": {
+    "message": "Không có ngày"
+  },
+  "untitled": {
+    "message": "Đoạn chat chưa có tiêu đề"
+  },
+  "open": {
+    "message": "Mở trong thẻ mới: $1"
+  },
+  "keep": {
+    "message": "Giữ lại"
+  },
+  "kept": {
+    "message": "Được bảo vệ"
+  },
+  "keepHint": {
+    "message": "Bảo vệ đoạn chat này khỏi thao tác hàng loạt"
+  },
+  "unkeepHint": {
+    "message": "Ngừng bảo vệ đoạn chat này"
+  },
+  "starred": {
+    "message": "Gắn sao"
+  },
+  "project": {
+    "message": "Trong dự án"
+  },
+  "selected_one": {
+    "message": "Đã chọn $1"
+  },
+  "selected_other": {
+    "message": "Đã chọn $1"
+  },
+  "selectedNone": {
+    "message": "Chưa chọn mục nào"
+  },
+  "hiddenByFilter": {
+    "message": "$1 mục không hiển thị"
+  },
+  "showSelected": {
+    "message": "Xem mục đã chọn"
+  },
+  "showAll": {
+    "message": "Xem tất cả đoạn chat"
+  },
+  "delete": {
+    "message": "Xóa"
+  },
+  "archive": {
+    "message": "Lưu trữ"
+  },
+  "unarchive": {
+    "message": "Bỏ lưu trữ"
+  },
+  "deleteN": {
+    "message": "Xóa $1"
+  },
+  "archiveN": {
+    "message": "Lưu trữ $1"
+  },
+  "unarchiveN": {
+    "message": "Bỏ lưu trữ $1"
+  },
+  "emptyActive": {
+    "message": "Không có đoạn chat nào. $1 đã gọn gàng."
+  },
+  "emptyArchived": {
+    "message": "Không có đoạn chat nào được lưu trữ."
+  },
+  "noMatches": {
+    "message": "Không có đoạn chat phù hợp. Hãy thử ngày muộn hơn hoặc từ khác."
+  },
+  "confirmDelete_one": {
+    "message": "Xóa $1 đoạn chat?"
+  },
+  "confirmDelete_other": {
+    "message": "Xóa $1 đoạn chat?"
+  },
+  "confirmArchive_one": {
+    "message": "Lưu trữ $1 đoạn chat?"
+  },
+  "confirmArchive_other": {
+    "message": "Lưu trữ $1 đoạn chat?"
+  },
+  "confirmUnarchive_one": {
+    "message": "Bỏ lưu trữ $1 đoạn chat?"
+  },
+  "confirmUnarchive_other": {
+    "message": "Bỏ lưu trữ $1 đoạn chat?"
+  },
+  "warnDelete": {
+    "message": "Không thể hoàn tác thao tác này."
+  },
+  "warnArchive": {
+    "message": "Chúng sẽ rời khỏi thanh bên nhưng vẫn còn trong $1. Bạn có thể khôi phục từ thẻ Đã lưu trữ."
+  },
+  "warnUnarchive": {
+    "message": "Chúng sẽ trở lại danh sách đoạn chat của bạn."
+  },
+  "backupFirst": {
+    "message": "Lưu bản sao vào máy tính này trước"
+  },
+  "backupHint": {
+    "message": "Tệp ZIP chứa mọi tin nhắn dưới dạng văn bản dễ đọc. Không có gì được tải lên mạng."
+  },
+  "backUp_one": {
+    "message": "Sao lưu $1 đoạn chat"
+  },
+  "backUp_other": {
+    "message": "Sao lưu $1 đoạn chat"
+  },
+  "back": {
+    "message": "Quay lại"
+  },
+  "cancel": {
+    "message": "Hủy"
+  },
+  "backingUp": {
+    "message": "Đang lưu bản sao"
+  },
+  "backupDone_one": {
+    "message": "Đã sao lưu $1 đoạn chat"
+  },
+  "backupDone_other": {
+    "message": "Đã sao lưu $1 đoạn chat"
+  },
+  "backupCheck": {
+    "message": "Hãy kiểm tra $1 có trong thư mục tải xuống trước khi xóa bất cứ thứ gì."
+  },
+  "backupMissed_one": {
+    "message": "$1 đoạn chat không lưu được đầy đủ nên sẽ được giữ lại."
+  },
+  "backupMissed_other": {
+    "message": "$1 đoạn chat không lưu được đầy đủ nên sẽ được giữ lại."
+  },
+  "backupNone": {
+    "message": "Không sao lưu được đoạn chat nào nên chưa xóa gì cả."
+  },
+  "deleting": {
+    "message": "Đang xóa"
+  },
+  "archiving": {
+    "message": "Đang lưu trữ"
+  },
+  "unarchiving": {
+    "message": "Đang bỏ lưu trữ"
+  },
+  "progress": {
+    "message": "$1 trên $2"
+  },
+  "verifying": {
+    "message": "Đang kiểm tra xem $1 đã áp dụng mọi thay đổi chưa"
+  },
+  "clicking": {
+    "message": "Đang hoàn tất qua menu của chính $1. Hãy giữ thẻ này mở."
+  },
+  "stop": {
+    "message": "Dừng"
+  },
+  "stopping": {
+    "message": "Đang hoàn tất các đoạn chat dở dang rồi dừng"
+  },
+  "doneDelete_one": {
+    "message": "Đã xóa $1 đoạn chat"
+  },
+  "doneDelete_other": {
+    "message": "Đã xóa $1 đoạn chat"
+  },
+  "doneArchive_one": {
+    "message": "Đã lưu trữ $1 đoạn chat"
+  },
+  "doneArchive_other": {
+    "message": "Đã lưu trữ $1 đoạn chat"
+  },
+  "doneUnarchive_one": {
+    "message": "Đã bỏ lưu trữ $1 đoạn chat"
+  },
+  "doneUnarchive_other": {
+    "message": "Đã bỏ lưu trữ $1 đoạn chat"
+  },
+  "leftSkipped_one": {
+    "message": "$1 đoạn chat được giữ nguyên."
+  },
+  "leftSkipped_other": {
+    "message": "$1 đoạn chat được giữ nguyên."
+  },
+  "leftUnknown_one": {
+    "message": "Không kiểm tra được $1 đoạn chat. Hãy tải lại trang để xem chúng đã biến mất chưa."
+  },
+  "leftUnknown_other": {
+    "message": "Không kiểm tra được $1 đoạn chat. Hãy tải lại trang để xem chúng đã biến mất chưa."
+  },
+  "leftFailed_one": {
+    "message": "$1 đoạn chat chưa xử lý được."
+  },
+  "leftFailed_other": {
+    "message": "$1 đoạn chat chưa xử lý được."
+  },
+  "tryAgain": {
+    "message": "Thử lại"
+  },
+  "retryLeft": {
+    "message": "Thử lại $1"
+  },
+  "undo": {
+    "message": "Hoàn tác"
+  },
+  "refresh": {
+    "message": "Tải lại $1"
+  },
+  "keepCleaning": {
+    "message": "Tiếp tục dọn dẹp"
+  },
+  "why_auth": {
+    "message": "Bạn chưa đăng nhập $1. Hãy đăng nhập rồi thử lại."
+  },
+  "why_blocked": {
+    "message": "$1 đã chặn yêu cầu. Hãy tải lại trang rồi thử lại."
+  },
+  "why_rate": {
+    "message": "$1 đang giới hạn số yêu cầu. Hãy đợi vài phút rồi thử lại."
+  },
+  "why_network": {
+    "message": "Kết nối bị gián đoạn. Hãy kiểm tra mạng rồi thử lại."
+  },
+  "why_server": {
+    "message": "$1 đang gặp sự cố. Hãy thử lại sau vài phút."
+  },
+  "why_shape": {
+    "message": "$1 đã thay đổi một phần mà tiện ích này dựa vào."
+  },
+  "loadFailed": {
+    "message": "Không tải được các đoạn chat"
+  },
+  "useSidebar": {
+    "message": "Chọn từ thanh bên"
+  },
+  "actionTitle": {
+    "message": "TidyGPT: dọn dẹp các đoạn chat AI"
+  },
+  "popupIntro": {
+    "message": "Mở ChatGPT, Claude hoặc Gemini để dọn dẹp các đoạn chat."
+  },
+  "popupReady": {
+    "message": "Toàn bộ lịch sử $1 của bạn trong một danh sách."
+  },
+  "popupSwitch": {
+    "message": "Bật hoặc tắt TidyGPT"
+  },
+  "on": {
+    "message": "Bật"
+  },
+  "off": {
+    "message": "Tắt"
+  },
+  "deleteAndArchive": {
+    "message": "Xóa, lưu trữ"
+  },
+  "review": {
+    "message": "Viết đánh giá"
+  },
+  "done": {
+    "message": "Xong"
+  },
+  "pickTitle": {
+    "message": "Chọn đoạn chat ở thanh bên"
+  },
+  "pickHelp": {
+    "message": "Nhấp vào một đoạn chat để chọn. Giữ Shift và nhấp để chọn cả dãy. Sau đó chọn “$1” ở thanh bên."
+  }
+}

@@ -88,11 +88,7 @@ if (typeof window.TidySiteAdapter === "undefined") {
   window.TidySiteAdapter = {
     id: "gemini",
     displayName: "Gemini",
-    actionVerb: "delete",
-    actionLabel: "Delete",
-    actionVerbIng: "Deleting",
-    actionVerbPast: "deleted",
-    requiresSecondConfirm: true,
+    action: "delete", // what picking chats in the sidebar does
     preferFixedMount: false,
     concurrencyPrefetch: 1,
     clickActions: ["delete"],

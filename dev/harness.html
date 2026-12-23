@@ -2,7 +2,7 @@
 <!-- A stand-in for all three sites, for working on the extension without a
      real account. Serve the project folder and open:
        /dev/harness.html?site=chatgpt|claude|gemini
-     Options: n=300  dark=1  latency=40  fault=load|rate|act|signedout -->
+     Options: lang=de  n=300  dark=1  latency=40  fault=load|rate|act|signedout -->
 <html lang="en">
 <head>
   <meta charset="utf-8">
@@ -103,6 +103,8 @@
     };
     (async () => {
       const messages = await (await realFetch("/_locales/en/messages.json")).json();
+      const lang = params.get("lang");
+      if (lang) Object.assign(messages, await (await realFetch(`/_locales/${lang}/messages.json`)).json());
       window.chrome = {
         i18n: {
           getUILanguage: () => navigator.language,

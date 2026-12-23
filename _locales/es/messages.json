@@ -1,0 +1,341 @@
+{
+  "lang": {
+    "message": "es"
+  },
+  "extName": {
+    "message": "Borrar y archivar chats en masa — ChatGPT, Claude, Gemini"
+  },
+  "extDescription": {
+    "message": "Limpia ChatGPT, Claude y Gemini: filtra por fecha o palabra, guarda una copia y elimina o archiva chats en masa. Sin registro."
+  },
+  "cleanUp": {
+    "message": "Limpiar chats"
+  },
+  "title": {
+    "message": "Limpiar $1"
+  },
+  "close": {
+    "message": "Cerrar"
+  },
+  "viewActive": {
+    "message": "Chats"
+  },
+  "viewArchived": {
+    "message": "Archivados"
+  },
+  "loading": {
+    "message": "Cargando tus chats"
+  },
+  "loadingCount_one": {
+    "message": "$1 chat por ahora"
+  },
+  "loadingCount_other": {
+    "message": "$1 chats por ahora"
+  },
+  "waiting": {
+    "message": "$1 ha pedido una breve pausa. Continuamos en $2 s."
+  },
+  "cutoffLabel": {
+    "message": "Mostrar chats usados por última vez antes de"
+  },
+  "cutoffAll": {
+    "message": "Todos los chats, de cualquier fecha"
+  },
+  "cutoffBefore": {
+    "message": "Último uso antes de $1"
+  },
+  "shown_one": {
+    "message": "$1 chat"
+  },
+  "shown_other": {
+    "message": "$1 chats"
+  },
+  "search": {
+    "message": "Buscar por título"
+  },
+  "keepSpecial": {
+    "message": "Conservar los destacados y los de proyectos"
+  },
+  "selectAll_one": {
+    "message": "Seleccionar $1 chat"
+  },
+  "selectAll_other": {
+    "message": "Seleccionar los $1 chats"
+  },
+  "clearSelection": {
+    "message": "Quitar la selección"
+  },
+  "selectMonth": {
+    "message": "Seleccionar todo: $1"
+  },
+  "undated": {
+    "message": "Sin fecha"
+  },
+  "untitled": {
+    "message": "Chat sin título"
+  },
+  "open": {
+    "message": "Abrir en una pestaña nueva: $1"
+  },
+  "keep": {
+    "message": "Conservar"
+  },
+  "kept": {
+    "message": "Protegido"
+  },
+  "keepHint": {
+    "message": "Proteger este chat de las acciones en masa"
+  },
+  "unkeepHint": {
+    "message": "Dejar de proteger este chat"
+  },
+  "starred": {
+    "message": "Destacado"
+  },
+  "project": {
+    "message": "En proyecto"
+  },
+  "selected_one": {
+    "message": "$1 seleccionado"
+  },
+  "selected_other": {
+    "message": "$1 seleccionados"
+  },
+  "selectedNone": {
+    "message": "Nada seleccionado"
+  },
+  "hiddenByFilter": {
+    "message": "$1 sin mostrar"
+  },
+  "showSelected": {
+    "message": "Ver seleccionados"
+  },
+  "showAll": {
+    "message": "Ver todos los chats"
+  },
+  "delete": {
+    "message": "Eliminar"
+  },
+  "archive": {
+    "message": "Archivar"
+  },
+  "unarchive": {
+    "message": "Desarchivar"
+  },
+  "deleteN": {
+    "message": "Eliminar $1"
+  },
+  "archiveN": {
+    "message": "Archivar $1"
+  },
+  "unarchiveN": {
+    "message": "Desarchivar $1"
+  },
+  "emptyActive": {
+    "message": "No hay chats. $1 ya está en orden."
+  },
+  "emptyArchived": {
+    "message": "No hay chats archivados."
+  },
+  "noMatches": {
+    "message": "Ningún chat coincide. Prueba con una fecha posterior u otra palabra."
+  },
+  "confirmDelete_one": {
+    "message": "¿Eliminar $1 chat?"
+  },
+  "confirmDelete_other": {
+    "message": "¿Eliminar $1 chats?"
+  },
+  "confirmArchive_one": {
+    "message": "¿Archivar $1 chat?"
+  },
+  "confirmArchive_other": {
+    "message": "¿Archivar $1 chats?"
+  },
+  "confirmUnarchive_one": {
+    "message": "¿Desarchivar $1 chat?"
+  },
+  "confirmUnarchive_other": {
+    "message": "¿Desarchivar $1 chats?"
+  },
+  "warnDelete": {
+    "message": "Esta acción no se puede deshacer."
+  },
+  "warnArchive": {
+    "message": "Salen de la barra lateral, pero siguen en $1. Puedes recuperarlos desde la pestaña Archivados."
+  },
+  "warnUnarchive": {
+    "message": "Vuelven a tu lista de chats."
+  },
+  "backupFirst": {
+    "message": "Guardar antes una copia en este ordenador"
+  },
+  "backupHint": {
+    "message": "Un ZIP con todos los mensajes en texto legible. No se sube nada."
+  },
+  "backUp_one": {
+    "message": "Guardar copia de $1 chat"
+  },
+  "backUp_other": {
+    "message": "Guardar copia de $1 chats"
+  },
+  "back": {
+    "message": "Atrás"
+  },
+  "cancel": {
+    "message": "Cancelar"
+  },
+  "backingUp": {
+    "message": "Guardando la copia"
+  },
+  "backupDone_one": {
+    "message": "Copia guardada de $1 chat"
+  },
+  "backupDone_other": {
+    "message": "Copia guardada de $1 chats"
+  },
+  "backupCheck": {
+    "message": "Comprueba que $1 está en tus descargas antes de eliminar nada."
+  },
+  "backupMissed_one": {
+    "message": "$1 chat no se pudo guardar completo, así que se conservará."
+  },
+  "backupMissed_other": {
+    "message": "$1 chats no se pudieron guardar completos, así que se conservarán."
+  },
+  "backupNone": {
+    "message": "No se pudo guardar ningún chat, así que no se ha eliminado nada."
+  },
+  "deleting": {
+    "message": "Eliminando"
+  },
+  "archiving": {
+    "message": "Archivando"
+  },
+  "unarchiving": {
+    "message": "Desarchivando"
+  },
+  "progress": {
+    "message": "$1 de $2"
+  },
+  "verifying": {
+    "message": "Comprobando que $1 aplicó todos los cambios"
+  },
+  "clicking": {
+    "message": "Terminando con los menús de $1. Mantén abierta esta pestaña."
+  },
+  "stop": {
+    "message": "Detener"
+  },
+  "stopping": {
+    "message": "Terminando los chats en curso antes de parar"
+  },
+  "doneDelete_one": {
+    "message": "$1 chat eliminado"
+  },
+  "doneDelete_other": {
+    "message": "$1 chats eliminados"
+  },
+  "doneArchive_one": {
+    "message": "$1 chat archivado"
+  },
+  "doneArchive_other": {
+    "message": "$1 chats archivados"
+  },
+  "doneUnarchive_one": {
+    "message": "$1 chat desarchivado"
+  },
+  "doneUnarchive_other": {
+    "message": "$1 chats desarchivados"
+  },
+  "leftSkipped_one": {
+    "message": "$1 chat sin tocar."
+  },
+  "leftSkipped_other": {
+    "message": "$1 chats sin tocar."
+  },
+  "leftUnknown_one": {
+    "message": "$1 chat no se pudo comprobar. Recarga la página para ver si ya no está."
+  },
+  "leftUnknown_other": {
+    "message": "$1 chats no se pudieron comprobar. Recarga la página para ver si ya no están."
+  },
+  "leftFailed_one": {
+    "message": "$1 chat no se pudo procesar."
+  },
+  "leftFailed_other": {
+    "message": "$1 chats no se pudieron procesar."
+  },
+  "tryAgain": {
+    "message": "Reintentar"
+  },
+  "retryLeft": {
+    "message": "Reintentar $1"
+  },
+  "undo": {
+    "message": "Deshacer"
+  },
+  "refresh": {
+    "message": "Recargar $1"
+  },
+  "keepCleaning": {
+    "message": "Seguir limpiando"
+  },
+  "why_auth": {
+    "message": "Has cerrado sesión en $1. Inicia sesión y vuelve a intentarlo."
+  },
+  "why_blocked": {
+    "message": "$1 bloqueó la solicitud. Recarga la página y vuelve a intentarlo."
+  },
+  "why_rate": {
+    "message": "$1 está limitando las solicitudes. Espera unos minutos y vuelve a intentarlo."
+  },
+  "why_network": {
+    "message": "Se perdió la conexión. Comprueba tu internet y vuelve a intentarlo."
+  },
+  "why_server": {
+    "message": "$1 tiene problemas ahora mismo. Vuelve a intentarlo en unos minutos."
+  },
+  "why_shape": {
+    "message": "$1 ha cambiado algo de lo que depende esta extensión."
+  },
+  "loadFailed": {
+    "message": "No se cargaron tus chats"
+  },
+  "useSidebar": {
+    "message": "Elegir en la barra lateral"
+  },
+  "actionTitle": {
+    "message": "TidyGPT: limpia tus chats de IA"
+  },
+  "popupIntro": {
+    "message": "Abre ChatGPT, Claude o Gemini para limpiar tus chats."
+  },
+  "popupReady": {
+    "message": "Todo tu historial de $1, en una sola lista."
+  },
+  "popupSwitch": {
+    "message": "Activar o desactivar TidyGPT"
+  },
+  "on": {
+    "message": "Activado"
+  },
+  "off": {
+    "message": "Desactivado"
+  },
+  "deleteAndArchive": {
+    "message": "Eliminar, archivar"
+  },
+  "review": {
+    "message": "Escribir una reseña"
+  },
+  "done": {
+    "message": "Listo"
+  },
+  "pickTitle": {
+    "message": "Elige chats en la barra lateral"
+  },
+  "pickHelp": {
+    "message": "Haz clic en un chat para seleccionarlo. Mantén pulsada la tecla Mayús y haz clic para seleccionar varios seguidos. Luego elige «$1» en la barra lateral."
+  }
+}

@@ -59,7 +59,8 @@ dialog.dark {
 dialog::backdrop { background: var(--shade); }
 /* Steps aside while the site's own menus are being worked. */
 dialog.docked {
-  inset: auto 20px 20px auto;
+  inset-block: auto 20px;
+  inset-inline: auto 20px;
   width: min(360px, calc(100vw - 40px));
   height: auto;
   z-index: 2147483000;
@@ -73,13 +74,13 @@ button { cursor: pointer; }
 [hidden] { display: none !important; }
 
 /* --- Header ------------------------------------------------------------ */
-header { display: flex; align-items: center; gap: 16px; padding: 16px 12px 14px 22px; }
+header { display: flex; align-items: center; gap: 16px; padding-block: 16px 14px; padding-inline: 22px 12px; }
 h1 { font-size: 18px; font-weight: 650; letter-spacing: -0.015em; }
-.tabs { display: flex; gap: 2px; padding: 2px; border-radius: 8px; background: var(--sunk); }
-.tabs button { border: 0; background: none; padding: 4px 11px; border-radius: 6px; font-size: 13px; color: var(--mid); }
+.tabs { flex: none; display: flex; gap: 2px; padding: 2px; border-radius: 8px; background: var(--sunk); }
+.tabs button { white-space: nowrap; border: 0; background: none; padding: 4px 11px; border-radius: 6px; font-size: 13px; color: var(--mid); }
 .tabs button[aria-pressed="true"] { background: var(--surface); color: var(--ink); font-weight: 550; box-shadow: 0 1px 2px rgb(0 0 0 / 0.14); }
 .dark .tabs button[aria-pressed="true"] { background: #434146; }
-.close { margin-left: auto; width: 36px; height: 36px; display: grid; place-items: center; border: 0; border-radius: 8px; background: none; color: var(--mid); }
+.close { margin-inline-start: auto; width: 36px; height: 36px; display: grid; place-items: center; border: 0; border-radius: 8px; background: none; color: var(--mid); }
 .close:hover { background: var(--sunk); color: var(--ink); }
 
 /* --- Timeline: the history itself is the control ------------------------ */
@@ -105,6 +106,7 @@ h1 { font-size: 18px; font-weight: 650; letter-spacing: -0.015em; }
 }
 .plot input:focus-visible::-webkit-slider-thumb { outline: 2px solid var(--ink); outline-offset: 1px; border-radius: 6px; }
 .scale { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; margin-top: 14px; font-size: 13px; color: var(--mid); }
+.scale span { flex: none; }
 .scale strong { font-weight: 600; color: var(--ink); font-size: 14px; }
 
 /* --- Filters ------------------------------------------------------------ */
@@ -128,7 +130,7 @@ input[type="checkbox"]:disabled { opacity: 0.35; cursor: default; }
 .list { flex: 1; min-height: 0; overflow-y: auto; overscroll-behavior: contain; padding: 0 10px 14px; }
 .month { position: sticky; top: 0; z-index: 1; display: flex; align-items: center; gap: 9px; padding: 13px 12px 7px; background: var(--surface); font-size: 13px; font-weight: 600; }
 .month span { font-weight: 400; color: var(--mid); }
-.row { display: flex; align-items: center; gap: 4px; min-height: 38px; padding: 0 6px 0 12px; border-radius: 8px; }
+.row { display: flex; align-items: center; gap: 4px; min-height: 38px; padding-inline: 12px 6px; border-radius: 8px; }
 .row { user-select: none; }
 .row:hover { background: var(--sunk); }
 .row .check { flex: 1; min-width: 0; align-self: stretch; }
@@ -147,9 +149,9 @@ input[type="checkbox"]:disabled { opacity: 0.35; cursor: default; }
 
 /* --- Footer -------------------------------------------------------------- */
 footer { display: flex; align-items: center; flex-wrap: wrap; gap: 8px 10px; padding: 13px 22px; border-top: 1px solid var(--line); }
-footer .count { margin-right: auto; color: var(--mid); }
+footer .count { display: flex; flex-wrap: wrap; gap: 0 9px; margin-inline-end: auto; color: var(--mid); }
 footer .count b { font-weight: 600; color: var(--ink); }
-.link { border: 0; background: none; padding: 2px 0; margin-left: 8px; color: var(--ink); text-decoration: underline; text-underline-offset: 3px; }
+.link { border: 0; background: none; padding: 0; color: var(--ink); text-decoration: underline; text-underline-offset: 3px; }
 
 .btn { min-height: 36px; padding: 0 16px; border: 1px solid var(--line); border-radius: 8px; background: var(--surface); font-weight: 550; font-variant-numeric: tabular-nums; }
 .btn:hover { background: var(--sunk); }
@@ -178,7 +180,7 @@ footer .count b { font-weight: 600; color: var(--ink); }
 .track.cut i { background: var(--cut-fill); }
 .track.busy i { width: 30%; animation: slide 1.3s ease-in-out infinite alternate; }
 .actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
-@keyframes slide { to { margin-left: 70%; } }
+@keyframes slide { to { margin-inline-start: 70%; } }
 
 @media (max-width: 560px) {
   dialog { width: 100vw; height: 100dvh; border-radius: 0; border: 0; }

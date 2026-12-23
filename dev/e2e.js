@@ -1,5 +1,5 @@
 // Runs the packaged extension in a real Chromium against local stand-ins for
-// the three sites:   node dev/e2e.js
+// the three sites:   node dev/e2e.js        (E2E_LANG=ar for another language)
 //
 // Every hostname is mapped to this machine, so nothing reaches the real sites.
 // Needs a Playwright Chromium in the usual cache, or CHROMIUM=/path/to/binary.
@@ -33,6 +33,14 @@ function findChromium() {
   }
   throw new Error("No Chromium found. Set CHROMIUM=/path/to/binary.");
 }
+
+// Chrome takes its language from the system, so ask for one explicitly.
+const LOCALE = process.env.E2E_LANG || "en";
+const messages = JSON.parse(fs.readFileSync(path.join(ROOT, "_locales", LOCALE, "messages.json"), "utf8"));
+const TAG = messages.lang.message;
+const number = new Intl.NumberFormat(TAG);
+const say = (key, ...subs) => messages[key].message.replace(/\$(\d)/g, (_, i) => subs[i - 1]);
+const sayCount = (key, count) => say(`${key}_${new Intl.PluralRules(TAG).select(count) === "one" ? "one" : "other"}`, number.format(count));
 
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 
@@ -74,8 +82,10 @@ const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
     "--headless=new", "--remote-debugging-port=0", `--user-data-dir=${path.join(tmp, "profile")}`,
     `--load-extension=${path.join(tmp, "ext")}`, `--disable-extensions-except=${path.join(tmp, "ext")}`,
     `--host-resolver-rules=MAP * 127.0.0.1:${server.address().port}`, "--ignore-certificate-errors",
-    "--no-first-run", "--no-default-browser-check", "--disable-background-networking", "--window-size=1200,850", "about:blank",
-  ], { stdio: ["ignore", "ignore", "pipe"] });
+    "--no-first-run", "--no-default-browser-check", "--disable-background-networking", "--window-size=1200,850", `--lang=${TAG}`,
+    // On a Mac only this works. Chromium also opens the value as a (dead) page.
+    ...(process.platform === "darwin" ? ["-AppleLanguages", `(${TAG})`] : ["about:blank"]),
+  ], { stdio: ["ignore", "ignore", "pipe"], env: { ...process.env, LANGUAGE: TAG } });
 
   let failures = 0;
   const check = (name, ok, detail = "") => {
@@ -143,11 +153,11 @@ const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
       const { db } = mocks[host];
       const page = await openPage(`https://${host}${site.start}`);
       await page.until(`document.getElementById("tidy-gpt-trigger")`);
-      check(`${site.id}: card appears with its label`, (await page.evaluate(`document.getElementById("tidy-gpt-trigger").innerText.trim()`)) === "Clean up");
+      check(`${site.id}: card appears with its label`, (await page.evaluate(`document.getElementById("tidy-gpt-trigger").innerText.trim()`)) === say("cleanUp"));
       await page.evaluate(`document.getElementById("tidy-gpt-trigger").click()`);
       await page.until(`${ROOT_JS}.querySelector(".row")`);
       const shown = await page.evaluate(`${ROOT_JS}.querySelector(".scale span").innerText`);
-      check(`${site.id}: whole history loads`, shown === "150 chats", shown);
+      check(`${site.id}: whole history loads`, shown === sayCount("shown", 150), shown);
       check(`${site.id}: styles apply under a strict policy`, (await page.evaluate(`getComputedStyle(${ROOT_JS}.querySelector("dialog")).borderRadius`)) === "14px");
       if (process.env.SHOTS) await page.shot(path.join(process.env.SHOTS, `${site.id}.png`));
 
@@ -156,13 +166,13 @@ const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
         rows.forEach((r) => r.querySelector("input").click());
         return rows.map((r) => r.querySelector("a").getAttribute("href").split("/").pop());
       })()`);
-      await page.evaluate(`${buttonJs("Delete 60")}.click()`);
-      await page.until(`${ROOT_JS}.querySelector(".names") && ${buttonJs("Delete 60")}`);
-      await page.evaluate(`${buttonJs("Delete 60")}.click()`);
-      await page.until(`${buttonJs("Refresh")}`, 30000);
+      await page.evaluate(`${buttonJs(say("deleteN", number.format(60)))}.click()`);
+      await page.until(`${ROOT_JS}.querySelector(".names") && ${buttonJs(say("deleteN", number.format(60)))}`);
+      await page.evaluate(`${buttonJs(say("deleteN", number.format(60)))}.click()`);
+      await page.until(`${buttonJs(say("refresh", { chatgpt: "ChatGPT", claude: "Claude", gemini: "Gemini" }[site.id]))}`, 30000);
       const heading = await page.evaluate(`${ROOT_JS}.querySelector("h2").innerText`);
       const left = new Set(db.chats.map((c) => c.id.replace(/^c_/, "")));
-      check(`${site.id}: deletes the 60 picked and nothing else`, heading === "60 chats deleted" && left.size === 90 && picked.every((id) => !left.has(id)), `${heading}, ${left.size} left`);
+      check(`${site.id}: deletes the 60 picked and nothing else`, heading === sayCount("doneDelete", 60) && left.size === 90 && picked.every((id) => !left.has(id)), `${heading}, ${left.size} left`);
       await page.close();
     }));
 
@@ -178,7 +188,7 @@ const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
     await second.until(`document.getElementById("tidy-gpt-trigger")`);
     await second.evaluate(`document.getElementById("tidy-gpt-trigger").click()`);
     await second.until(`${ROOT_JS}.querySelector(".hold")`);
-    check("kept chats are remembered", (await second.evaluate(`${ROOT_JS}.querySelector(".hold").innerText`)) === "Kept");
+    check("kept chats are remembered", (await second.evaluate(`${ROOT_JS}.querySelector(".hold").innerText`)) === say("kept"));
     await second.close();
 
     const { targetInfos } = await send("Target.getTargets");
@@ -191,6 +201,7 @@ const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
     if (id) {
       const popup = await openPage(`chrome-extension://${id}/popup.html`);
       check("popup shows its version", (await popup.until(`document.getElementById("tidy-version").innerText`)) === `v${require("../manifest.json").version}`);
+      check("popup is in the right language", (await popup.evaluate(`document.getElementById("review-button").textContent + document.documentElement.lang`)) === say("review") + TAG);
       if (process.env.SHOTS) await popup.shot(path.join(process.env.SHOTS, "popup.png"));
       // The popup's button, minus the click: ask a page who it is, then open it.
       // Addresses are hidden from us, as they are from the popup, so ask them all.

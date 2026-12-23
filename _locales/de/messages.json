@@ -1,0 +1,341 @@
+{
+  "lang": {
+    "message": "de"
+  },
+  "extName": {
+    "message": "Chats gesammelt löschen & archivieren — ChatGPT, Claude, Gemini"
+  },
+  "extDescription": {
+    "message": "Räume ChatGPT, Claude und Gemini auf: nach Alter oder Stichwort filtern, sichern, gesammelt löschen oder archivieren. Ohne Konto."
+  },
+  "cleanUp": {
+    "message": "Aufräumen"
+  },
+  "title": {
+    "message": "$1 aufräumen"
+  },
+  "close": {
+    "message": "Schließen"
+  },
+  "viewActive": {
+    "message": "Chats"
+  },
+  "viewArchived": {
+    "message": "Archiviert"
+  },
+  "loading": {
+    "message": "Deine Chats werden geladen"
+  },
+  "loadingCount_one": {
+    "message": "Bisher $1 Chat"
+  },
+  "loadingCount_other": {
+    "message": "Bisher $1 Chats"
+  },
+  "waiting": {
+    "message": "$1 bittet um eine kurze Pause. Weiter in $2 s."
+  },
+  "cutoffLabel": {
+    "message": "Chats anzeigen, zuletzt verwendet vor"
+  },
+  "cutoffAll": {
+    "message": "Alle Chats, egal wie alt"
+  },
+  "cutoffBefore": {
+    "message": "Zuletzt verwendet vor $1"
+  },
+  "shown_one": {
+    "message": "$1 Chat"
+  },
+  "shown_other": {
+    "message": "$1 Chats"
+  },
+  "search": {
+    "message": "Titel durchsuchen"
+  },
+  "keepSpecial": {
+    "message": "Markierte und Projekt-Chats behalten"
+  },
+  "selectAll_one": {
+    "message": "$1 Chat auswählen"
+  },
+  "selectAll_other": {
+    "message": "Alle $1 Chats auswählen"
+  },
+  "clearSelection": {
+    "message": "Auswahl aufheben"
+  },
+  "selectMonth": {
+    "message": "Alle auswählen: $1"
+  },
+  "undated": {
+    "message": "Ohne Datum"
+  },
+  "untitled": {
+    "message": "Chat ohne Titel"
+  },
+  "open": {
+    "message": "In neuem Tab öffnen: $1"
+  },
+  "keep": {
+    "message": "Behalten"
+  },
+  "kept": {
+    "message": "Geschützt"
+  },
+  "keepHint": {
+    "message": "Diesen Chat vor Sammelaktionen schützen"
+  },
+  "unkeepHint": {
+    "message": "Diesen Chat nicht mehr schützen"
+  },
+  "starred": {
+    "message": "Markiert"
+  },
+  "project": {
+    "message": "Im Projekt"
+  },
+  "selected_one": {
+    "message": "$1 ausgewählt"
+  },
+  "selected_other": {
+    "message": "$1 ausgewählt"
+  },
+  "selectedNone": {
+    "message": "Nichts ausgewählt"
+  },
+  "hiddenByFilter": {
+    "message": "$1 nicht sichtbar"
+  },
+  "showSelected": {
+    "message": "Auswahl anzeigen"
+  },
+  "showAll": {
+    "message": "Alle Chats anzeigen"
+  },
+  "delete": {
+    "message": "Löschen"
+  },
+  "archive": {
+    "message": "Archivieren"
+  },
+  "unarchive": {
+    "message": "Wiederherstellen"
+  },
+  "deleteN": {
+    "message": "$1 löschen"
+  },
+  "archiveN": {
+    "message": "$1 archivieren"
+  },
+  "unarchiveN": {
+    "message": "$1 wiederherstellen"
+  },
+  "emptyActive": {
+    "message": "Hier sind keine Chats. $1 ist schon aufgeräumt."
+  },
+  "emptyArchived": {
+    "message": "Keine archivierten Chats."
+  },
+  "noMatches": {
+    "message": "Keine passenden Chats. Versuche es mit einem späteren Datum oder einem anderen Wort."
+  },
+  "confirmDelete_one": {
+    "message": "$1 Chat löschen?"
+  },
+  "confirmDelete_other": {
+    "message": "$1 Chats löschen?"
+  },
+  "confirmArchive_one": {
+    "message": "$1 Chat archivieren?"
+  },
+  "confirmArchive_other": {
+    "message": "$1 Chats archivieren?"
+  },
+  "confirmUnarchive_one": {
+    "message": "$1 Chat wiederherstellen?"
+  },
+  "confirmUnarchive_other": {
+    "message": "$1 Chats wiederherstellen?"
+  },
+  "warnDelete": {
+    "message": "Das lässt sich nicht rückgängig machen."
+  },
+  "warnArchive": {
+    "message": "Sie verschwinden aus der Seitenleiste, bleiben aber in $1. Unter „Archiviert“ kannst du sie zurückholen."
+  },
+  "warnUnarchive": {
+    "message": "Sie kommen zurück in deine Chatliste."
+  },
+  "backupFirst": {
+    "message": "Zuerst eine Sicherung auf diesem Computer speichern"
+  },
+  "backupHint": {
+    "message": "Eine ZIP-Datei mit allen Nachrichten als lesbarem Text. Nichts wird hochgeladen."
+  },
+  "backUp_one": {
+    "message": "$1 Chat sichern"
+  },
+  "backUp_other": {
+    "message": "$1 Chats sichern"
+  },
+  "back": {
+    "message": "Zurück"
+  },
+  "cancel": {
+    "message": "Abbrechen"
+  },
+  "backingUp": {
+    "message": "Sicherung wird gespeichert"
+  },
+  "backupDone_one": {
+    "message": "$1 Chat gesichert"
+  },
+  "backupDone_other": {
+    "message": "$1 Chats gesichert"
+  },
+  "backupCheck": {
+    "message": "Prüfe, ob $1 in deinen Downloads liegt, bevor du etwas löschst."
+  },
+  "backupMissed_one": {
+    "message": "$1 Chat konnte nicht vollständig gesichert werden und bleibt deshalb erhalten."
+  },
+  "backupMissed_other": {
+    "message": "$1 Chats konnten nicht vollständig gesichert werden und bleiben deshalb erhalten."
+  },
+  "backupNone": {
+    "message": "Es konnte kein Chat gesichert werden, deshalb wurde nichts gelöscht."
+  },
+  "deleting": {
+    "message": "Wird gelöscht"
+  },
+  "archiving": {
+    "message": "Wird archiviert"
+  },
+  "unarchiving": {
+    "message": "Wird wiederhergestellt"
+  },
+  "progress": {
+    "message": "$1 von $2"
+  },
+  "verifying": {
+    "message": "Es wird geprüft, ob $1 alle Änderungen übernommen hat"
+  },
+  "clicking": {
+    "message": "Der Rest läuft über die Menüs von $1. Lass diesen Tab geöffnet."
+  },
+  "stop": {
+    "message": "Stopp"
+  },
+  "stopping": {
+    "message": "Laufende Chats werden noch abgeschlossen"
+  },
+  "doneDelete_one": {
+    "message": "$1 Chat gelöscht"
+  },
+  "doneDelete_other": {
+    "message": "$1 Chats gelöscht"
+  },
+  "doneArchive_one": {
+    "message": "$1 Chat archiviert"
+  },
+  "doneArchive_other": {
+    "message": "$1 Chats archiviert"
+  },
+  "doneUnarchive_one": {
+    "message": "$1 Chat wiederhergestellt"
+  },
+  "doneUnarchive_other": {
+    "message": "$1 Chats wiederhergestellt"
+  },
+  "leftSkipped_one": {
+    "message": "$1 Chat blieb unverändert."
+  },
+  "leftSkipped_other": {
+    "message": "$1 Chats blieben unverändert."
+  },
+  "leftUnknown_one": {
+    "message": "$1 Chat konnte nicht geprüft werden. Lade die Seite neu, um zu sehen, ob er weg ist."
+  },
+  "leftUnknown_other": {
+    "message": "$1 Chats konnten nicht geprüft werden. Lade die Seite neu, um zu sehen, ob sie weg sind."
+  },
+  "leftFailed_one": {
+    "message": "Bei $1 Chat hat es nicht geklappt."
+  },
+  "leftFailed_other": {
+    "message": "Bei $1 Chats hat es nicht geklappt."
+  },
+  "tryAgain": {
+    "message": "Erneut versuchen"
+  },
+  "retryLeft": {
+    "message": "$1 erneut versuchen"
+  },
+  "undo": {
+    "message": "Rückgängig"
+  },
+  "refresh": {
+    "message": "$1 neu laden"
+  },
+  "keepCleaning": {
+    "message": "Weiter aufräumen"
+  },
+  "why_auth": {
+    "message": "Du bist bei $1 abgemeldet. Melde dich an und versuche es erneut."
+  },
+  "why_blocked": {
+    "message": "$1 hat die Anfrage blockiert. Lade die Seite neu und versuche es erneut."
+  },
+  "why_rate": {
+    "message": "$1 begrenzt gerade die Anfragen. Warte ein paar Minuten und versuche es erneut."
+  },
+  "why_network": {
+    "message": "Die Verbindung wurde unterbrochen. Prüfe dein Internet und versuche es erneut."
+  },
+  "why_server": {
+    "message": "$1 hat gerade Probleme. Versuche es in ein paar Minuten erneut."
+  },
+  "why_shape": {
+    "message": "$1 hat etwas geändert, auf das diese Erweiterung angewiesen ist."
+  },
+  "loadFailed": {
+    "message": "Deine Chats wurden nicht geladen"
+  },
+  "useSidebar": {
+    "message": "In der Seitenleiste auswählen"
+  },
+  "actionTitle": {
+    "message": "TidyGPT: KI-Chats aufräumen"
+  },
+  "popupIntro": {
+    "message": "Öffne ChatGPT, Claude oder Gemini, um deine Chats aufzuräumen."
+  },
+  "popupReady": {
+    "message": "Dein ganzer $1-Verlauf in einer Liste."
+  },
+  "popupSwitch": {
+    "message": "TidyGPT ein- oder ausschalten"
+  },
+  "on": {
+    "message": "An"
+  },
+  "off": {
+    "message": "Aus"
+  },
+  "deleteAndArchive": {
+    "message": "Löschen, archivieren"
+  },
+  "review": {
+    "message": "Bewertung schreiben"
+  },
+  "done": {
+    "message": "Fertig"
+  },
+  "pickTitle": {
+    "message": "Chats in der Seitenleiste auswählen"
+  },
+  "pickHelp": {
+    "message": "Klicke auf einen Chat, um ihn auszuwählen. Halte die Umschalttaste gedrückt und klicke, um einen Bereich auszuwählen. Wähle dann „$1“ in der Seitenleiste."
+  }
+}

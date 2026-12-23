@@ -76,12 +76,7 @@ if (typeof window.TidySiteAdapter === "undefined") {
   window.TidySiteAdapter = {
     id: "chatgpt",
     displayName: "ChatGPT",
-    actionVerb: "archive",
-    actionLabel: "Archive",
-    actionVerbIng: "Archiving",
-    actionVerbPast: "archived",
-    requiresSecondConfirm: false,
-    restoreHint: "You can restore them from ChatGPT’s archived list.",
+    action: "archive", // what picking chats in the sidebar does
     preferFixedMount: false,
     concurrencyPrefetch: 4,
     clickActions: ["archive", "delete"],

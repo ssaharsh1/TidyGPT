@@ -1,0 +1,341 @@
+{
+  "lang": {
+    "message": "cs"
+  },
+  "extName": {
+    "message": "Hromadné mazání a archivace chatů — ChatGPT, Claude, Gemini"
+  },
+  "extDescription": {
+    "message": "Ukliďte ChatGPT, Claude a Gemini: filtrujte podle data či slova, zálohujte a hromadně mažte nebo archivujte. Bez účtu."
+  },
+  "cleanUp": {
+    "message": "Uklidit"
+  },
+  "title": {
+    "message": "Úklid: $1"
+  },
+  "close": {
+    "message": "Zavřít"
+  },
+  "viewActive": {
+    "message": "Chaty"
+  },
+  "viewArchived": {
+    "message": "Archiv"
+  },
+  "loading": {
+    "message": "Načítání chatů"
+  },
+  "loadingCount_one": {
+    "message": "Zatím načteno chatů: $1"
+  },
+  "loadingCount_other": {
+    "message": "Zatím načteno chatů: $1"
+  },
+  "waiting": {
+    "message": "$1 žádá o krátkou pauzu. Pokračování za $2 s."
+  },
+  "cutoffLabel": {
+    "message": "Zobrazit chaty naposledy použité před"
+  },
+  "cutoffAll": {
+    "message": "Všechny chaty bez ohledu na stáří"
+  },
+  "cutoffBefore": {
+    "message": "Naposledy použité před: $1"
+  },
+  "shown_one": {
+    "message": "Chaty: $1"
+  },
+  "shown_other": {
+    "message": "Chaty: $1"
+  },
+  "search": {
+    "message": "Hledat v názvech"
+  },
+  "keepSpecial": {
+    "message": "Ponechat chaty s hvězdičkou a z projektů"
+  },
+  "selectAll_one": {
+    "message": "Vybrat vše ($1)"
+  },
+  "selectAll_other": {
+    "message": "Vybrat vše ($1)"
+  },
+  "clearSelection": {
+    "message": "Zrušit výběr"
+  },
+  "selectMonth": {
+    "message": "Vybrat vše: $1"
+  },
+  "undated": {
+    "message": "Bez data"
+  },
+  "untitled": {
+    "message": "Chat bez názvu"
+  },
+  "open": {
+    "message": "Otevřít na nové kartě: $1"
+  },
+  "keep": {
+    "message": "Ponechat"
+  },
+  "kept": {
+    "message": "Chráněno"
+  },
+  "keepHint": {
+    "message": "Chránit tento chat před hromadnými akcemi"
+  },
+  "unkeepHint": {
+    "message": "Přestat chránit tento chat"
+  },
+  "starred": {
+    "message": "S hvězdičkou"
+  },
+  "project": {
+    "message": "V projektu"
+  },
+  "selected_one": {
+    "message": "Vybráno: $1"
+  },
+  "selected_other": {
+    "message": "Vybráno: $1"
+  },
+  "selectedNone": {
+    "message": "Nic není vybráno"
+  },
+  "hiddenByFilter": {
+    "message": "Nezobrazeno: $1"
+  },
+  "showSelected": {
+    "message": "Zobrazit vybrané"
+  },
+  "showAll": {
+    "message": "Zobrazit všechny chaty"
+  },
+  "delete": {
+    "message": "Smazat"
+  },
+  "archive": {
+    "message": "Archivovat"
+  },
+  "unarchive": {
+    "message": "Obnovit"
+  },
+  "deleteN": {
+    "message": "Smazat ($1)"
+  },
+  "archiveN": {
+    "message": "Archivovat ($1)"
+  },
+  "unarchiveN": {
+    "message": "Obnovit ($1)"
+  },
+  "emptyActive": {
+    "message": "Žádné chaty. $1 už je uklizený."
+  },
+  "emptyArchived": {
+    "message": "Žádné archivované chaty."
+  },
+  "noMatches": {
+    "message": "Žádný chat neodpovídá. Zkuste pozdější datum nebo jiné slovo."
+  },
+  "confirmDelete_one": {
+    "message": "Smazat vybrané chaty ($1)?"
+  },
+  "confirmDelete_other": {
+    "message": "Smazat vybrané chaty ($1)?"
+  },
+  "confirmArchive_one": {
+    "message": "Archivovat vybrané chaty ($1)?"
+  },
+  "confirmArchive_other": {
+    "message": "Archivovat vybrané chaty ($1)?"
+  },
+  "confirmUnarchive_one": {
+    "message": "Obnovit vybrané chaty ($1)?"
+  },
+  "confirmUnarchive_other": {
+    "message": "Obnovit vybrané chaty ($1)?"
+  },
+  "warnDelete": {
+    "message": "Tuto akci nelze vrátit zpět."
+  },
+  "warnArchive": {
+    "message": "Zmizí z postranního panelu, ale zůstanou v $1. Vrátit je můžete na kartě Archiv."
+  },
+  "warnUnarchive": {
+    "message": "Vrátí se do seznamu chatů."
+  },
+  "backupFirst": {
+    "message": "Nejdřív uložit zálohu do tohoto počítače"
+  },
+  "backupHint": {
+    "message": "ZIP se všemi zprávami jako čitelným textem. Nic se nikam neodesílá."
+  },
+  "backUp_one": {
+    "message": "Zálohovat ($1)"
+  },
+  "backUp_other": {
+    "message": "Zálohovat ($1)"
+  },
+  "back": {
+    "message": "Zpět"
+  },
+  "cancel": {
+    "message": "Zrušit"
+  },
+  "backingUp": {
+    "message": "Ukládání zálohy"
+  },
+  "backupDone_one": {
+    "message": "Zálohováno chatů: $1"
+  },
+  "backupDone_other": {
+    "message": "Zálohováno chatů: $1"
+  },
+  "backupCheck": {
+    "message": "Než něco smažete, ověřte, že je $1 mezi staženými soubory."
+  },
+  "backupMissed_one": {
+    "message": "Počet chatů, které se nepodařilo uložit celé: $1. Zůstanou zachovány."
+  },
+  "backupMissed_other": {
+    "message": "Počet chatů, které se nepodařilo uložit celé: $1. Zůstanou zachovány."
+  },
+  "backupNone": {
+    "message": "Nepodařilo se zálohovat žádný chat, takže se nic nesmazalo."
+  },
+  "deleting": {
+    "message": "Mazání"
+  },
+  "archiving": {
+    "message": "Archivace"
+  },
+  "unarchiving": {
+    "message": "Obnovování"
+  },
+  "progress": {
+    "message": "$1 z $2"
+  },
+  "verifying": {
+    "message": "Ověřování, že $1 provedl všechny změny"
+  },
+  "clicking": {
+    "message": "Dokončování přes nabídky služby $1. Nechte tuto kartu otevřenou."
+  },
+  "stop": {
+    "message": "Zastavit"
+  },
+  "stopping": {
+    "message": "Dokončují se rozpracované chaty"
+  },
+  "doneDelete_one": {
+    "message": "Smazáno chatů: $1"
+  },
+  "doneDelete_other": {
+    "message": "Smazáno chatů: $1"
+  },
+  "doneArchive_one": {
+    "message": "Archivováno chatů: $1"
+  },
+  "doneArchive_other": {
+    "message": "Archivováno chatů: $1"
+  },
+  "doneUnarchive_one": {
+    "message": "Obnoveno chatů: $1"
+  },
+  "doneUnarchive_other": {
+    "message": "Obnoveno chatů: $1"
+  },
+  "leftSkipped_one": {
+    "message": "Beze změny zůstalo chatů: $1."
+  },
+  "leftSkipped_other": {
+    "message": "Beze změny zůstalo chatů: $1."
+  },
+  "leftUnknown_one": {
+    "message": "Počet chatů, které se nepodařilo ověřit: $1. Obnovte stránku a podívejte se, zda zmizely."
+  },
+  "leftUnknown_other": {
+    "message": "Počet chatů, které se nepodařilo ověřit: $1. Obnovte stránku a podívejte se, zda zmizely."
+  },
+  "leftFailed_one": {
+    "message": "Počet chatů, u kterých se akce nezdařila: $1."
+  },
+  "leftFailed_other": {
+    "message": "Počet chatů, u kterých se akce nezdařila: $1."
+  },
+  "tryAgain": {
+    "message": "Zkusit znovu"
+  },
+  "retryLeft": {
+    "message": "Zkusit znovu ($1)"
+  },
+  "undo": {
+    "message": "Vrátit zpět"
+  },
+  "refresh": {
+    "message": "Znovu načíst $1"
+  },
+  "keepCleaning": {
+    "message": "Pokračovat v úklidu"
+  },
+  "why_auth": {
+    "message": "Nejste přihlášeni ke službě $1. Přihlaste se a zkuste to znovu."
+  },
+  "why_blocked": {
+    "message": "$1 požadavek zablokoval. Obnovte stránku a zkuste to znovu."
+  },
+  "why_rate": {
+    "message": "$1 omezuje počet požadavků. Počkejte pár minut a zkuste to znovu."
+  },
+  "why_network": {
+    "message": "Připojení se přerušilo. Zkontrolujte internet a zkuste to znovu."
+  },
+  "why_server": {
+    "message": "$1 má právě potíže. Zkuste to znovu za pár minut."
+  },
+  "why_shape": {
+    "message": "$1 změnil něco, na čem je toto rozšíření závislé."
+  },
+  "loadFailed": {
+    "message": "Chaty se nenačetly"
+  },
+  "useSidebar": {
+    "message": "Vybrat v postranním panelu"
+  },
+  "actionTitle": {
+    "message": "TidyGPT: ukliďte si chaty s AI"
+  },
+  "popupIntro": {
+    "message": "Otevřete ChatGPT, Claude nebo Gemini a ukliďte si chaty."
+  },
+  "popupReady": {
+    "message": "Celá historie $1 v jednom seznamu."
+  },
+  "popupSwitch": {
+    "message": "Zapnout nebo vypnout TidyGPT"
+  },
+  "on": {
+    "message": "Zapnuto"
+  },
+  "off": {
+    "message": "Vypnuto"
+  },
+  "deleteAndArchive": {
+    "message": "Mazání, archivace"
+  },
+  "review": {
+    "message": "Napsat recenzi"
+  },
+  "done": {
+    "message": "Hotovo"
+  },
+  "pickTitle": {
+    "message": "Vyberte chaty v postranním panelu"
+  },
+  "pickHelp": {
+    "message": "Kliknutím chat vyberete. Podržením klávesy Shift a kliknutím vyberete celý rozsah. Potom v postranním panelu zvolte „$1“."
+  }
+}

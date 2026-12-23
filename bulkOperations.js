@@ -109,7 +109,7 @@ async function bulkRunConversations() {
     .map((checkbox) => checkbox.closest(window.Selectors.CONVERSATION_SELECTOR)?.getAttribute("href"))
     .filter(Boolean);
   const total = targets.length;
-  console.log(`Starting bulk ${adapter.actionVerb} of ${total} conversations`);
+  console.log(`Starting bulk ${adapter.action} of ${total} conversations`);
 
   circuitBreaker.reset();
   showProgressIndicator(total, adapter);
@@ -139,7 +139,7 @@ async function bulkRunConversations() {
 
       try {
         const result = await circuitBreaker.execute(() =>
-          runRowAction(href, adapter.actionVerb, {
+          runRowAction(href, adapter.action, {
             index: currentIndex,
             totalCount: total,
             successRate: currentSuccessRate,
@@ -171,7 +171,7 @@ async function bulkRunConversations() {
 
   const wasCancelled = cancelRequested;
   console.log(
-    `Bulk ${adapter.actionVerb} ${wasCancelled ? "stopped" : "completed"}. Success: ${successCount}, Errors: ${errorCount}, Success Rate: ${Math.round(currentSuccessRate * 100)}%`
+    `Bulk ${adapter.action} ${wasCancelled ? "stopped" : "completed"}. Success: ${successCount}, Errors: ${errorCount}, Success Rate: ${Math.round(currentSuccessRate * 100)}%`
   );
 
   showSummary(successCount, errorCount, total, adapter, wasCancelled);
@@ -214,11 +214,10 @@ function ensureRunPanelStyles() {
       animation: tidy-run-in 0.2s cubic-bezier(0.22, 1, 0.36, 1) both;
     }
     #${PROGRESS_ID} .tidy-run-figure {
-      font-size: 30px;
+      font-size: 18px;
       font-weight: 600;
-      letter-spacing: -0.035em;
       font-variant-numeric: tabular-nums;
-      line-height: 1;
+      line-height: 1.3;
     }
     #${PROGRESS_ID} .tidy-run-caption {
       margin-top: 8px;
@@ -281,11 +280,14 @@ function showProgressIndicator(totalCount, adapter) {
   panel.id = PROGRESS_ID;
   panel.setAttribute("role", "status");
   panel.setAttribute("aria-live", "polite");
+  const { t, n, language, direction } = window.Tidy.text;
+  panel.lang = language;
+  panel.dir = direction;
   panel.innerHTML = `
-    <div class="tidy-run-figure"><span id="tidy-run-done">0</span> / ${totalCount}</div>
-    <div class="tidy-run-caption" id="tidy-run-caption">${adapter.actionVerbIng} your ${adapter.displayName} chats…</div>
+    <div class="tidy-run-figure">${t(adapter.action === "delete" ? "deleting" : "archiving")}</div>
+    <div class="tidy-run-caption" id="tidy-run-caption">${t("progress", n(0), n(totalCount))}</div>
     <div class="tidy-run-track"><div class="tidy-run-fill" id="tidy-run-fill"></div></div>
-    <button type="button" class="tidy-run-cancel" id="tidy-run-cancel">Stop</button>
+    <button type="button" class="tidy-run-cancel" id="tidy-run-cancel">${t("stop")}</button>
   `;
   backdrop.appendChild(panel);
   document.body.appendChild(backdrop);
@@ -293,19 +295,17 @@ function showProgressIndicator(totalCount, adapter) {
   panel.querySelector("#tidy-run-cancel").addEventListener("click", () => {
     cancelRequested = true;
     const btn = panel.querySelector("#tidy-run-cancel");
-    if (btn) {
-      btn.disabled = true;
-      btn.textContent = "Stopping…";
-    }
+    if (btn) btn.disabled = true;
     const caption = panel.querySelector("#tidy-run-caption");
-    if (caption) caption.textContent = "Finishing the current chat, then stopping…";
+    if (caption) caption.textContent = t("stopping");
   });
 }
 
 function updateProgressIndicator(current, total) {
-  const done = document.getElementById("tidy-run-done");
+  const { t, n } = window.Tidy.text;
+  const caption = document.getElementById("tidy-run-caption");
   const fill = document.getElementById("tidy-run-fill");
-  if (done) done.textContent = String(current);
+  if (caption && !cancelRequested) caption.textContent = t("progress", n(current), n(total));
   if (fill) fill.style.width = `${Math.round((current / total) * 100)}%`;
 }
 
@@ -330,24 +330,16 @@ function showSummary(successCount, errorCount, totalCount, adapter, wasCancelled
     document.body.appendChild(backdrop);
   }
 
-  // Reads as one sentence with the figure above it — "12 / chats deleted in
-  // Claude." — matching the confirmation dialog's phrasing.
-  const noun = successCount === 1 ? "chat" : "chats";
+  const { t, tn, language, direction } = window.Tidy.text;
   const skipped = totalCount - successCount - errorCount;
+  const line = (text, extra = "") => `<div class="tidy-run-caption ${extra}">${text}</div>`;
 
-  const failedLine = errorCount
-    ? `<div class="tidy-run-caption tidy-run-failed">${errorCount} couldn’t be ${adapter.actionVerbPast}. Select those again to retry.</div>`
-    : "";
-  const stoppedLine =
-    wasCancelled && skipped > 0
-      ? `<div class="tidy-run-caption">Stopped — ${skipped} left untouched. Select them again to finish.</div>`
-      : "";
-
+  panel.lang = language;
+  panel.dir = direction;
   panel.innerHTML = `
-    <div class="tidy-run-figure">${successCount}</div>
-    <div class="tidy-run-caption">${noun} ${adapter.actionVerbPast} in ${adapter.displayName}.</div>
-    ${failedLine}
-    ${stoppedLine}
+    <div class="tidy-run-figure">${tn(adapter.action === "delete" ? "doneDelete" : "doneArchive", successCount)}</div>
+    ${errorCount ? line(tn("leftFailed", errorCount), "tidy-run-failed") : ""}
+    ${wasCancelled && skipped > 0 ? line(tn("leftSkipped", skipped)) : ""}
   `;
 
   setTimeout(hideProgressIndicator, errorCount || (wasCancelled && skipped > 0) ? 6000 : 2200);

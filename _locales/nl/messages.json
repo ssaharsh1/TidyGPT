@@ -1,0 +1,341 @@
+{
+  "lang": {
+    "message": "nl"
+  },
+  "extName": {
+    "message": "Chats in bulk verwijderen & archiveren — ChatGPT, Claude, Gemini"
+  },
+  "extDescription": {
+    "message": "Ruim ChatGPT, Claude en Gemini op: filter op datum of woord, maak een back-up en verwijder of archiveer in bulk. Zonder account."
+  },
+  "cleanUp": {
+    "message": "Opruimen"
+  },
+  "title": {
+    "message": "$1 opruimen"
+  },
+  "close": {
+    "message": "Sluiten"
+  },
+  "viewActive": {
+    "message": "Chats"
+  },
+  "viewArchived": {
+    "message": "Gearchiveerd"
+  },
+  "loading": {
+    "message": "Je chats worden geladen"
+  },
+  "loadingCount_one": {
+    "message": "Tot nu toe $1 chat"
+  },
+  "loadingCount_other": {
+    "message": "Tot nu toe $1 chats"
+  },
+  "waiting": {
+    "message": "$1 vraagt om een korte pauze. We gaan verder over $2 s."
+  },
+  "cutoffLabel": {
+    "message": "Toon chats die voor het laatst zijn gebruikt vóór"
+  },
+  "cutoffAll": {
+    "message": "Alle chats, hoe oud ook"
+  },
+  "cutoffBefore": {
+    "message": "Laatst gebruikt vóór $1"
+  },
+  "shown_one": {
+    "message": "$1 chat"
+  },
+  "shown_other": {
+    "message": "$1 chats"
+  },
+  "search": {
+    "message": "Zoeken in titels"
+  },
+  "keepSpecial": {
+    "message": "Chats met ster en in projecten bewaren"
+  },
+  "selectAll_one": {
+    "message": "$1 chat selecteren"
+  },
+  "selectAll_other": {
+    "message": "Alle $1 chats selecteren"
+  },
+  "clearSelection": {
+    "message": "Selectie wissen"
+  },
+  "selectMonth": {
+    "message": "Alles selecteren: $1"
+  },
+  "undated": {
+    "message": "Zonder datum"
+  },
+  "untitled": {
+    "message": "Chat zonder titel"
+  },
+  "open": {
+    "message": "Openen in nieuw tabblad: $1"
+  },
+  "keep": {
+    "message": "Bewaren"
+  },
+  "kept": {
+    "message": "Beschermd"
+  },
+  "keepHint": {
+    "message": "Deze chat beschermen tegen bulkacties"
+  },
+  "unkeepHint": {
+    "message": "Deze chat niet meer beschermen"
+  },
+  "starred": {
+    "message": "Met ster"
+  },
+  "project": {
+    "message": "In project"
+  },
+  "selected_one": {
+    "message": "$1 geselecteerd"
+  },
+  "selected_other": {
+    "message": "$1 geselecteerd"
+  },
+  "selectedNone": {
+    "message": "Niets geselecteerd"
+  },
+  "hiddenByFilter": {
+    "message": "$1 niet zichtbaar"
+  },
+  "showSelected": {
+    "message": "Selectie tonen"
+  },
+  "showAll": {
+    "message": "Alle chats tonen"
+  },
+  "delete": {
+    "message": "Verwijderen"
+  },
+  "archive": {
+    "message": "Archiveren"
+  },
+  "unarchive": {
+    "message": "Terugzetten"
+  },
+  "deleteN": {
+    "message": "$1 verwijderen"
+  },
+  "archiveN": {
+    "message": "$1 archiveren"
+  },
+  "unarchiveN": {
+    "message": "$1 terugzetten"
+  },
+  "emptyActive": {
+    "message": "Geen chats. $1 is al opgeruimd."
+  },
+  "emptyArchived": {
+    "message": "Geen gearchiveerde chats."
+  },
+  "noMatches": {
+    "message": "Geen chats gevonden. Probeer een latere datum of een ander woord."
+  },
+  "confirmDelete_one": {
+    "message": "$1 chat verwijderen?"
+  },
+  "confirmDelete_other": {
+    "message": "$1 chats verwijderen?"
+  },
+  "confirmArchive_one": {
+    "message": "$1 chat archiveren?"
+  },
+  "confirmArchive_other": {
+    "message": "$1 chats archiveren?"
+  },
+  "confirmUnarchive_one": {
+    "message": "$1 chat terugzetten?"
+  },
+  "confirmUnarchive_other": {
+    "message": "$1 chats terugzetten?"
+  },
+  "warnDelete": {
+    "message": "Dit kan niet ongedaan worden gemaakt."
+  },
+  "warnArchive": {
+    "message": "Ze verdwijnen uit je zijbalk, maar blijven in $1. Via het tabblad Gearchiveerd haal je ze terug."
+  },
+  "warnUnarchive": {
+    "message": "Ze komen terug in je chatlijst."
+  },
+  "backupFirst": {
+    "message": "Eerst een back-up op deze computer opslaan"
+  },
+  "backupHint": {
+    "message": "Een ZIP met alle berichten als leesbare tekst. Er wordt niets geüpload."
+  },
+  "backUp_one": {
+    "message": "Back-up maken van $1 chat"
+  },
+  "backUp_other": {
+    "message": "Back-up maken van $1 chats"
+  },
+  "back": {
+    "message": "Terug"
+  },
+  "cancel": {
+    "message": "Annuleren"
+  },
+  "backingUp": {
+    "message": "Je back-up wordt opgeslagen"
+  },
+  "backupDone_one": {
+    "message": "Back-up van $1 chat opgeslagen"
+  },
+  "backupDone_other": {
+    "message": "Back-up van $1 chats opgeslagen"
+  },
+  "backupCheck": {
+    "message": "Controleer of $1 in je downloads staat voordat je iets verwijdert."
+  },
+  "backupMissed_one": {
+    "message": "$1 chat kon niet volledig worden opgeslagen en blijft daarom bewaard."
+  },
+  "backupMissed_other": {
+    "message": "$1 chats konden niet volledig worden opgeslagen en blijven daarom bewaard."
+  },
+  "backupNone": {
+    "message": "Er kon geen enkele chat worden opgeslagen, dus er is niets verwijderd."
+  },
+  "deleting": {
+    "message": "Bezig met verwijderen"
+  },
+  "archiving": {
+    "message": "Bezig met archiveren"
+  },
+  "unarchiving": {
+    "message": "Bezig met terugzetten"
+  },
+  "progress": {
+    "message": "$1 van $2"
+  },
+  "verifying": {
+    "message": "Controleren of $1 alle wijzigingen heeft doorgevoerd"
+  },
+  "clicking": {
+    "message": "De rest gaat via de menu’s van $1. Houd dit tabblad open."
+  },
+  "stop": {
+    "message": "Stoppen"
+  },
+  "stopping": {
+    "message": "Lopende chats worden nog afgerond"
+  },
+  "doneDelete_one": {
+    "message": "$1 chat verwijderd"
+  },
+  "doneDelete_other": {
+    "message": "$1 chats verwijderd"
+  },
+  "doneArchive_one": {
+    "message": "$1 chat gearchiveerd"
+  },
+  "doneArchive_other": {
+    "message": "$1 chats gearchiveerd"
+  },
+  "doneUnarchive_one": {
+    "message": "$1 chat teruggezet"
+  },
+  "doneUnarchive_other": {
+    "message": "$1 chats teruggezet"
+  },
+  "leftSkipped_one": {
+    "message": "$1 chat is niet aangeraakt."
+  },
+  "leftSkipped_other": {
+    "message": "$1 chats zijn niet aangeraakt."
+  },
+  "leftUnknown_one": {
+    "message": "$1 chat kon niet worden gecontroleerd. Vernieuw de pagina om te zien of hij weg is."
+  },
+  "leftUnknown_other": {
+    "message": "$1 chats konden niet worden gecontroleerd. Vernieuw de pagina om te zien of ze weg zijn."
+  },
+  "leftFailed_one": {
+    "message": "Bij $1 chat is het niet gelukt."
+  },
+  "leftFailed_other": {
+    "message": "Bij $1 chats is het niet gelukt."
+  },
+  "tryAgain": {
+    "message": "Opnieuw proberen"
+  },
+  "retryLeft": {
+    "message": "$1 opnieuw proberen"
+  },
+  "undo": {
+    "message": "Ongedaan maken"
+  },
+  "refresh": {
+    "message": "$1 vernieuwen"
+  },
+  "keepCleaning": {
+    "message": "Verder opruimen"
+  },
+  "why_auth": {
+    "message": "Je bent uitgelogd bij $1. Log in en probeer het opnieuw."
+  },
+  "why_blocked": {
+    "message": "$1 heeft het verzoek geblokkeerd. Vernieuw de pagina en probeer het opnieuw."
+  },
+  "why_rate": {
+    "message": "$1 beperkt het aantal verzoeken. Wacht een paar minuten en probeer het opnieuw."
+  },
+  "why_network": {
+    "message": "De verbinding is weggevallen. Controleer je internet en probeer het opnieuw."
+  },
+  "why_server": {
+    "message": "$1 heeft nu problemen. Probeer het over een paar minuten opnieuw."
+  },
+  "why_shape": {
+    "message": "$1 heeft iets veranderd waar deze extensie op vertrouwt."
+  },
+  "loadFailed": {
+    "message": "Je chats zijn niet geladen"
+  },
+  "useSidebar": {
+    "message": "Kiezen in de zijbalk"
+  },
+  "actionTitle": {
+    "message": "TidyGPT: ruim je AI-chats op"
+  },
+  "popupIntro": {
+    "message": "Open ChatGPT, Claude of Gemini om je chats op te ruimen."
+  },
+  "popupReady": {
+    "message": "Je hele $1-geschiedenis in één lijst."
+  },
+  "popupSwitch": {
+    "message": "TidyGPT in- of uitschakelen"
+  },
+  "on": {
+    "message": "Aan"
+  },
+  "off": {
+    "message": "Uit"
+  },
+  "deleteAndArchive": {
+    "message": "Verwijderen, archiveren"
+  },
+  "review": {
+    "message": "Schrijf een review"
+  },
+  "done": {
+    "message": "Klaar"
+  },
+  "pickTitle": {
+    "message": "Kies chats in de zijbalk"
+  },
+  "pickHelp": {
+    "message": "Klik op een chat om die te selecteren. Houd Shift ingedrukt en klik om een reeks te selecteren. Kies daarna ‘$1’ in de zijbalk."
+  }
+}

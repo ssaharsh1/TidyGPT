@@ -1,0 +1,341 @@
+{
+  "lang": {
+    "message": "sv"
+  },
+  "extName": {
+    "message": "Radera & arkivera chattar i bulk — ChatGPT, Claude, Gemini"
+  },
+  "extDescription": {
+    "message": "Städa ChatGPT, Claude och Gemini: filtrera på ålder eller ord, säkerhetskopiera och radera eller arkivera i bulk. Utan konto."
+  },
+  "cleanUp": {
+    "message": "Städa"
+  },
+  "title": {
+    "message": "Städa $1"
+  },
+  "close": {
+    "message": "Stäng"
+  },
+  "viewActive": {
+    "message": "Chattar"
+  },
+  "viewArchived": {
+    "message": "Arkiverade"
+  },
+  "loading": {
+    "message": "Läser in dina chattar"
+  },
+  "loadingCount_one": {
+    "message": "$1 chatt hittills"
+  },
+  "loadingCount_other": {
+    "message": "$1 chattar hittills"
+  },
+  "waiting": {
+    "message": "$1 bad om en kort paus. Fortsätter om $2 s."
+  },
+  "cutoffLabel": {
+    "message": "Visa chattar som senast användes före"
+  },
+  "cutoffAll": {
+    "message": "Alla chattar, oavsett ålder"
+  },
+  "cutoffBefore": {
+    "message": "Senast använda före $1"
+  },
+  "shown_one": {
+    "message": "$1 chatt"
+  },
+  "shown_other": {
+    "message": "$1 chattar"
+  },
+  "search": {
+    "message": "Sök bland titlar"
+  },
+  "keepSpecial": {
+    "message": "Behåll stjärnmärkta och projektchattar"
+  },
+  "selectAll_one": {
+    "message": "Markera $1 chatt"
+  },
+  "selectAll_other": {
+    "message": "Markera alla $1 chattar"
+  },
+  "clearSelection": {
+    "message": "Avmarkera alla"
+  },
+  "selectMonth": {
+    "message": "Markera alla: $1"
+  },
+  "undated": {
+    "message": "Utan datum"
+  },
+  "untitled": {
+    "message": "Chatt utan titel"
+  },
+  "open": {
+    "message": "Öppna i ny flik: $1"
+  },
+  "keep": {
+    "message": "Behåll"
+  },
+  "kept": {
+    "message": "Skyddad"
+  },
+  "keepHint": {
+    "message": "Skydda chatten från massåtgärder"
+  },
+  "unkeepHint": {
+    "message": "Sluta skydda chatten"
+  },
+  "starred": {
+    "message": "Stjärnmärkt"
+  },
+  "project": {
+    "message": "I projekt"
+  },
+  "selected_one": {
+    "message": "$1 markerad"
+  },
+  "selected_other": {
+    "message": "$1 markerade"
+  },
+  "selectedNone": {
+    "message": "Inget markerat"
+  },
+  "hiddenByFilter": {
+    "message": "$1 visas inte"
+  },
+  "showSelected": {
+    "message": "Visa markerade"
+  },
+  "showAll": {
+    "message": "Visa alla chattar"
+  },
+  "delete": {
+    "message": "Radera"
+  },
+  "archive": {
+    "message": "Arkivera"
+  },
+  "unarchive": {
+    "message": "Återställ"
+  },
+  "deleteN": {
+    "message": "Radera $1"
+  },
+  "archiveN": {
+    "message": "Arkivera $1"
+  },
+  "unarchiveN": {
+    "message": "Återställ $1"
+  },
+  "emptyActive": {
+    "message": "Inga chattar här. $1 är redan städat."
+  },
+  "emptyArchived": {
+    "message": "Inga arkiverade chattar."
+  },
+  "noMatches": {
+    "message": "Inga chattar matchar. Prova ett senare datum eller ett annat ord."
+  },
+  "confirmDelete_one": {
+    "message": "Radera $1 chatt?"
+  },
+  "confirmDelete_other": {
+    "message": "Radera $1 chattar?"
+  },
+  "confirmArchive_one": {
+    "message": "Arkivera $1 chatt?"
+  },
+  "confirmArchive_other": {
+    "message": "Arkivera $1 chattar?"
+  },
+  "confirmUnarchive_one": {
+    "message": "Återställa $1 chatt?"
+  },
+  "confirmUnarchive_other": {
+    "message": "Återställa $1 chattar?"
+  },
+  "warnDelete": {
+    "message": "Det går inte att ångra."
+  },
+  "warnArchive": {
+    "message": "De försvinner från sidofältet men finns kvar i $1. Du kan hämta tillbaka dem under fliken Arkiverade."
+  },
+  "warnUnarchive": {
+    "message": "De kommer tillbaka till din chattlista."
+  },
+  "backupFirst": {
+    "message": "Spara en säkerhetskopia på den här datorn först"
+  },
+  "backupHint": {
+    "message": "En ZIP-fil med alla meddelanden som läsbar text. Inget laddas upp."
+  },
+  "backUp_one": {
+    "message": "Säkerhetskopiera $1 chatt"
+  },
+  "backUp_other": {
+    "message": "Säkerhetskopiera $1 chattar"
+  },
+  "back": {
+    "message": "Tillbaka"
+  },
+  "cancel": {
+    "message": "Avbryt"
+  },
+  "backingUp": {
+    "message": "Sparar säkerhetskopian"
+  },
+  "backupDone_one": {
+    "message": "$1 chatt säkerhetskopierad"
+  },
+  "backupDone_other": {
+    "message": "$1 chattar säkerhetskopierade"
+  },
+  "backupCheck": {
+    "message": "Kontrollera att $1 finns bland dina nedladdningar innan du raderar något."
+  },
+  "backupMissed_one": {
+    "message": "$1 chatt kunde inte sparas i sin helhet och behålls därför."
+  },
+  "backupMissed_other": {
+    "message": "$1 chattar kunde inte sparas i sin helhet och behålls därför."
+  },
+  "backupNone": {
+    "message": "Inga chattar kunde säkerhetskopieras, så inget raderades."
+  },
+  "deleting": {
+    "message": "Raderar"
+  },
+  "archiving": {
+    "message": "Arkiverar"
+  },
+  "unarchiving": {
+    "message": "Återställer"
+  },
+  "progress": {
+    "message": "$1 av $2"
+  },
+  "verifying": {
+    "message": "Kontrollerar att $1 genomförde alla ändringar"
+  },
+  "clicking": {
+    "message": "Slutför via menyerna i $1. Håll fliken öppen."
+  },
+  "stop": {
+    "message": "Stoppa"
+  },
+  "stopping": {
+    "message": "Avslutar pågående chattar och stannar sedan"
+  },
+  "doneDelete_one": {
+    "message": "$1 chatt raderad"
+  },
+  "doneDelete_other": {
+    "message": "$1 chattar raderade"
+  },
+  "doneArchive_one": {
+    "message": "$1 chatt arkiverad"
+  },
+  "doneArchive_other": {
+    "message": "$1 chattar arkiverade"
+  },
+  "doneUnarchive_one": {
+    "message": "$1 chatt återställd"
+  },
+  "doneUnarchive_other": {
+    "message": "$1 chattar återställda"
+  },
+  "leftSkipped_one": {
+    "message": "$1 chatt lämnades orörd."
+  },
+  "leftSkipped_other": {
+    "message": "$1 chattar lämnades orörda."
+  },
+  "leftUnknown_one": {
+    "message": "$1 chatt kunde inte kontrolleras. Ladda om sidan för att se om den är borta."
+  },
+  "leftUnknown_other": {
+    "message": "$1 chattar kunde inte kontrolleras. Ladda om sidan för att se om de är borta."
+  },
+  "leftFailed_one": {
+    "message": "Det gick inte för $1 chatt."
+  },
+  "leftFailed_other": {
+    "message": "Det gick inte för $1 chattar."
+  },
+  "tryAgain": {
+    "message": "Försök igen"
+  },
+  "retryLeft": {
+    "message": "Försök igen med $1"
+  },
+  "undo": {
+    "message": "Ångra"
+  },
+  "refresh": {
+    "message": "Ladda om $1"
+  },
+  "keepCleaning": {
+    "message": "Fortsätt städa"
+  },
+  "why_auth": {
+    "message": "Du är utloggad från $1. Logga in och försök igen."
+  },
+  "why_blocked": {
+    "message": "$1 blockerade begäran. Ladda om sidan och försök igen."
+  },
+  "why_rate": {
+    "message": "$1 begränsar antalet förfrågningar. Vänta några minuter och försök igen."
+  },
+  "why_network": {
+    "message": "Anslutningen bröts. Kontrollera internet och försök igen."
+  },
+  "why_server": {
+    "message": "$1 har problem just nu. Försök igen om några minuter."
+  },
+  "why_shape": {
+    "message": "$1 har ändrat något som tillägget är beroende av."
+  },
+  "loadFailed": {
+    "message": "Dina chattar lästes inte in"
+  },
+  "useSidebar": {
+    "message": "Välj i sidofältet"
+  },
+  "actionTitle": {
+    "message": "TidyGPT: städa bland dina AI-chattar"
+  },
+  "popupIntro": {
+    "message": "Öppna ChatGPT, Claude eller Gemini för att städa bland dina chattar."
+  },
+  "popupReady": {
+    "message": "Hela din historik i $1, i en enda lista."
+  },
+  "popupSwitch": {
+    "message": "Slå på eller av TidyGPT"
+  },
+  "on": {
+    "message": "På"
+  },
+  "off": {
+    "message": "Av"
+  },
+  "deleteAndArchive": {
+    "message": "Radera, arkivera"
+  },
+  "review": {
+    "message": "Skriv en recension"
+  },
+  "done": {
+    "message": "Klart"
+  },
+  "pickTitle": {
+    "message": "Välj chattar i sidofältet"
+  },
+  "pickHelp": {
+    "message": "Klicka på en chatt för att markera den. Håll ned Skift och klicka för att markera flera i rad. Välj sedan ”$1” i sidofältet."
+  }
+}

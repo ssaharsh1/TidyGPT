@@ -1,4 +1,7 @@
 {
+  "lang": {
+    "message": "en"
+  },
   "extName": {
     "message": "Bulk Delete & Archive Chats — ChatGPT, Claude, Gemini"
   },
@@ -301,5 +304,38 @@
   },
   "useSidebar": {
     "message": "Pick from the sidebar"
+  },
+  "actionTitle": {
+    "message": "TidyGPT: clean up your AI chats"
+  },
+  "popupIntro": {
+    "message": "Open ChatGPT, Claude or Gemini to clean up your chats."
+  },
+  "popupReady": {
+    "message": "Your whole $1 history, in one list."
+  },
+  "popupSwitch": {
+    "message": "Turn TidyGPT on or off"
+  },
+  "on": {
+    "message": "On"
+  },
+  "off": {
+    "message": "Off"
+  },
+  "deleteAndArchive": {
+    "message": "Delete, archive"
+  },
+  "review": {
+    "message": "Leave a review"
+  },
+  "done": {
+    "message": "Done"
+  },
+  "pickTitle": {
+    "message": "Pick chats in the sidebar"
+  },
+  "pickHelp": {
+    "message": "Click a chat to select it. Hold Shift and click to select a range. Then choose “$1” in the sidebar."
   }
 }

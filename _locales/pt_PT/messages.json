@@ -1,0 +1,341 @@
+{
+  "lang": {
+    "message": "pt-PT"
+  },
+  "extName": {
+    "message": "Eliminar e arquivar conversas em massa — ChatGPT, Claude, Gemini"
+  },
+  "extDescription": {
+    "message": "Limpe o ChatGPT, o Claude e o Gemini: filtre por data ou palavra, guarde uma cópia e elimine ou arquive em massa. Sem registo."
+  },
+  "cleanUp": {
+    "message": "Limpar conversas"
+  },
+  "title": {
+    "message": "Limpar o $1"
+  },
+  "close": {
+    "message": "Fechar"
+  },
+  "viewActive": {
+    "message": "Conversas"
+  },
+  "viewArchived": {
+    "message": "Arquivadas"
+  },
+  "loading": {
+    "message": "A carregar as suas conversas"
+  },
+  "loadingCount_one": {
+    "message": "$1 conversa até agora"
+  },
+  "loadingCount_other": {
+    "message": "$1 conversas até agora"
+  },
+  "waiting": {
+    "message": "O $1 pediu uma pequena pausa. Continua dentro de $2 s."
+  },
+  "cutoffLabel": {
+    "message": "Mostrar conversas usadas pela última vez antes de"
+  },
+  "cutoffAll": {
+    "message": "Todas as conversas, de qualquer data"
+  },
+  "cutoffBefore": {
+    "message": "Última utilização antes de $1"
+  },
+  "shown_one": {
+    "message": "$1 conversa"
+  },
+  "shown_other": {
+    "message": "$1 conversas"
+  },
+  "search": {
+    "message": "Pesquisar títulos"
+  },
+  "keepSpecial": {
+    "message": "Manter favoritas e conversas de projetos"
+  },
+  "selectAll_one": {
+    "message": "Selecionar $1 conversa"
+  },
+  "selectAll_other": {
+    "message": "Selecionar todas as $1 conversas"
+  },
+  "clearSelection": {
+    "message": "Limpar seleção"
+  },
+  "selectMonth": {
+    "message": "Selecionar tudo: $1"
+  },
+  "undated": {
+    "message": "Sem data"
+  },
+  "untitled": {
+    "message": "Conversa sem título"
+  },
+  "open": {
+    "message": "Abrir num novo separador: $1"
+  },
+  "keep": {
+    "message": "Manter"
+  },
+  "kept": {
+    "message": "Protegida"
+  },
+  "keepHint": {
+    "message": "Proteger esta conversa das ações em massa"
+  },
+  "unkeepHint": {
+    "message": "Deixar de proteger esta conversa"
+  },
+  "starred": {
+    "message": "Favorita"
+  },
+  "project": {
+    "message": "Em projeto"
+  },
+  "selected_one": {
+    "message": "$1 selecionada"
+  },
+  "selected_other": {
+    "message": "$1 selecionadas"
+  },
+  "selectedNone": {
+    "message": "Nada selecionado"
+  },
+  "hiddenByFilter": {
+    "message": "$1 não visíveis"
+  },
+  "showSelected": {
+    "message": "Ver selecionadas"
+  },
+  "showAll": {
+    "message": "Ver todas as conversas"
+  },
+  "delete": {
+    "message": "Eliminar"
+  },
+  "archive": {
+    "message": "Arquivar"
+  },
+  "unarchive": {
+    "message": "Desarquivar"
+  },
+  "deleteN": {
+    "message": "Eliminar $1"
+  },
+  "archiveN": {
+    "message": "Arquivar $1"
+  },
+  "unarchiveN": {
+    "message": "Desarquivar $1"
+  },
+  "emptyActive": {
+    "message": "Não há conversas. O $1 já está arrumado."
+  },
+  "emptyArchived": {
+    "message": "Não há conversas arquivadas."
+  },
+  "noMatches": {
+    "message": "Nenhuma conversa corresponde. Experimente uma data mais recente ou outra palavra."
+  },
+  "confirmDelete_one": {
+    "message": "Eliminar $1 conversa?"
+  },
+  "confirmDelete_other": {
+    "message": "Eliminar $1 conversas?"
+  },
+  "confirmArchive_one": {
+    "message": "Arquivar $1 conversa?"
+  },
+  "confirmArchive_other": {
+    "message": "Arquivar $1 conversas?"
+  },
+  "confirmUnarchive_one": {
+    "message": "Desarquivar $1 conversa?"
+  },
+  "confirmUnarchive_other": {
+    "message": "Desarquivar $1 conversas?"
+  },
+  "warnDelete": {
+    "message": "Esta ação não pode ser anulada."
+  },
+  "warnArchive": {
+    "message": "Saem da barra lateral, mas continuam no $1. Pode recuperá-las no separador Arquivadas."
+  },
+  "warnUnarchive": {
+    "message": "Voltam à sua lista de conversas."
+  },
+  "backupFirst": {
+    "message": "Guardar primeiro uma cópia neste computador"
+  },
+  "backupHint": {
+    "message": "Um ZIP com todas as mensagens em texto legível. Nada é enviado."
+  },
+  "backUp_one": {
+    "message": "Guardar cópia de $1 conversa"
+  },
+  "backUp_other": {
+    "message": "Guardar cópia de $1 conversas"
+  },
+  "back": {
+    "message": "Voltar"
+  },
+  "cancel": {
+    "message": "Cancelar"
+  },
+  "backingUp": {
+    "message": "A guardar a cópia"
+  },
+  "backupDone_one": {
+    "message": "Cópia de $1 conversa guardada"
+  },
+  "backupDone_other": {
+    "message": "Cópia de $1 conversas guardada"
+  },
+  "backupCheck": {
+    "message": "Confirme que $1 está nas suas transferências antes de eliminar seja o que for."
+  },
+  "backupMissed_one": {
+    "message": "Não foi possível guardar $1 conversa na íntegra, por isso será mantida."
+  },
+  "backupMissed_other": {
+    "message": "Não foi possível guardar $1 conversas na íntegra, por isso serão mantidas."
+  },
+  "backupNone": {
+    "message": "Não foi possível guardar nenhuma conversa, por isso nada foi eliminado."
+  },
+  "deleting": {
+    "message": "A eliminar"
+  },
+  "archiving": {
+    "message": "A arquivar"
+  },
+  "unarchiving": {
+    "message": "A desarquivar"
+  },
+  "progress": {
+    "message": "$1 de $2"
+  },
+  "verifying": {
+    "message": "A confirmar que o $1 aplicou todas as alterações"
+  },
+  "clicking": {
+    "message": "A concluir através dos menus do próprio $1. Mantenha este separador aberto."
+  },
+  "stop": {
+    "message": "Parar"
+  },
+  "stopping": {
+    "message": "A terminar as conversas em curso antes de parar"
+  },
+  "doneDelete_one": {
+    "message": "$1 conversa eliminada"
+  },
+  "doneDelete_other": {
+    "message": "$1 conversas eliminadas"
+  },
+  "doneArchive_one": {
+    "message": "$1 conversa arquivada"
+  },
+  "doneArchive_other": {
+    "message": "$1 conversas arquivadas"
+  },
+  "doneUnarchive_one": {
+    "message": "$1 conversa desarquivada"
+  },
+  "doneUnarchive_other": {
+    "message": "$1 conversas desarquivadas"
+  },
+  "leftSkipped_one": {
+    "message": "$1 conversa ficou intacta."
+  },
+  "leftSkipped_other": {
+    "message": "$1 conversas ficaram intactas."
+  },
+  "leftUnknown_one": {
+    "message": "Não foi possível verificar $1 conversa. Atualize a página para ver se desapareceu."
+  },
+  "leftUnknown_other": {
+    "message": "Não foi possível verificar $1 conversas. Atualize a página para ver se desapareceram."
+  },
+  "leftFailed_one": {
+    "message": "$1 conversa não foi processada."
+  },
+  "leftFailed_other": {
+    "message": "$1 conversas não foram processadas."
+  },
+  "tryAgain": {
+    "message": "Tentar novamente"
+  },
+  "retryLeft": {
+    "message": "Tentar $1 novamente"
+  },
+  "undo": {
+    "message": "Anular"
+  },
+  "refresh": {
+    "message": "Atualizar o $1"
+  },
+  "keepCleaning": {
+    "message": "Continuar a limpar"
+  },
+  "why_auth": {
+    "message": "Tem a sessão terminada no $1. Inicie sessão e tente novamente."
+  },
+  "why_blocked": {
+    "message": "O $1 bloqueou o pedido. Atualize a página e tente novamente."
+  },
+  "why_rate": {
+    "message": "O $1 está a limitar os pedidos. Aguarde alguns minutos e tente novamente."
+  },
+  "why_network": {
+    "message": "A ligação caiu. Verifique a sua internet e tente novamente."
+  },
+  "why_server": {
+    "message": "O $1 está com problemas neste momento. Tente novamente dentro de alguns minutos."
+  },
+  "why_shape": {
+    "message": "O $1 mudou algo de que esta extensão depende."
+  },
+  "loadFailed": {
+    "message": "Não foi possível carregar as suas conversas"
+  },
+  "useSidebar": {
+    "message": "Escolher na barra lateral"
+  },
+  "actionTitle": {
+    "message": "TidyGPT: limpe as suas conversas de IA"
+  },
+  "popupIntro": {
+    "message": "Abra o ChatGPT, o Claude ou o Gemini para limpar as suas conversas."
+  },
+  "popupReady": {
+    "message": "Todo o seu histórico do $1 numa única lista."
+  },
+  "popupSwitch": {
+    "message": "Ativar ou desativar o TidyGPT"
+  },
+  "on": {
+    "message": "Ativado"
+  },
+  "off": {
+    "message": "Desativado"
+  },
+  "deleteAndArchive": {
+    "message": "Eliminar, arquivar"
+  },
+  "review": {
+    "message": "Avaliar a extensão"
+  },
+  "done": {
+    "message": "Concluído"
+  },
+  "pickTitle": {
+    "message": "Escolha conversas na barra lateral"
+  },
+  "pickHelp": {
+    "message": "Clique numa conversa para a selecionar. Mantenha Shift premido e clique para selecionar um intervalo. Depois, escolha “$1” na barra lateral."
+  }
+}

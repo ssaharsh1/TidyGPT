@@ -2,7 +2,10 @@
 // _locales/<lang>/messages.json, so translating it needs no code changes.
 (() => {
   const Tidy = (globalThis.Tidy = globalThis.Tidy || {});
-  const language = chrome.i18n.getUILanguage();
+  // The language these files are actually showing, which isn't always the
+  // browser's: a Finnish browser gets our English, and English text with
+  // Finnish dates in it reads like a mistake.
+  const language = chrome.i18n.getMessage("lang") || "en";
   const plural = new Intl.PluralRules(language);
   const number = new Intl.NumberFormat(language);
 
@@ -22,11 +25,16 @@
   const shortMonth = new Intl.DateTimeFormat(language, { month: "short", year: "numeric" });
   const dayMonth = new Intl.DateTimeFormat(language, { day: "numeric", month: "short" });
 
+  // Many languages write months in lower case, even where a heading starts.
+  const capitalize = (text) => text.charAt(0).toLocaleUpperCase(language) + text.slice(1);
+
   Tidy.text = {
+    language,
+    direction: ["ar", "he"].includes(language) ? "rtl" : "ltr",
     t,
     tn,
     n: (value) => number.format(value),
-    monthYear: (ms) => monthYear.format(ms),
+    monthYear: (ms) => capitalize(monthYear.format(ms)),
     shortMonth: (ms) => shortMonth.format(ms),
     dayMonth: (ms) => dayMonth.format(ms),
   };
