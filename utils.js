@@ -47,38 +47,91 @@ async function tidyWaitForElement(selector, parent = document, timeout = 800) {
   return null;
 }
 
-async function tidyFindElementWithFallback(selectors, parent = document, timeout = 800) {
-  for (const selector of selectors) {
-    const element = await tidyWaitForElement(selector, parent, timeout);
-    if (element) return element;
+// Polls all of `selectors` together, preferring the earliest that matches.
+async function tidyWaitForAny(selectors, parent = document, timeout = 800) {
+  const startedAt = Date.now();
+  for (;;) {
+    for (const selector of selectors) {
+      const element = parent.querySelector(selector);
+      if (element) return element;
+    }
+    if (Date.now() - startedAt >= timeout) return null;
+    await tidyDelay(20);
   }
-  return null;
 }
 
-// Polls for an element matching one of `selectors` whose text content
-// includes one of `textMatches` (case-insensitive). Used for menu items and
-// dialog buttons that don't expose a stable data-testid.
+// Polls for an element matching one of `selectors` whose text matches one of
+// `textMatches` (case-insensitive). Used for menu items and dialog buttons
+// that don't expose a stable data-testid. A whole-label match beats a partial
+// one: in some languages "Remove from project" contains the word for "Delete".
 async function tidyWaitForTextMatch(selectors, textMatches, parent = document, timeout = 800) {
   const startedAt = Date.now();
   let pollInterval = 15;
   const lowerTexts = textMatches.map((t) => t.toLowerCase());
+  // "Sil" is Turkish for delete, but it's also inside plenty of other words.
+  const partials = lowerTexts.filter((t) => t.length > 3 || /[^\x00-\x7f]/.test(t));
+  const textOf = (el) => el.textContent.trim().toLowerCase();
   while (Date.now() - startedAt < timeout) {
-    for (const selector of selectors) {
-      const elements = parent.querySelectorAll(selector);
-      const match = Array.from(elements).find((el) => {
-        const text = el.textContent.trim().toLowerCase();
-        return lowerTexts.some((t) => text.includes(t));
-      });
-      if (match) return match;
-    }
+    const elements = selectors.flatMap((selector) => Array.from(parent.querySelectorAll(selector)));
+    const match =
+      elements.find((el) => lowerTexts.includes(textOf(el))) ||
+      elements.find((el) => partials.some((t) => textOf(el).includes(t)));
+    if (match) return match;
     if (Date.now() - startedAt > timeout / 2) pollInterval = 25;
     await tidyDelay(pollInterval);
   }
   return null;
 }
 
-function tidyDispatchHover(el) {
-  el.dispatchEvent(new MouseEvent("mouseover", { view: window, bubbles: true, cancelable: true }));
+function tidyHover(el) {
+  const init = { view: window, bubbles: true, cancelable: true };
+  el.dispatchEvent(new PointerEvent("pointerover", { ...init, pointerType: "mouse" }));
+  el.dispatchEvent(new MouseEvent("mouseover", init));
+}
+
+// Closes a menu we opened but found nothing in, so it isn't left hanging over
+// the next row's.
+function tidyDismissMenu() {
+  const target = document.querySelector('[role="menu"]') || document.body;
+  target.dispatchEvent(new KeyboardEvent("keydown", { key: "Escape", bubbles: true, cancelable: true }));
+}
+
+// Finds a list by walking up from its first link to the smallest ancestor
+// that holds the most of them.
+function tidyDensestAncestor(linkSelector, maxDepth) {
+  let best = null;
+  let bestScore = 0;
+  let node = document.querySelector(linkSelector)?.parentElement;
+  for (let depth = 0; depth < maxDepth && node; depth++) {
+    const score = node.querySelectorAll(linkSelector).length;
+    if (score > bestScore) {
+      bestScore = score;
+      best = node;
+    }
+    node = node.parentElement;
+  }
+  return best;
+}
+
+// Finds a chat's row by where it links to. Sites redraw their sidebar while we
+// work, so an element captured earlier may be detached, or worse, reused for a
+// different chat. The address is the only identity worth trusting.
+function tidyFindRow(href) {
+  return window.findHistoryContainer()?.querySelector(`a[href="${CSS.escape(href)}"]`) || null;
+}
+
+// Clicking a menu only asks the site to do something. The row leaving the list
+// is the evidence that it did. Two looks in a row, with the list itself on
+// screen, so a redraw in progress isn't mistaken for a deletion.
+async function tidyWaitForRowGone(href, timeout = 5000) {
+  const startedAt = Date.now();
+  let missing = 0;
+  while (Date.now() - startedAt < timeout) {
+    if (!window.findHistoryContainer() || tidyFindRow(href)) missing = 0;
+    else if (++missing === 2) return true;
+    await tidyDelay(80);
+  }
+  return false;
 }
 
 // Scales a base delay up when a batch is large or the running success rate
@@ -148,8 +201,12 @@ window.tidyRemoveAllCheckboxes = tidyRemoveAllCheckboxes;
 window.TidyDom = {
   delay: tidyDelay,
   waitForElement: tidyWaitForElement,
-  findElementWithFallback: tidyFindElementWithFallback,
   waitForTextMatch: tidyWaitForTextMatch,
-  dispatchHover: tidyDispatchHover,
+  waitForAny: tidyWaitForAny,
+  findRow: tidyFindRow,
+  waitForRowGone: tidyWaitForRowGone,
+  hover: tidyHover,
+  dismissMenu: tidyDismissMenu,
+  densestAncestor: tidyDensestAncestor,
   adaptiveDelay: tidyAdaptiveDelay,
 };

@@ -10,30 +10,22 @@ if (typeof window.TidySiteAdapter === "undefined") {
     CONVERSATION_SELECTOR: 'a[href^="/app/"]',
     TITLE_SELECTOR: null, // aria-label on the row link already carries the title
     rowSelector: 'gem-nav-list-item[data-test-id="conversation"]',
-    rowMenuTriggerSelector: 'button[aria-label^="More options for"]',
+    // The label is translated; the rest work in any language.
+    rowMenuTriggers: [
+      'button[aria-label^="More options for"]',
+      '[data-test-id="actions-menu-button"]',
+      'button[aria-haspopup="menu"]',
+    ],
     deleteMenuItemSelector: '[data-test-id="delete-button"]',
     confirmDialogSelector: 'mat-dialog-container[role="dialog"]',
-    confirmButtonTextMatches: ["delete"],
+    confirmButtonSelector: '[data-test-id="confirm-button"]',
   };
 
   function findHistoryContainer() {
     const known = document.querySelector(selectors.HISTORY);
     if (known) return known;
 
-    const firstChat = document.querySelector(selectors.CONVERSATION_SELECTOR);
-    if (!firstChat) return null;
-    let best = null;
-    let bestScore = 0;
-    let node = firstChat.parentElement;
-    for (let depth = 0; depth < 30 && node; depth++) {
-      const score = node.querySelectorAll(selectors.CONVERSATION_SELECTOR).length;
-      if (score > bestScore) {
-        bestScore = score;
-        best = node;
-      }
-      node = node.parentElement;
-    }
-    return best;
+    return window.TidyDom.densestAncestor(selectors.CONVERSATION_SELECTOR, 30);
   }
 
   // Sit directly above the "Recents" conversation list, so the card is
@@ -50,23 +42,29 @@ if (typeof window.TidySiteAdapter === "undefined") {
     return { element: node, position: "before" };
   }
 
-  async function performAction(checkbox, ctx) {
+  async function performAction(link, action, ctx) {
+    if (action !== "delete") return false;
     const { totalCount, successRate } = ctx;
     const { delay, waitForTextMatch, adaptiveDelay } = window.TidyDom;
 
-    const row = checkbox.closest(selectors.rowSelector);
+    const row = link.closest(selectors.rowSelector) || link.parentElement;
     if (!row) return false;
-
-    const trigger = row.querySelector(selectors.rowMenuTriggerSelector);
-    if (!trigger) return false;
 
     const releaseMenuMutex = await ctx.menuMutex.acquire();
     try {
+      window.TidyDom.hover(link);
+      const trigger = await window.TidyDom.waitForAny(selectors.rowMenuTriggers, row, 700);
+      if (!trigger) return false;
       trigger.click();
       await delay(adaptiveDelay(60, totalCount, successRate));
 
-      const deleteItem = await window.TidyDom.waitForElement(selectors.deleteMenuItemSelector, document, 500);
-      if (!deleteItem) return false;
+      const deleteItem =
+        (await window.TidyDom.waitForElement(selectors.deleteMenuItemSelector, document, 500)) ||
+        (await waitForTextMatch(['[role="menuitem"]'], window.TidyWords.delete, document, 300));
+      if (!deleteItem) {
+        window.TidyDom.dismissMenu();
+        return false;
+      }
 
       deleteItem.click();
       await delay(adaptiveDelay(60, totalCount, successRate));
@@ -74,7 +72,9 @@ if (typeof window.TidySiteAdapter === "undefined") {
       const dialog = await window.TidyDom.waitForElement(selectors.confirmDialogSelector, document, 600);
       if (!dialog) return false;
 
-      const confirmButton = await waitForTextMatch(["button"], selectors.confirmButtonTextMatches, dialog, 500);
+      const confirmButton =
+        dialog.querySelector(selectors.confirmButtonSelector) ||
+        (await waitForTextMatch(["button"], window.TidyWords.delete, dialog, 500));
       if (!confirmButton) return false;
 
       confirmButton.click();
@@ -95,6 +95,7 @@ if (typeof window.TidySiteAdapter === "undefined") {
     requiresSecondConfirm: true,
     preferFixedMount: false,
     concurrencyPrefetch: 1,
+    clickActions: ["delete"],
     selectors,
     isActivePage() {
       return true;

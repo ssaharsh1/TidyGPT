@@ -17,9 +17,7 @@ if (typeof window.TidySiteAdapter === "undefined") {
     rowMenuTriggerSelector: 'button[aria-label^="More options for"]',
     rowMenuTriggerFallbacks: ['button[aria-haspopup="menu"]', "button[aria-expanded]"],
     deleteMenuItemSelector: '[data-testid="delete-chat-trigger"]',
-    deleteMenuItemTextMatches: ["delete"],
     confirmDialogSelector: '[role="alertdialog"]',
-    confirmButtonTextMatches: ["delete"],
   };
 
   function findHistoryContainer() {
@@ -32,22 +30,7 @@ if (typeof window.TidySiteAdapter === "undefined") {
     const sidebar = document.querySelector('nav[aria-label="Sidebar"]');
     if (sidebar && sidebar.querySelector(selectors.CONVERSATION_SELECTOR)) return sidebar;
 
-    // Fallback: ancestor-walk from the first conversation link, scored by
-    // link density, same technique as the ChatGPT adapter.
-    const firstChat = document.querySelector(selectors.CONVERSATION_SELECTOR);
-    if (!firstChat) return null;
-    let best = null;
-    let bestScore = 0;
-    let node = firstChat.parentElement;
-    for (let depth = 0; depth < 25 && node; depth++) {
-      const score = node.querySelectorAll(selectors.CONVERSATION_SELECTOR).length;
-      if (score > bestScore) {
-        bestScore = score;
-        best = node;
-      }
-      node = node.parentElement;
-    }
-    return best;
+    return window.TidyDom.densestAncestor(selectors.CONVERSATION_SELECTOR, 25);
   }
 
   // Claude's rail has no "Library" item for the generic anchor logic to
@@ -74,10 +57,8 @@ if (typeof window.TidySiteAdapter === "undefined") {
 
   // The row element that owns the hover-revealed menu trigger: a <tr> on
   // /recents, or the `div.relative.group` wrapper in the sidebar.
-  function resolveRow(checkbox) {
-    const link = checkbox.closest(selectors.CONVERSATION_SELECTOR);
-    const from = link || checkbox;
-    return from.closest("tr") || from.closest(selectors.sidebarRowSelector) || link?.parentElement || null;
+  function resolveRow(link) {
+    return link.closest("tr") || link.closest(selectors.sidebarRowSelector) || link.parentElement;
   }
 
   // The trigger is mounted only while the row is hovered, so synthesize a
@@ -107,11 +88,12 @@ if (typeof window.TidySiteAdapter === "undefined") {
     return null;
   }
 
-  async function performAction(checkbox, ctx) {
+  async function performAction(link, action, ctx) {
+    if (action !== "delete") return false;
     const { totalCount, successRate } = ctx;
     const { delay, waitForTextMatch, waitForElement, adaptiveDelay } = window.TidyDom;
 
-    const row = resolveRow(checkbox);
+    const row = resolveRow(link);
     if (!row) return false;
 
     const releaseMenuMutex = await ctx.menuMutex.acquire();
@@ -124,8 +106,11 @@ if (typeof window.TidySiteAdapter === "undefined") {
 
       const deleteItem =
         (await waitForElement(selectors.deleteMenuItemSelector, document, 400)) ||
-        (await waitForTextMatch(['[role="menuitem"]'], selectors.deleteMenuItemTextMatches, document, 300));
-      if (!deleteItem) return false;
+        (await waitForTextMatch(['[role="menuitem"]'], window.TidyWords.delete, document, 300));
+      if (!deleteItem) {
+        window.TidyDom.dismissMenu();
+        return false;
+      }
 
       deleteItem.click();
       await delay(adaptiveDelay(60, totalCount, successRate));
@@ -133,7 +118,7 @@ if (typeof window.TidySiteAdapter === "undefined") {
       const dialog = await waitForElement(selectors.confirmDialogSelector, document, 600);
       if (!dialog) return false;
 
-      const confirmButton = await waitForTextMatch(["button"], selectors.confirmButtonTextMatches, dialog, 500);
+      const confirmButton = await waitForTextMatch(["button"], window.TidyWords.delete, dialog, 500);
       if (!confirmButton) return false;
 
       confirmButton.click();
@@ -154,6 +139,7 @@ if (typeof window.TidySiteAdapter === "undefined") {
     requiresSecondConfirm: true,
     preferFixedMount: false,
     concurrencyPrefetch: 1,
+    clickActions: ["delete"],
     selectors,
     isActivePage() {
       return true;

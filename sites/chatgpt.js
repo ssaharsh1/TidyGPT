@@ -1,99 +1,75 @@
-// Site adapter for chat.openai.com / chatgpt.com.
-// Behavior ported as-is from the pre-rewrite bulkArchiveConversations.js —
-// this site's selectors already work in production, so the rewrite only
-// relocates the logic behind the adapter interface without changing it.
+// Site adapter for chat.openai.com / chatgpt.com: where the sidebar is, and
+// how to work a row's own menu when the engine needs to fall back to clicking.
 if (typeof window.TidySiteAdapter === "undefined") {
   const selectors = {
     HISTORY: '[id^="history"]',
     CONVERSATION_SELECTOR: 'a[href*="/c/"]',
-    TITLE_SELECTOR: ".relative.grow.overflow-hidden.whitespace-nowrap",
-    INTERACTIVE_ELEMENT_SELECTOR: "button",
-    threeDotButtonFallbacks: [
+    // Most specific first. The last ones carried this extension before
+    // ChatGPT gave the button a test id.
+    menuTrigger: [
+      'button[data-testid^="history-item-"][data-testid$="-options"]',
+      'button[aria-haspopup="menu"]',
       '[id^="radix-"]',
       '[data-testid*="menu"]',
       'button[aria-haspopup="true"]',
-      'button[aria-expanded]',
+      "button[aria-expanded]",
     ],
-    interactiveElementFallbacks: ["button", '[role="button"]', "a[href]"],
-    menuItemSelectors: ['div[role="menuitem"]', 'button[role="menuitem"]', '[data-testid*="archive"]', '[data-testid*="Archive"]'],
-    menuItemTextMatches: ["Archive", "归档", "封存"],
+    menuItem: ['[role="menuitem"]'],
+    menuItemById: {
+      archive: '[data-testid="archive-chat-menu-item"]',
+      delete: '[data-testid="delete-chat-menu-item"]',
+    },
+    confirmDialog: '[role="dialog"], [role="alertdialog"]',
+    confirmButtonById: '[data-testid="delete-conversation-confirm-button"]',
   };
 
   function findHistoryContainer() {
     const legacy = document.querySelector(selectors.HISTORY);
     if (legacy) return legacy;
-
-    const firstChat = document.querySelector(selectors.CONVERSATION_SELECTOR);
-    if (!firstChat) return null;
-
-    let best = null;
-    let bestScore = 0;
-    let node = firstChat.parentElement;
-    for (let depth = 0; depth < 45 && node; depth++) {
-      const score = node.querySelectorAll(selectors.CONVERSATION_SELECTOR).length;
-      if (score > bestScore) {
-        bestScore = score;
-        best = node;
-      }
-      node = node.parentElement;
-    }
-    return best;
+    return window.TidyDom.densestAncestor(selectors.CONVERSATION_SELECTOR, 45);
   }
 
-  // checkbox.parentElement is the flex container addCheckboxes.js wraps
-  // around the row's original content (including any nested controls);
-  // its own parentElement is the conversation <a> itself, which is where
-  // ChatGPT renders the three-dot trigger.
-  async function performAction(checkbox, ctx) {
-    const { totalCount, successRate } = ctx;
-    const { delay, findElementWithFallback, waitForTextMatch } = window.TidyDom;
+  async function performAction(link, action, ctx) {
+    const { delay, hover, waitForAny, waitForTextMatch, waitForElement, adaptiveDelay } = window.TidyDom;
+    const pace = (ms) => delay(adaptiveDelay(ms, ctx.totalCount, ctx.successRate));
 
-    const initialDelay = window.TidyDom.adaptiveDelay(10, totalCount, successRate);
-    await delay(initialDelay);
+    hover(link);
+    await pace(20);
 
-    const conversationElement = checkbox.parentElement;
-
-    const interactiveElement = await findElementWithFallback(
-      [selectors.INTERACTIVE_ELEMENT_SELECTOR, ...selectors.interactiveElementFallbacks],
-      conversationElement
-    );
-
-    if (!interactiveElement) {
-      if (totalCount <= 20) {
-        const title = conversationElement.querySelector(selectors.TITLE_SELECTOR)?.textContent || "this conversation";
-        console.log(`Skipping conversation - no interactive elements found: "${title}"`);
-      }
-      return false;
-    }
-
-    interactiveElement.dispatchEvent(new MouseEvent("mouseover", { view: window, bubbles: true, cancelable: true }));
-    await delay(window.TidyDom.adaptiveDelay(20, totalCount, successRate));
-
-    // Only one site menu can be open at a time; everything above this
-    // point (locating the row, hovering to reveal it) is safe to run
-    // concurrently across several rows, so it happens before the mutex.
-    const releaseMenuMutex = await ctx.menuMutex.acquire();
+    // Only one site menu can be open at a time. Hovering above is safe to
+    // overlap across rows; everything from here on is not.
+    const release = await ctx.menuMutex.acquire();
     try {
-      const threeDotButton = await findElementWithFallback(
-        selectors.threeDotButtonFallbacks,
-        conversationElement.parentElement,
-        800
-      );
+      const trigger = await waitForAny(selectors.menuTrigger, link, 1200);
+      if (!trigger) return false;
+      trigger.dispatchEvent(new PointerEvent("pointerdown", { bubbles: true, cancelable: true, pointerType: "mouse" }));
+      await pace(40);
 
-      if (!threeDotButton) return false;
+      const item =
+        (await waitForElement(selectors.menuItemById[action], document, 250)) ||
+        (await waitForTextMatch(selectors.menuItem, window.TidyWords[action], document, 800));
+      if (!item) {
+        window.TidyDom.dismissMenu();
+        return false;
+      }
+      item.click();
+      await pace(60);
+      if (action !== "delete") return true;
 
-      threeDotButton.dispatchEvent(new PointerEvent("pointerdown", { bubbles: true, cancelable: true, pointerType: "mouse" }));
-      await delay(window.TidyDom.adaptiveDelay(40, totalCount, successRate));
-
-      const archiveButton = await waitForTextMatch(selectors.menuItemSelectors, selectors.menuItemTextMatches, document, 800);
-
-      if (!archiveButton) return false;
-
-      archiveButton.click();
-      await delay(window.TidyDom.adaptiveDelay(60, totalCount, successRate));
+      const confirm =
+        (await waitForElement(selectors.confirmButtonById, document, 800)) ||
+        (await waitForTextMatch(
+          ["button"],
+          window.TidyWords.delete,
+          document.querySelector(selectors.confirmDialog) || document.createElement("div"),
+          500
+        ));
+      if (!confirm) return false;
+      confirm.click();
+      await pace(80);
       return true;
     } finally {
-      releaseMenuMutex();
+      release();
     }
   }
 
@@ -108,6 +84,7 @@ if (typeof window.TidySiteAdapter === "undefined") {
     restoreHint: "You can restore them from ChatGPT’s archived list.",
     preferFixedMount: false,
     concurrencyPrefetch: 4,
+    clickActions: ["archive", "delete"],
     selectors,
     isActivePage() {
       return true;

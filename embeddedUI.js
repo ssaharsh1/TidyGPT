@@ -596,6 +596,8 @@ if (window.tidyGPTInitialized) {
 
   const TIDY_ICON_DONE = `<svg viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/></svg>`;
 
+  const IDLE_LABEL = window.Tidy.text.t("cleanUp");
+
   function tidyClearCollapseTimer(buttonContainer) {
     const prev = buttonContainer.dataset.tidyCollapseTimer;
     if (prev) {
@@ -612,7 +614,7 @@ if (window.tidyGPTInitialized) {
     trigger.setAttribute("data-active", selecting ? "true" : "false");
     trigger.setAttribute("aria-pressed", selecting ? "true" : "false");
     trigger.setAttribute("aria-expanded", selecting ? "true" : "false");
-    label.textContent = selecting ? "Done" : "Select";
+    label.textContent = selecting ? "Done" : IDLE_LABEL;
     iconWrap.innerHTML = selecting ? TIDY_ICON_DONE : TIDY_ICON_SELECT;
   }
 
@@ -778,7 +780,7 @@ if (window.tidyGPTInitialized) {
     const label = document.createElement("span");
     label.id = "tidy-gpt-trigger-label";
     label.className = "tidy-gpt-row-label";
-    label.textContent = "Select";
+    label.textContent = IDLE_LABEL;
 
     const tally = document.createElement("span");
     tally.className = "tidy-gpt-tally";
@@ -829,7 +831,12 @@ if (window.tidyGPTInitialized) {
         exitSelectionMode(buttonContainer);
         return;
       }
+      openCleaner();
+    };
 
+    // Picking rows in the sidebar is the backup plan, offered by the cleanup
+    // screen when it can't load the full history.
+    buttonContainer.tidyStartSelection = () => {
       showActionButtons(buttonContainer);
 
       if (typeof window.addCheckboxes === "function") {
@@ -853,6 +860,17 @@ if (window.tidyGPTInitialized) {
         e.preventDefault();
         toggleSelection();
       }
+    });
+  }
+
+  function openCleaner() {
+    window.Tidy.cleaner.open({
+      onUseSidebar: () => {
+        // The card may have been remounted while the screen was open.
+        const container =
+          document.getElementById("tidy-gpt-sidebar-buttons") || document.getElementById("tidy-gpt-button-container");
+        container?.tidyStartSelection();
+      },
     });
   }
 
@@ -1118,6 +1136,8 @@ if (window.tidyGPTInitialized) {
     }
   }
 
+  let cacheTimer = null;
+
   // Function to initialize the embedded UI system with performance optimizations
   function initializeEmbeddedUI() {
     console.log("Initializing embedded UI...");
@@ -1139,8 +1159,9 @@ if (window.tidyGPTInitialized) {
       scheduleMountAttempts([400, 900, 1800, 3000, 5000]);
     });
 
-    // Clear caches periodically to prevent memory leaks
-    setInterval(() => {
+    // Clear caches periodically to prevent memory leaks. This function runs
+    // again on every in-app navigation, so guard against stacking timers.
+    cacheTimer ??= setInterval(() => {
       clearElementCache();
       if (typeof clearConversationCache === "function") clearConversationCache();
     }, 60000);
@@ -1392,34 +1413,26 @@ if (window.tidyGPTInitialized) {
     }
   }
 
+  // The popup's switch only writes the setting, and every open page reacts to
+  // the change here. The popup can't message the pages itself: without the
+  // "tabs" permission Chrome won't tell it which tabs are ours.
+  chrome.storage?.onChanged?.addListener((changes, area) => {
+    if (area === "sync" && changes.tidyGPTEnabled) toggleButtonVisibility(changes.tidyGPTEnabled.newValue !== false);
+  });
+
   // Listen for messages from the popup
   if (typeof chrome !== "undefined" && chrome.runtime && chrome.runtime.onMessage) {
     chrome.runtime.onMessage.addListener((msg, sender, sendResponse) => {
       if (!msg) return;
 
-      if (msg.type === "TIDY_TOGGLE") {
-        toggleButtonVisibility(!!msg.enabled);
+      if (msg.type === "TIDY_OPEN") {
+        if (!runInProgress) openCleaner();
         return;
       }
 
-      // The popup asks how many conversations are currently on the page so
-      // it can tell the user what this run would actually touch.
-      if (msg.type === "TIDY_GET_COUNT") {
-        const a = adapter();
-        let count = null;
-        try {
-          const container = window.findHistoryContainer?.();
-          if (container) count = container.querySelectorAll(window.Selectors.CONVERSATION_SELECTOR).length;
-        } catch (error) {
-          console.error("TidyGPT: could not count conversations:", error);
-        }
-        sendResponse({
-          site: a?.id ?? null,
-          displayName: a?.displayName ?? null,
-          actionLabel: a?.actionLabel ?? null,
-          destructive: !!a?.requiresSecondConfirm,
-          count,
-        });
+      // The popup asks which site it's looking at.
+      if (msg.type === "TIDY_HELLO") {
+        sendResponse({ displayName: adapter()?.displayName ?? null });
       }
     });
   }
