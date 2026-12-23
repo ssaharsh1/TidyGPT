@@ -1,0 +1,305 @@
+{
+  "extName": {
+    "message": "Bulk Delete & Archive Chats — ChatGPT, Claude, Gemini"
+  },
+  "extDescription": {
+    "message": "Clean up ChatGPT, Claude and Gemini. Select all, filter by age or keyword, back up, then delete or archive in bulk. No sign-in."
+  },
+  "cleanUp": {
+    "message": "Clean up"
+  },
+  "title": {
+    "message": "Clean up $1"
+  },
+  "close": {
+    "message": "Close"
+  },
+  "viewActive": {
+    "message": "Chats"
+  },
+  "viewArchived": {
+    "message": "Archived"
+  },
+  "loading": {
+    "message": "Loading your chats"
+  },
+  "loadingCount_one": {
+    "message": "$1 chat so far"
+  },
+  "loadingCount_other": {
+    "message": "$1 chats so far"
+  },
+  "waiting": {
+    "message": "$1 asked for a short break. Continuing in $2 s."
+  },
+  "cutoffLabel": {
+    "message": "Show chats last used before"
+  },
+  "cutoffAll": {
+    "message": "All chats, any age"
+  },
+  "cutoffBefore": {
+    "message": "Last used before $1"
+  },
+  "shown_one": {
+    "message": "$1 chat"
+  },
+  "shown_other": {
+    "message": "$1 chats"
+  },
+  "search": {
+    "message": "Search titles"
+  },
+  "keepSpecial": {
+    "message": "Keep starred and project chats"
+  },
+  "selectAll_one": {
+    "message": "Select $1 chat"
+  },
+  "selectAll_other": {
+    "message": "Select all $1 chats"
+  },
+  "clearSelection": {
+    "message": "Clear selection"
+  },
+  "selectMonth": {
+    "message": "Select all from $1"
+  },
+  "undated": {
+    "message": "No date"
+  },
+  "untitled": {
+    "message": "Untitled chat"
+  },
+  "open": {
+    "message": "Open in a new tab: $1"
+  },
+  "keep": {
+    "message": "Keep"
+  },
+  "kept": {
+    "message": "Kept"
+  },
+  "keepHint": {
+    "message": "Protect this chat from bulk actions"
+  },
+  "unkeepHint": {
+    "message": "Stop protecting this chat"
+  },
+  "starred": {
+    "message": "Starred"
+  },
+  "project": {
+    "message": "In a project"
+  },
+  "selected_one": {
+    "message": "$1 selected"
+  },
+  "selected_other": {
+    "message": "$1 selected"
+  },
+  "selectedNone": {
+    "message": "Nothing selected"
+  },
+  "hiddenByFilter": {
+    "message": "$1 not shown"
+  },
+  "showSelected": {
+    "message": "Show selected"
+  },
+  "showAll": {
+    "message": "Show all chats"
+  },
+  "delete": {
+    "message": "Delete"
+  },
+  "archive": {
+    "message": "Archive"
+  },
+  "unarchive": {
+    "message": "Unarchive"
+  },
+  "deleteN": {
+    "message": "Delete $1"
+  },
+  "archiveN": {
+    "message": "Archive $1"
+  },
+  "unarchiveN": {
+    "message": "Unarchive $1"
+  },
+  "emptyActive": {
+    "message": "No chats here. $1 is already tidy."
+  },
+  "emptyArchived": {
+    "message": "No archived chats."
+  },
+  "noMatches": {
+    "message": "No chats match. Try a later date or a different word."
+  },
+  "confirmDelete_one": {
+    "message": "Delete $1 chat?"
+  },
+  "confirmDelete_other": {
+    "message": "Delete $1 chats?"
+  },
+  "confirmArchive_one": {
+    "message": "Archive $1 chat?"
+  },
+  "confirmArchive_other": {
+    "message": "Archive $1 chats?"
+  },
+  "confirmUnarchive_one": {
+    "message": "Unarchive $1 chat?"
+  },
+  "confirmUnarchive_other": {
+    "message": "Unarchive $1 chats?"
+  },
+  "warnDelete": {
+    "message": "This can’t be undone."
+  },
+  "warnArchive": {
+    "message": "They leave your sidebar but stay in $1. You can bring them back from the Archived tab."
+  },
+  "warnUnarchive": {
+    "message": "They go back to your chat list."
+  },
+  "backupFirst": {
+    "message": "Save a backup to this computer first"
+  },
+  "backupHint": {
+    "message": "A ZIP with every message as readable text. Nothing is uploaded."
+  },
+  "backUp_one": {
+    "message": "Back up $1 chat"
+  },
+  "backUp_other": {
+    "message": "Back up $1 chats"
+  },
+  "back": {
+    "message": "Back"
+  },
+  "cancel": {
+    "message": "Cancel"
+  },
+  "backingUp": {
+    "message": "Saving your backup"
+  },
+  "backupDone_one": {
+    "message": "$1 chat backed up"
+  },
+  "backupDone_other": {
+    "message": "$1 chats backed up"
+  },
+  "backupCheck": {
+    "message": "Check that $1 is in your downloads before you delete anything."
+  },
+  "backupMissed_one": {
+    "message": "$1 chat couldn’t be saved in full, so it will be kept."
+  },
+  "backupMissed_other": {
+    "message": "$1 chats couldn’t be saved in full, so they will be kept."
+  },
+  "backupNone": {
+    "message": "No chats could be backed up, so nothing was deleted."
+  },
+  "deleting": {
+    "message": "Deleting"
+  },
+  "archiving": {
+    "message": "Archiving"
+  },
+  "unarchiving": {
+    "message": "Unarchiving"
+  },
+  "progress": {
+    "message": "$1 of $2"
+  },
+  "verifying": {
+    "message": "Checking that $1 applied every change"
+  },
+  "clicking": {
+    "message": "Finishing through $1’s own menus. Keep this tab open."
+  },
+  "stop": {
+    "message": "Stop"
+  },
+  "stopping": {
+    "message": "Finishing the current chats, then stopping"
+  },
+  "doneDelete_one": {
+    "message": "$1 chat deleted"
+  },
+  "doneDelete_other": {
+    "message": "$1 chats deleted"
+  },
+  "doneArchive_one": {
+    "message": "$1 chat archived"
+  },
+  "doneArchive_other": {
+    "message": "$1 chats archived"
+  },
+  "doneUnarchive_one": {
+    "message": "$1 chat unarchived"
+  },
+  "doneUnarchive_other": {
+    "message": "$1 chats unarchived"
+  },
+  "leftSkipped_one": {
+    "message": "$1 chat left untouched."
+  },
+  "leftSkipped_other": {
+    "message": "$1 chats left untouched."
+  },
+  "leftUnknown_one": {
+    "message": "$1 chat couldn’t be checked. Refresh to see whether it’s gone."
+  },
+  "leftUnknown_other": {
+    "message": "$1 chats couldn’t be checked. Refresh to see whether they’re gone."
+  },
+  "leftFailed_one": {
+    "message": "$1 chat didn’t go through."
+  },
+  "leftFailed_other": {
+    "message": "$1 chats didn’t go through."
+  },
+  "tryAgain": {
+    "message": "Try again"
+  },
+  "retryLeft": {
+    "message": "Retry $1"
+  },
+  "undo": {
+    "message": "Undo"
+  },
+  "refresh": {
+    "message": "Refresh $1"
+  },
+  "keepCleaning": {
+    "message": "Keep cleaning"
+  },
+  "why_auth": {
+    "message": "You’re signed out of $1. Sign in, then try again."
+  },
+  "why_blocked": {
+    "message": "$1 blocked the request. Refresh the page, then try again."
+  },
+  "why_rate": {
+    "message": "$1 is limiting requests. Wait a few minutes, then try again."
+  },
+  "why_network": {
+    "message": "The connection dropped. Check your internet, then try again."
+  },
+  "why_server": {
+    "message": "$1 is having trouble right now. Try again in a few minutes."
+  },
+  "why_shape": {
+    "message": "$1 changed something this extension relies on."
+  },
+  "loadFailed": {
+    "message": "Your chats didn’t load"
+  },
+  "useSidebar": {
+    "message": "Pick from the sidebar"
+  }
+}

@@ -16,3 +16,5 @@
 .DS_Store
 
 .idea
+# Built by dev/package.sh
+dist/

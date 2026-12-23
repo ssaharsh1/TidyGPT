@@ -1,74 +1,38 @@
-# TidyGPT Troubleshooting Guide
+# Troubleshooting
 
-This guide helps you resolve common issues with the TidyGPT Chrome extension on ChatGPT, Claude, and Gemini.
+## "Clean up" doesn't appear in the sidebar
 
-## Quick Checks
+1. Check that TidyGPT is on at `chrome://extensions` and in its popup.
+2. Refresh the page. Tabs that were open before you installed or updated TidyGPT need this once.
+3. Open the popup on that tab and use the button there instead.
 
-1. **Extension Status**: Go to `chrome://extensions/` and ensure TidyGPT is enabled
-2. **Popup Toggle**: Open the TidyGPT popup and confirm the "Enable TidyGPT" switch is on
-3. **Page Refresh**: Reload the page (Ctrl+Shift+R / Cmd+Shift+R)
-4. **Console Errors**: Press F12 → Console tab and look for messages starting with "TidyGPT"
+## "Your chats didn't load"
 
-## Common Issues
+The message says why:
 
-### Issue: The TidyGPT card / "Select" button doesn't appear
+- **You're signed out**: sign in to the site, then choose **Try again**.
+- **Limiting requests**: the site is slowing you down. Wait a few minutes.
+- **Blocked the request**: refresh the page, complete any check the site shows you, then try again.
+- **Changed something this extension relies on**: the site has probably been updated. **Pick from the sidebar** still works for chats you can see. Please open an issue.
 
-**Solutions**:
-1. Confirm the extension is enabled in `chrome://extensions/` and toggled on in the TidyGPT popup
-2. Refresh the page and wait a few seconds — the extension retries a few times if the sidebar mounts late, and upgrades from its fallback position to the sidebar once one appears
-3. Check the console for `TidyGPT: no site adapter registered` — this means the content script didn't match the page correctly; refreshing usually fixes it
+## "… asked for a short break"
 
-### Issue: Checkboxes don't appear after clicking "Select"
+The site limits how fast chats can be changed. TidyGPT waits as long as it's told to, then carries on. Keep the tab open, or press **Stop**: nothing further is touched.
 
-**Solutions**:
-1. Make sure the sidebar is open and showing your conversation list
-2. Wait a moment — checkboxes are added in small batches
-3. Click "Select" again; it toggles selection mode on and off
+## Some chats didn't go through
 
-### Issue: Archive/Delete doesn't do anything after confirming
+They're still there. Choose **Retry**. If a chat "couldn't be checked", refresh the page to see whether it's gone.
 
-**Solutions**:
-1. Make sure at least one conversation is checked — the button shakes if nothing is selected
-2. Check the console for per-row errors; the extension retries each conversation up to 3 times before giving up on it
-3. If a whole batch is failing, the site's own UI may have changed its buttons or menu text — open an issue with the console output
+## Deleted chats still show in the sidebar
 
-### Issue: Some conversations in a large batch weren't processed
+The site's own list is out of date. Choose **Refresh** on the results screen.
 
-This can happen if that site's own menu didn't open in time (page was slow, or a lot of items were queued back-to-back). The end-of-batch summary reports how many succeeded vs. failed — select the remainder and try again.
+## A chat is missing from the list
 
-## Debug Information
+- Chats inside ChatGPT projects aren't listed yet.
+- On ChatGPT, archived chats are under the **Archived** tab.
+- Check the age cutoff and the search box.
 
-Useful console messages:
-- **"TidyGPT embedded UI loading..."** — content script loaded
-- **"Initializing embedded UI..."** — panel setup started
-- **"Starting bulk archive/delete of N conversations"** — a run started
-- **"Bulk archive/delete completed. Success: X, Errors: Y"** — a run finished
+## Reporting a problem
 
-## Getting Help
-
-If you're still experiencing issues:
-
-1. **Check Console**: Open browser console (F12) and look for error messages
-2. **Note the site and URL**: which of the three sites, and the exact page
-3. **Describe Steps**: what you did and what happened
-4. **Include Errors**: copy any error messages from the console
-5. **Open Issue**: create a new issue on GitHub with the details
-
-## Technical Details
-
-### Extension Files
-- `sites/chatgpt.js`, `sites/claude.js`, `sites/gemini.js` — per-site selectors and click sequences
-- `embeddedUI.js` — panel, selection UI, confirmation dialog
-- `addCheckboxes.js` — checkbox injection
-- `bulkOperations.js` — batch runner (retries, circuit breaker, concurrency)
-- `globals.js` / `utils.js` — shared state and helpers
-
-### Permissions
-The extension requests one permission: **storage** — it remembers whether TidyGPT is enabled, and whether you've seen the first-run hint.
-
-It does not request `tabs`, `host_permissions`, `scripting`, or `activeTab`. The popup can still message tabs and read their URL on chat.openai.com, chatgpt.com, claude.ai, and gemini.google.com without requesting `tabs`, because Chrome grants that implicitly for any origin already declared in `content_scripts` — which is where all the actual site interaction happens.
-
-### Browser Compatibility
-- Chrome 88+
-- Edge 88+ (Chromium-based)
-- Other Chromium-based browsers
+Open an issue with the site, what you did, and any lines starting with `TidyGPT` in the browser console (F12). Leave out chat titles and anything else private.

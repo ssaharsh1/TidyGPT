@@ -78,20 +78,21 @@ function checkPreviousCheckboxes(clickedCheckbox) {
   }
 }
 
+let shiftListenersAdded = false;
+
 function addShiftKeyEventListeners() {
-  console.log("Adding Shift key event listeners...");
-  
+  if (shiftListenersAdded) return; // once per page, not once per "Select"
+  shiftListenersAdded = true;
+
   // Use passive listeners for better performance
   document.addEventListener("keydown", (event) => {
     if (event.key === "Shift") {
-      console.log("Shift key pressed");
       window.shiftPressed = true;
     }
   }, { passive: true });
 
   document.addEventListener("keyup", (event) => {
     if (event.key === "Shift") {
-      console.log("Shift key released");
       window.shiftPressed = false;
     }
   }, { passive: true });

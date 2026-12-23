@@ -1,18 +1,19 @@
 # TidyGPT — 批量删除与归档对话
 
-`TidyGPT` 是一个 Chrome 扩展程序，用于批量清理 **ChatGPT**、**Claude**、**Gemini** 三个平台上的对话记录。在 ChatGPT 上执行归档（可恢复），在 Claude 和 Gemini 上执行删除（不可恢复）——所有操作都通过每个网站自身真实的界面按钮完成，不依赖任何逆向工程的内部接口。
+`TidyGPT` 是一个 Chrome 扩展程序，用于批量清理 **ChatGPT**、**Claude**、**Gemini** 上的对话记录。免费，无需注册，没有数量限制，也没有广告。
 
 # 使用说明
 
 1. 在 `chrome://extensions/` 中开启开发者模式，点击"加载已解压的扩展程序"，选择本项目文件夹。
-2. 打开 [ChatGPT](https://chat.openai.com)、[Claude](https://claude.ai) 或 [Gemini](https://gemini.google.com)。
-3. 在侧边栏中找到 TidyGPT 卡片，点击 **Select**。
-4. 点击对话进行选择，按住 Shift 点击可选中一个范围内的多个对话。
-5. 点击 **Archive**（ChatGPT）或 **Delete**（Claude / Gemini），在弹出的确认对话框中确认数量后，扩展会自动完成整批操作。
+2. 打开 [ChatGPT](https://chatgpt.com)、[Claude](https://claude.ai) 或 [Gemini](https://gemini.google.com)。
+3. 点击侧边栏中的 **Clean up**，扩展会加载您的全部对话。
+4. 拖动时间轴、搜索标题或直接全选，选出要清理的对话。点击 **Keep** 可保护某个对话。
+5. 点击 **Archive**（仅 ChatGPT）或 **Delete**，确认后自动完成。
 
 ## 注意事项
 
-- Claude 和 Gemini 上的删除操作**不可撤销**，扩展在执行前始终会显示一次包含确切数量的确认对话框。
-- 在 Claude 上，扩展直接使用侧边栏中每个对话的三点菜单，因此在侧边栏即可完成批量操作（`claude.ai/recents` 的 Chats 页面同样可用）。
+- 删除操作**不可撤销**。删除前可以勾选备份，将对话保存为本地 ZIP 文件。
+- 扩展在您已登录的标签页中调用网站自身使用的内部接口。这些接口没有公开文档，可能随时变化。
+- 所有请求只发送到您当前所在的网站，不会上传到任何其他服务器。
 
 更多细节请参阅英文版 [README.md](README.md)。

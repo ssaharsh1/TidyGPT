@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<!-- A stand-in for all three sites, for working on the extension without a
+     real account. Serve the project folder and open:
+       /dev/harness.html?site=chatgpt|claude|gemini
+     Options: n=300  dark=1  latency=40  fault=load|rate|act|signedout -->
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width">
+  <title>TidyGPT test page</title>
+  <style>
+    body { margin: 0; font: 14px system-ui; display: flex; height: 100vh; background: #fff; color: #1a1a1a; }
+    body.dark { background: #212121; color: #ececec; }
+    nav { width: 260px; padding: 10px; overflow-y: auto; background: rgb(128 128 128 / 0.09); box-sizing: border-box; }
+    nav a, nav .item { display: flex; justify-content: space-between; align-items: center; padding: 7px 9px; color: inherit; text-decoration: none; border-radius: 8px; }
+    nav a span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    main { flex: 1; display: grid; place-content: center; gap: 12px; }
+    [role=menu], [role=dialog], [role=alertdialog] { position: fixed; top: 80px; left: 280px; padding: 12px; background: #fff; color: #111; border: 1px solid #999; }
+  </style>
+</head>
+<body>
+  <nav aria-label="Sidebar"><div class="item">New chat</div><a href="/library">Library</a><conversations-list data-test-id="all-conversations" id="history"></conversations-list></nav>
+  <main><h1 id="where"></h1><input placeholder="Site message box" id="composer"></main>
+  <script src="mock-sites.js"></script>
+  <script>
+    const params = new URLSearchParams(location.search);
+    const site = params.get("site") || "chatgpt";
+    const fault = params.get("fault");
+    document.getElementById("where").textContent = `Pretend ${site}`;
+    if (params.has("dark")) document.body.classList.add("dark");
+
+    // --- the server
+    const mock = (window.mock = TidyMock.createMock(site, {
+      chats: TidyMock.makeChats(Number(params.get("n") || 300), { prefix: site === "gemini" ? "c_" : "chat" }),
+      latency: Number(params.get("latency") || 40),
+      signedOut: fault === "signedout",
+    }));
+    const isAct = (url, o) => o.method === "PATCH" || o.method === "DELETE" || /delete_many|GzXR5e/.test(url);
+    let limited = 0;
+    if (fault === "load") mock.faults.push((url) => (/conversations|MaZiqc/.test(url) ? new Response("{}", { status: 422 }) : undefined));
+    if (fault === "act") mock.faults.push((url, o) => (isAct(url, o) ? new Response("{}", { status: 422 }) : undefined));
+    if (fault === "rate") mock.faults.push((url, o) => (isAct(url, o) && ++limited % 12 === 0 ? new Response("", { status: 429, headers: { "retry-after": "4" } }) : undefined));
+    const realFetch = window.fetch.bind(window);
+    window.fetch = (url, options) => (/^\/(dev|_locales|manifest)/.test(url) ? realFetch(url, options) : mock.fetch(url, options));
+
+    // --- the sidebar, with the site's own menus for the click fallback
+    const PATHS = { chatgpt: "/c/", claude: "/chat/", gemini: "/app/" };
+    const bare = (id) => id.replace(/^c_/, "");
+    const pop = (html, role) => {
+      const el = Object.assign(document.createElement("div"), { innerHTML: html });
+      el.setAttribute("role", role);
+      document.body.append(el);
+      return el;
+    };
+    function drawSidebar() {
+      const list = document.getElementById("history");
+      list.replaceChildren(
+        ...mock.db.chats.filter((c) => !c.archived).slice(0, 28).map((chat) => {
+          const wrap = document.createElement(site === "gemini" ? "gem-nav-list-item" : "div");
+          wrap.className = "relative group";
+          wrap.dataset.testId = "conversation";
+          const link = document.createElement("a");
+          link.href = PATHS[site] + bare(chat.id);
+          link.innerHTML = "<span></span>";
+          link.firstChild.textContent = chat.title;
+          const button = document.createElement("button");
+          button.textContent = "…";
+          button.setAttribute("aria-haspopup", "menu");
+          const openMenu = (event) => {
+            event.preventDefault();
+            event.stopPropagation();
+            // German labels and no ids: the fallback has to cope without English.
+            const menu = pop('<div role="menuitem">Umbenennen</div><div role="menuitem">Archivieren</div><div role="menuitem">Löschen</div>', "menu");
+            const [, archive, remove] = menu.children;
+            archive.onclick = () => { menu.remove(); chat.archived = true; setTimeout(drawSidebar, 60); };
+            remove.onclick = () => {
+              menu.remove();
+              const dialog = pop("<button>Abbrechen</button><button>Löschen</button>", site === "claude" ? "alertdialog" : "dialog");
+              if (site === "gemini") { const mat = document.createElement("mat-dialog-container"); mat.setAttribute("role", "dialog"); mat.append(...dialog.childNodes); dialog.replaceWith(mat); mat.children[1].onclick = () => done(mat); }
+              else dialog.children[1].onclick = () => done(dialog);
+              function done(el) { el.remove(); mock.db.chats.splice(mock.db.chats.indexOf(chat), 1); setTimeout(drawSidebar, 60); }
+            };
+          };
+          button.addEventListener(site === "chatgpt" ? "pointerdown" : "click", openMenu);
+          (site === "chatgpt" ? link : wrap).append(...(site === "chatgpt" ? [button] : [link, button]));
+          if (site === "chatgpt") wrap.append(link);
+          return wrap;
+        })
+      );
+    }
+    drawSidebar();
+    // Like ChatGPT, steal typing for the message box. Our screen must resist.
+    document.addEventListener("keydown", (e) => { if (e.key.length === 1) document.getElementById("composer").focus(); });
+
+    // --- the extension APIs
+    const area = (name) => {
+      const read = () => JSON.parse(localStorage.getItem(`harness-${name}`) || "{}");
+      const pick = (all, keys) => (keys ? Object.fromEntries([keys].flat().filter((k) => k in all).map((k) => [k, all[k]])) : all);
+      return {
+        get: (keys, cb) => (cb ? void setTimeout(() => cb(pick(read(), keys))) : Promise.resolve(pick(read(), keys))),
+        set: (values, cb) => { localStorage.setItem(`harness-${name}`, JSON.stringify({ ...read(), ...values })); cb?.(); return Promise.resolve(); },
+      };
+    };
+    (async () => {
+      const messages = await (await realFetch("/_locales/en/messages.json")).json();
+      window.chrome = {
+        i18n: {
+          getUILanguage: () => navigator.language,
+          getMessage: (key, subs = []) => messages[key]?.message.replace(/\$(\d)/g, (_, i) => [subs].flat()[i - 1] ?? "") || "",
+        },
+        storage: { local: area("local"), sync: area("sync") },
+        runtime: { onMessage: { addListener() {} } },
+      };
+      const manifest = await (await realFetch("/manifest.json")).json();
+      const entry = manifest.content_scripts.find((c) => c.js.includes(`sites/${site}.js`));
+      for (const file of entry.js) {
+        await new Promise((resolve, reject) => {
+          const script = document.createElement("script");
+          Object.assign(script, { src: `/${file}`, onload: resolve, onerror: reject });
+          document.head.append(script);
+        });
+      }
+    })();
+  </script>
+</body>
+</html>

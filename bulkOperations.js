@@ -45,17 +45,24 @@ const circuitBreaker = {
   },
 };
 
-async function runWithRetry(checkbox, currentIndex, totalCount, successRate, menuMutex, maxRetries = 3) {
+// Works one row's menu, and only counts it once the row has left the list.
+//
+// The row is looked up again by its address before every attempt. A sidebar can
+// replace or recycle its elements while we work, and acting on a stale one
+// could delete something the user never picked.
+async function runRowAction(href, action, ctx, maxRetries = 3) {
   const adapter = window.TidySiteAdapter;
+  const { totalCount, successRate, index: currentIndex } = ctx;
+  let clicked = false;
   for (let attempt = 1; attempt <= maxRetries; attempt++) {
+    const link = window.TidyDom.findRow(href);
+    if (!link) return clicked;
     try {
-      const result = await adapter.performAction(checkbox, {
-        index: currentIndex,
-        totalCount,
-        successRate,
-        menuMutex,
-      });
-      if (result) return true;
+      const result = await adapter.performAction(link, action, ctx);
+      if (result) {
+        clicked = true;
+        if (await window.TidyDom.waitForRowGone(href)) return true;
+      }
 
       if (attempt < maxRetries) {
         const retryDelay = window.TidyDom.adaptiveDelay(100 * Math.pow(2, attempt - 1), totalCount, successRate);
@@ -98,7 +105,10 @@ async function bulkRunConversations() {
     return;
   }
 
-  const total = selectedConversations.length;
+  const targets = selectedConversations
+    .map((checkbox) => checkbox.closest(window.Selectors.CONVERSATION_SELECTOR)?.getAttribute("href"))
+    .filter(Boolean);
+  const total = targets.length;
   console.log(`Starting bulk ${adapter.actionVerb} of ${total} conversations`);
 
   circuitBreaker.reset();
@@ -124,12 +134,17 @@ async function bulkRunConversations() {
     // own UI in a state we didn't put it in and can't clean up.
     while (nextIndex < total && !cancelRequested) {
       const i = nextIndex++;
-      const checkbox = selectedConversations[i];
+      const href = targets[i];
       const currentIndex = i + 1;
 
       try {
         const result = await circuitBreaker.execute(() =>
-          runWithRetry(checkbox, currentIndex, total, currentSuccessRate, menuMutex)
+          runRowAction(href, adapter.actionVerb, {
+            index: currentIndex,
+            totalCount: total,
+            successRate: currentSuccessRate,
+            menuMutex,
+          })
         );
         if (result) {
           successCount++;
@@ -340,4 +355,24 @@ function showSummary(successCount, errorCount, totalCount, adapter, wasCancelled
 
 // Export for use in other modules
 window.bulkRunConversations = bulkRunConversations;
+
+// The engine's last resort when a site's endpoint stops answering: the same
+// menus, for whichever of its chats are on the page.
+const clickMutex = new window.TidySemaphore(1);
+window.TidyClickFallback = {
+  find(item) {
+    const provider = window.Tidy.providers[window.TidySiteAdapter.id];
+    return window.findHistoryContainer()?.querySelector(provider.linkFor(item.id)) || null;
+  },
+  canReach(item) {
+    return !!this.find(item);
+  },
+  async act(item, action) {
+    if (!window.TidySiteAdapter.clickActions.includes(action)) return false;
+    const link = this.find(item);
+    if (!link) return false;
+    const ctx = { index: 1, totalCount: 1, successRate: 1, menuMutex: clickMutex };
+    return runRowAction(link.getAttribute("href"), action, ctx, 2);
+  },
+};
 window.removeAllCheckboxes = removeAllCheckboxes;

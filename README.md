@@ -1,78 +1,66 @@
 # TidyGPT — Bulk Delete & Archive Chats
 
-A Chrome extension for cleaning up conversation history across **ChatGPT**, **Claude**, and **Gemini**. Select many conversations at once and archive (ChatGPT) or delete (Claude, Gemini) them in bulk — all through the sites' own real UI controls, no reverse-engineered APIs.
+A Chrome extension for cleaning up years of **ChatGPT**, **Claude** and **Gemini** chats. Free, with no account, no limits and no ads.
 
-## Features
+## What it does
 
-- **Works on three sites**: chat.openai.com, chatgpt.com, claude.ai, gemini.google.com
-- **Bulk select**: click conversations to select them, hold Shift to select a range
-- **One confirmation, then unattended**: a single "Delete/Archive N chats?" prompt, then the whole batch runs on its own
-- **Site-native actions only**: every archive/delete is a real click on that site's own button — nothing is faked or reverse-engineered
-- **Fast at scale**: prep work for upcoming rows overlaps with the menu-click sequence for the current one, instead of paying both costs serially per item
-- **Stays out of the way**: the card inherits each site's own theme, and the only on-page hint appears once, on your very first run — the instructions live in the extension popup instead
-- **Tells you what it will touch**: the popup reports how many chats are in view on the current site and which action applies there
+- **Loads your whole history**, not just the chats your sidebar has scrolled to
+- **Timeline cutoff**: drag to a month and see only what's older
+- **Search** titles, **select all**, select by month, or Shift-click a range
+- **Protects what matters**: mark any chat **Keep**; starred and project chats are kept by default
+- **Backs up first** if you ask: a ZIP of readable Markdown plus the raw data, saved to your computer
+- **Checks its work**: a chat only counts as deleted once the site confirms it or it's gone from your list
 
-## How it behaves per site
+| Site | Actions |
+| --- | --- |
+| ChatGPT | Archive, unarchive, delete |
+| Claude | Delete |
+| Gemini | Delete |
 
-| Site | Action | Where the panel lives |
-| --- | --- | --- |
-| ChatGPT | Archive (non-destructive) | Sidebar, next to "Library" |
-| Claude | Delete | Sidebar (also works on the **Chats** page at `claude.ai/recents`) |
-| Gemini | Delete | Sidebar, alongside your conversation list |
+Deleting can't be undone. Archiving can, from the **Archived** tab or the **Undo** button.
 
-Deletes on Claude and Gemini can't be undone — the extension always shows one confirmation dialog with the exact count before running, and never deletes anything without it.
+**Not covered yet:** chats inside ChatGPT projects don't appear in the list, so they're never touched.
 
-## Installation
+## How to use it
 
-1. Clone or download this repository
-2. Open Chrome and go to `chrome://extensions/`
-3. Enable "Developer mode" (top right)
-4. Click "Load unpacked" and select this folder
+1. Open [ChatGPT](https://chatgpt.com), [Claude](https://claude.ai) or [Gemini](https://gemini.google.com)
+2. Click **Clean up** in the sidebar, or in the extension's popup
+3. Pick chats, then choose **Archive** or **Delete** and confirm
 
-## How to Use
+## How it works, and what that means
 
-1. Go to [chat.openai.com](https://chat.openai.com), [claude.ai](https://claude.ai), or [gemini.google.com](https://gemini.google.com)
-2. Click **Select** in the TidyGPT card in the sidebar
-3. Click conversations to select them, or hold Shift and click to select a range
-4. Click **Archive** / **Delete** and confirm the count in the dialog
-5. The extension runs the batch and shows a summary when it's done
+TidyGPT runs in your own signed-in tab and calls the same internal web endpoints the site's own page uses. Those endpoints are **undocumented**: the sites can change them at any time. When one stops answering, TidyGPT falls back to clicking the site's own menus for the chats that are on the page.
 
-## File Structure
+## Privacy
 
-- `sites/chatgpt.js`, `sites/claude.js`, `sites/gemini.js` — per-site adapters: selectors, page-activity checks, and the actual click sequence for that site
-- `globals.js` — shared state plus a thin dispatcher onto the active site adapter
-- `addCheckboxes.js` — injects and manages the selection checkboxes
-- `bulkOperations.js` — runs the batch (retries, circuit breaker, bounded concurrency) against whichever adapter is active
-- `embeddedUI.js` — the in-page panel: mounting, the select/action UI, and the confirmation dialog
-- `utils.js` — shared async helpers (polling, delay, the concurrency semaphore) and user-info caching
-- `background.js` — background service worker
-- `manifest.json` — extension configuration (one `content_scripts` block per site)
+- Requests go only to the site you're on. There is no TidyGPT server and no analytics.
+- Your session token is read when needed to make those requests, held in memory, and never stored or sent anywhere else.
+- Chrome's extension storage holds your on/off setting, your preferences, and the ids of chats you marked **Keep**.
+- The only permission requested is `storage`.
 
 ## Development
 
-1. Clone the repository
-2. Load the extension as described in Installation
-3. Make changes to the code
-4. Reload the extension in `chrome://extensions/`
-5. Refresh the site you're testing on
+There's no build step and there are no dependencies. Load the folder at `chrome://extensions` with **Load unpacked**.
 
-The extension doesn't require a build step — it's plain JavaScript, loaded directly by Chrome.
+```sh
+node --test               # engine tests against mock sites
+node dev/e2e.js           # the packaged extension in a real Chromium, all sites mocked
+sh dev/package.sh         # dist/tidygpt-<version>.zip for the Chrome Web Store
+```
 
-## Contributing
+To work on the screen without a real account, serve the folder (`python3 -m http.server 8417`) and open `/dev/harness.html?site=chatgpt`. The options are listed at the top of that file.
 
-1. Fork the repository
-2. Create a feature branch
-3. Make your changes
-4. Test on all three sites
-5. Submit a pull request
-
-## License
-
-This project is licensed under the MIT License — see the LICENSE file for details.
+| Path | What's there |
+| --- | --- |
+| `engine/core.js` | Loads full histories; runs actions and verifies the results |
+| `engine/http.js` | Requests, retries, and shared rate-limit pauses |
+| `engine/providers/` | One file per site: how to list, act on, and read chats |
+| `engine/select.js`, `engine/backup.js` | Filtering and protection rules; the backup ZIP |
+| `ui/` | The cleanup screen |
+| `_locales/` | All text on that screen |
+| `sites/` | Where each sidebar is, and how to click its menus (the fallback) |
+| `embeddedUI.js`, `addCheckboxes.js`, `bulkOperations.js` | The sidebar card, and picking chats in the sidebar when a history won't load |
 
 ## Support
 
-If you encounter any issues or have questions:
-1. Check [TROUBLESHOOTING.md](TROUBLESHOOTING.md)
-2. Look at the browser console for error messages
-3. Open an issue on GitHub with details about the problem
+See [TROUBLESHOOTING.md](TROUBLESHOOTING.md), or open an issue on GitHub.
