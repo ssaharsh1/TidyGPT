@@ -1,0 +1,380 @@
+{
+  "lang": {
+    "message": "tr"
+  },
+  "extName": {
+    "message": "Sohbetleri toplu sil ve arşivle — ChatGPT, Claude, Gemini"
+  },
+  "extDescription": {
+    "message": "ChatGPT, Claude ve Gemini'yi temizleyin: tarihe veya kelimeye göre filtreleyin, yedekleyin, toplu silin ya da arşivleyin. Üyeliksiz."
+  },
+  "cleanUp": {
+    "message": "Temizle"
+  },
+  "title": {
+    "message": "$1 temizliği"
+  },
+  "close": {
+    "message": "Kapat"
+  },
+  "viewActive": {
+    "message": "Sohbetler"
+  },
+  "viewArchived": {
+    "message": "Arşiv"
+  },
+  "loading": {
+    "message": "Sohbetleriniz yükleniyor"
+  },
+  "loadingCount_one": {
+    "message": "Şu ana kadar $1 sohbet"
+  },
+  "loadingCount_other": {
+    "message": "Şu ana kadar $1 sohbet"
+  },
+  "waiting": {
+    "message": "$1 kısa bir ara istedi. $2 sn sonra devam edilecek."
+  },
+  "cutoffLabel": {
+    "message": "Şu tarihten önce son kez kullanılan sohbetleri göster"
+  },
+  "cutoffAll": {
+    "message": "Tüm sohbetler, tarih fark etmez"
+  },
+  "cutoffBefore": {
+    "message": "Son kullanım şundan önce: $1"
+  },
+  "shown_one": {
+    "message": "$1 sohbet"
+  },
+  "shown_other": {
+    "message": "$1 sohbet"
+  },
+  "search": {
+    "message": "Başlıklarda ara"
+  },
+  "keepSpecial": {
+    "message": "Yıldızlı ve projelerdeki sohbetleri koru"
+  },
+  "selectAll_one": {
+    "message": "$1 sohbeti seç"
+  },
+  "selectAll_other": {
+    "message": "$1 sohbetin tümünü seç"
+  },
+  "clearSelection": {
+    "message": "Seçimi temizle"
+  },
+  "selectMonth": {
+    "message": "Tümünü seç: $1"
+  },
+  "undated": {
+    "message": "Tarihsiz"
+  },
+  "untitled": {
+    "message": "Başlıksız sohbet"
+  },
+  "open": {
+    "message": "Yeni sekmede aç: $1"
+  },
+  "keep": {
+    "message": "Koru"
+  },
+  "kept": {
+    "message": "Korunuyor"
+  },
+  "keepHint": {
+    "message": "Bu sohbeti toplu işlemlerden koru"
+  },
+  "unkeepHint": {
+    "message": "Bu sohbeti korumayı bırak"
+  },
+  "starred": {
+    "message": "Yıldızlı"
+  },
+  "project": {
+    "message": "Projede"
+  },
+  "selected_one": {
+    "message": "$1 seçildi"
+  },
+  "selected_other": {
+    "message": "$1 seçildi"
+  },
+  "selectedNone": {
+    "message": "Hiçbir şey seçilmedi"
+  },
+  "hiddenByFilter": {
+    "message": "$1 tanesi görünmüyor"
+  },
+  "showSelected": {
+    "message": "Seçilenleri göster"
+  },
+  "showAll": {
+    "message": "Tüm sohbetleri göster"
+  },
+  "delete": {
+    "message": "Sil"
+  },
+  "archive": {
+    "message": "Arşivle"
+  },
+  "unarchive": {
+    "message": "Arşivden çıkar"
+  },
+  "deleteN": {
+    "message": "Sil ($1)"
+  },
+  "archiveN": {
+    "message": "Arşivle ($1)"
+  },
+  "unarchiveN": {
+    "message": "Arşivden çıkar ($1)"
+  },
+  "emptyActive": {
+    "message": "Burada sohbet yok. $1 zaten düzenli."
+  },
+  "emptyArchived": {
+    "message": "Arşivlenmiş sohbet yok."
+  },
+  "noMatches": {
+    "message": "Eşleşen sohbet yok. Daha yeni bir tarih veya başka bir kelime deneyin."
+  },
+  "confirmDelete_one": {
+    "message": "$1 sohbet silinsin mi?"
+  },
+  "confirmDelete_other": {
+    "message": "$1 sohbet silinsin mi?"
+  },
+  "confirmArchive_one": {
+    "message": "$1 sohbet arşivlensin mi?"
+  },
+  "confirmArchive_other": {
+    "message": "$1 sohbet arşivlensin mi?"
+  },
+  "confirmUnarchive_one": {
+    "message": "$1 sohbet arşivden çıkarılsın mı?"
+  },
+  "confirmUnarchive_other": {
+    "message": "$1 sohbet arşivden çıkarılsın mı?"
+  },
+  "warnDelete": {
+    "message": "Bu işlem geri alınamaz."
+  },
+  "warnArchive": {
+    "message": "Kenar çubuğundan kalkar ama $1 içinde kalır. Arşiv sekmesinden geri alabilirsiniz."
+  },
+  "warnUnarchive": {
+    "message": "Sohbet listenize geri dönerler."
+  },
+  "backupFirst": {
+    "message": "Önce bu bilgisayara bir yedek kaydet"
+  },
+  "backupHint": {
+    "message": "Tüm mesajları okunabilir metin olarak içeren bir ZIP dosyası. Görseller ve dosyalar dahil değildir. Hiçbir şey internete yüklenmez."
+  },
+  "backUp_one": {
+    "message": "$1 sohbeti yedekle"
+  },
+  "backUp_other": {
+    "message": "$1 sohbeti yedekle"
+  },
+  "back": {
+    "message": "Geri"
+  },
+  "cancel": {
+    "message": "İptal"
+  },
+  "backingUp": {
+    "message": "Yedeğiniz kaydediliyor"
+  },
+  "backupDone_one": {
+    "message": "$1 sohbet yedeklendi"
+  },
+  "backupDone_other": {
+    "message": "$1 sohbet yedeklendi"
+  },
+  "backupCheck": {
+    "message": "Bir şey silmeden önce $1 dosyasının indirilenlerde olduğunu kontrol edin."
+  },
+  "backupMissed_one": {
+    "message": "$1 sohbet eksiksiz kaydedilemediği için korunacak."
+  },
+  "backupMissed_other": {
+    "message": "$1 sohbet eksiksiz kaydedilemediği için korunacak."
+  },
+  "keepFiles_one": {
+    "message": "Görsel veya dosya içeren $1 sohbeti koru"
+  },
+  "keepFiles_other": {
+    "message": "Görsel veya dosya içeren $1 sohbeti koru"
+  },
+  "keepFilesHint": {
+    "message": "Yedekte metin var, ancak görseller veya dosyalar yok."
+  },
+  "backupNone": {
+    "message": "Hiçbir sohbet yedeklenemedi, bu yüzden hiçbir şey silinmedi."
+  },
+  "deleting": {
+    "message": "Siliniyor"
+  },
+  "archiving": {
+    "message": "Arşivleniyor"
+  },
+  "unarchiving": {
+    "message": "Arşivden çıkarılıyor"
+  },
+  "progress": {
+    "message": "$1 / $2"
+  },
+  "verifying": {
+    "message": "$1 tüm değişiklikleri uyguladı mı, kontrol ediliyor"
+  },
+  "clicking": {
+    "message": "Kalanlar $1 menüleriyle tamamlanıyor. Bu sekmeyi açık tutun."
+  },
+  "stop": {
+    "message": "Durdur"
+  },
+  "stopping": {
+    "message": "Devam eden sohbetler bitince durulacak"
+  },
+  "doneDelete_one": {
+    "message": "$1 sohbet silindi"
+  },
+  "doneDelete_other": {
+    "message": "$1 sohbet silindi"
+  },
+  "doneArchive_one": {
+    "message": "$1 sohbet arşivlendi"
+  },
+  "doneArchive_other": {
+    "message": "$1 sohbet arşivlendi"
+  },
+  "doneUnarchive_one": {
+    "message": "$1 sohbet arşivden çıkarıldı"
+  },
+  "doneUnarchive_other": {
+    "message": "$1 sohbet arşivden çıkarıldı"
+  },
+  "leftSkipped_one": {
+    "message": "$1 sohbete dokunulmadı."
+  },
+  "leftSkipped_other": {
+    "message": "$1 sohbete dokunulmadı."
+  },
+  "leftUnknown_one": {
+    "message": "$1 sohbet kontrol edilemedi. Silinip silinmediğini görmek için sayfayı yenileyin."
+  },
+  "leftUnknown_other": {
+    "message": "$1 sohbet kontrol edilemedi. Silinip silinmediğini görmek için sayfayı yenileyin."
+  },
+  "leftFailed_one": {
+    "message": "$1 sohbette işlem tamamlanamadı."
+  },
+  "leftFailed_other": {
+    "message": "$1 sohbette işlem tamamlanamadı."
+  },
+  "tryAgain": {
+    "message": "Tekrar dene"
+  },
+  "retryLeft": {
+    "message": "Tekrar dene ($1)"
+  },
+  "undo": {
+    "message": "Geri al"
+  },
+  "refresh": {
+    "message": "$1 sayfasını yenile"
+  },
+  "keepCleaning": {
+    "message": "Temizliğe devam et"
+  },
+  "why_auth": {
+    "message": "$1 oturumunuz kapalı. Oturum açıp tekrar deneyin."
+  },
+  "why_blocked": {
+    "message": "$1 isteği engelledi. Sayfayı yenileyip tekrar deneyin."
+  },
+  "why_rate": {
+    "message": "$1 istekleri sınırlıyor. Birkaç dakika bekleyip tekrar deneyin."
+  },
+  "why_network": {
+    "message": "Bağlantı koptu. İnternetinizi kontrol edip tekrar deneyin."
+  },
+  "why_server": {
+    "message": "$1 şu anda sorun yaşıyor. Birkaç dakika sonra tekrar deneyin."
+  },
+  "why_shape": {
+    "message": "$1, bu uzantının dayandığı bir şeyi değiştirdi."
+  },
+  "loadFailed": {
+    "message": "Sohbetleriniz yüklenemedi"
+  },
+  "useSidebar": {
+    "message": "Kenar çubuğundan seç"
+  },
+  "actionTitle": {
+    "message": "TidyGPT: yapay zekâ sohbetlerinizi temizleyin"
+  },
+  "popupIntro": {
+    "message": "Sohbetlerinizi temizlemek için ChatGPT, Claude veya Gemini'yi açın."
+  },
+  "popupReady": {
+    "message": "Tüm $1 geçmişiniz tek bir listede."
+  },
+  "popupSwitch": {
+    "message": "TidyGPT'yi aç veya kapat"
+  },
+  "on": {
+    "message": "Açık"
+  },
+  "off": {
+    "message": "Kapalı"
+  },
+  "deleteAndArchive": {
+    "message": "Silme, arşivleme"
+  },
+  "review": {
+    "message": "Yorum yazın"
+  },
+  "done": {
+    "message": "Bitti"
+  },
+  "pickTitle": {
+    "message": "Kenar çubuğundan sohbet seçin"
+  },
+  "pickHelp": {
+    "message": "Seçmek için bir sohbete tıklayın. Bir aralığı seçmek için Shift tuşunu basılı tutup tıklayın. Ardından kenar çubuğunda “$1” seçeneğini kullanın."
+  },
+  "noticeTitle": {
+    "message": "TidyGPT verilerinizi nasıl kullanır"
+  },
+  "noticeChanged": {
+    "message": "Bu, sürüm 3 ile geldi. TidyGPT şimdiye kadar yalnızca sayfadaki düğmeleri kullanıyordu."
+  },
+  "noticeReads": {
+    "message": "Bu ekranı ChatGPT, Claude veya Gemini’de açtığınızda, o sitedeki tüm sohbet listeniz başlıklar ve tarihlerle birlikte okunur."
+  },
+  "noticeSignIn": {
+    "message": "TidyGPT bunun için ve onayladığınız değişiklikler için o sitedeki mevcut oturumunuzu kullanır. Başka hiçbir siteyle iletişim kurmaz."
+  },
+  "noticeMessages": {
+    "message": "Bir sohbetteki mesajlar yalnızca o sohbeti yedeklerseniz okunur. Yedekler bu bilgisayara kaydedilir."
+  },
+  "noticeStored": {
+    "message": "TidyGPT geliştiricisine hiçbir şey gönderilmez. Bu tarayıcı yalnızca ayarlarınızı ve “$1” olarak işaretlediğiniz sohbetlerin kimliklerini saklar."
+  },
+  "noticeContinue": {
+    "message": "Devam"
+  },
+  "privacyPolicy": {
+    "message": "Gizlilik politikası"
+  },
+  "staleTitle": {
+    "message": "TidyGPT’yi kullanmak için bu sayfayı yenileyin"
+  },
+  "staleHelp": {
+    "message": "Bu sayfa açıkken TidyGPT güncellendi veya kapatıldı."
+  }
+}

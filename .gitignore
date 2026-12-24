@@ -18,3 +18,8 @@
 .idea
 # Built by dev/package.sh
 dist/
+# Translated screenshots, made by dev/store-images.js
+store/images/*/
+!store/images/en/
+# The promo video, made by dev/video/make.js
+store/video/*.mp4

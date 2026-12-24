@@ -1,0 +1,37 @@
+Débarrassez-vous d’années de chats IA en une seule fois. TidyGPT réunit votre historique ChatGPT, Claude ou Gemini dans une seule liste : sélectionnez tout ce dont vous n’avez plus besoin et supprimez-le d’un coup, au lieu de le faire chat par chat.
+
+TROUVEZ CE QUI PEUT PARTIR
+• Voyez tout votre historique, pas seulement les chats chargés dans la barre latérale
+• Faites glisser la frise chronologique jusqu’à un mois pour ne voir que ce qui est plus ancien
+• Cherchez dans les titres, sélectionnez un mois entier ou sélectionnez tout
+• Maintenez la touche Maj enfoncée pour sélectionner une plage
+
+GARDEZ CE QUI COMPTE
+• Marquez un chat « Garder » et il ne pourra plus être sélectionné
+• Les favoris et les chats de projets sont conservés, sauf si vous en décidez autrement
+• Enregistrez d’abord une sauvegarde : un ZIP de texte lisible sur votre ordinateur. Les images et les fichiers n’y sont pas inclus ; les chats qui en contiennent sont donc conservés, sauf si vous en décidez autrement.
+• Vérifiez la liste des chats avant de confirmer
+
+CE QUE FAIT L’EXTENSION SUR CHAQUE SITE
+• ChatGPT : archiver, désarchiver et supprimer. Vous pouvez annuler un archivage en un clic.
+• Claude et Gemini : supprimer
+La suppression est définitive, et l’extension vous le rappelle à chaque fois avant de commencer.
+
+GRATUIT ET SANS LIMITE
+Aucun compte à créer, aucune limite au nombre de chats et aucune publicité. Disponible en 24 langues.
+
+MODE D’EMPLOI
+1. Ouvrez ChatGPT, Claude ou Gemini et connectez-vous comme d’habitude
+2. Cliquez sur « Faire le tri » dans la barre latérale
+3. Choisissez vos chats, cliquez sur « Supprimer » ou « Archiver », puis confirmez
+
+CE QUE DEVIENNENT VOS DONNÉES
+TidyGPT fonctionne dans l’onglet où vous êtes déjà connecté et n’envoie des requêtes qu’au site sur lequel vous êtes. L’extension lit votre liste de chats quand vous ouvrez l’écran de tri, et ne lit les messages que dans les chats que vous choisissez de sauvegarder. Vos réglages et les identifiants des chats marqués « Garder » sont conservés par votre navigateur. Rien n’est envoyé au développeur : TidyGPT n’a ni serveur ni outil d’analyse.
+
+BON À SAVOIR
+• Les chats placés dans des projets ChatGPT n’apparaissent pas dans la liste ; ils ne sont donc jamais touchés.
+• TidyGPT utilise les mêmes requêtes web internes que les pages de ces sites. Les sites peuvent les modifier à tout moment, ce qui peut empêcher une fonction de marcher jusqu’à la prochaine mise à jour.
+• TidyGPT est un projet indépendant. Il n’est ni créé ni approuvé par OpenAI, Anthropic ou Google.
+
+NOUVEAUTÉS DE LA VERSION 3
+Un écran de tri pour tout votre historique, avec frise chronologique, recherche, option « Garder » et sauvegardes. Dans ChatGPT, vous pouvez désormais supprimer des chats, et plus seulement les archiver.

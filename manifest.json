@@ -17,7 +17,7 @@
       "48": "icons/icon48.png",
       "128": "icons/icon128.png"
     },
-    "default_title": "TidyGPT - Bulk Delete & Archive Chats",
+    "default_title": "__MSG_actionTitle__",
     "default_popup": "popup.html"
   },
   "permissions": [

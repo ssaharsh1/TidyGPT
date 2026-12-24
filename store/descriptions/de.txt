@@ -1,0 +1,37 @@
+Räum Jahre an KI-Chats auf einmal auf. TidyGPT zeigt deinen Verlauf aus ChatGPT, Claude oder Gemini in einer Liste. So kannst du alles auswählen, was du nicht mehr brauchst, und es zusammen entfernen statt Chat für Chat.
+
+FINDE, WAS WEG KANN
+• Sieh deinen ganzen Verlauf, nicht nur die Chats, die deine Seitenleiste geladen hat
+• Zieh die Zeitleiste auf einen Monat, um nur Älteres zu sehen
+• Durchsuche Titel, wähle einen ganzen Monat oder gleich alles aus
+• Halte die Umschalttaste gedrückt, um einen Bereich auszuwählen
+
+BEHALTE, WAS WICHTIG IST
+• Markiere einen Chat mit „Behalten“, dann kann er nicht ausgewählt werden
+• Chats mit Stern und Projekt-Chats bleiben erhalten, wenn du nichts anderes einstellst
+• Speichere zuerst ein Backup: eine ZIP-Datei mit lesbarem Text auf deinem Computer. Bilder und Dateien sind nicht enthalten, deshalb bleiben Chats mit Bildern oder Dateien erhalten, wenn du nichts anderes wählst.
+• Prüfe die Liste der Chats, bevor du bestätigst
+
+WAS AUF WELCHER SEITE GEHT
+• ChatGPT: archivieren, wiederherstellen und löschen. Das Archivieren kannst du mit einem Klick rückgängig machen.
+• Claude und Gemini: löschen
+Gelöschte Chats sind endgültig weg. Darauf weist dich die Erweiterung jedes Mal hin, bevor sie anfängt.
+
+KOSTENLOS UND OHNE LIMIT
+Du brauchst kein Konto anzulegen, kannst beliebig viele Chats entfernen und siehst keine Werbung. Verfügbar in 24 Sprachen.
+
+SO GEHT’S
+1. Öffne ChatGPT, Claude oder Gemini und melde dich wie gewohnt an
+2. Klicke in der Seitenleiste auf „Aufräumen“
+3. Wähle deine Chats aus, klicke auf „Löschen“ oder „Archivieren“ und bestätige
+
+WAS MIT DEINEN DATEN PASSIERT
+TidyGPT arbeitet in deinem eigenen, angemeldeten Tab und sendet Anfragen nur an die Seite, auf der du gerade bist. Deine Chatliste wird gelesen, wenn du den Aufräumbildschirm öffnest, Nachrichten nur in den Chats, die du sichern möchtest. Deine Einstellungen und die IDs der Chats, die du mit „Behalten“ markiert hast, speichert dein Browser. An den Entwickler wird nichts gesendet: Es gibt keinen TidyGPT-Server und keine Analyse-Tools.
+
+GUT ZU WISSEN
+• Chats in ChatGPT-Projekten erscheinen nicht in der Liste und werden deshalb nie angetastet.
+• TidyGPT nutzt dieselben internen Webanfragen wie die Seiten selbst. Die Anbieter können sie jederzeit ändern. Dann funktioniert eine Funktion möglicherweise erst nach einem Update wieder.
+• TidyGPT ist ein unabhängiges Projekt. Es stammt nicht von OpenAI, Anthropic oder Google und wird von ihnen nicht unterstützt.
+
+NEU IN VERSION 3
+Ein Aufräumbildschirm für deinen ganzen Verlauf, mit Zeitleiste, Suche, „Behalten“ und Backups. In ChatGPT kannst du Chats jetzt nicht nur archivieren, sondern auch löschen.

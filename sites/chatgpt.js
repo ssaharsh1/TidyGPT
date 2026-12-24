@@ -4,6 +4,7 @@ if (typeof window.TidySiteAdapter === "undefined") {
   const selectors = {
     HISTORY: '[id^="history"]',
     CONVERSATION_SELECTOR: 'a[href*="/c/"]',
+    row: '[role="listitem"], li',
     // Most specific first. The last ones carried this extension before
     // ChatGPT gave the button a test id.
     menuTrigger: [
@@ -40,7 +41,9 @@ if (typeof window.TidySiteAdapter === "undefined") {
     // overlap across rows; everything from here on is not.
     const release = await ctx.menuMutex.acquire();
     try {
-      const trigger = await waitForAny(selectors.menuTrigger, link, 1200);
+      // The button used to be inside the link; now it sits beside it.
+      const row = link.closest(selectors.row) || link;
+      const trigger = await waitForAny(selectors.menuTrigger, row, 1200);
       if (!trigger) return false;
       trigger.dispatchEvent(new PointerEvent("pointerdown", { bubbles: true, cancelable: true, pointerType: "mouse" }));
       await pace(40);
@@ -76,12 +79,7 @@ if (typeof window.TidySiteAdapter === "undefined") {
   window.TidySiteAdapter = {
     id: "chatgpt",
     displayName: "ChatGPT",
-    actionVerb: "archive",
-    actionLabel: "Archive",
-    actionVerbIng: "Archiving",
-    actionVerbPast: "archived",
-    requiresSecondConfirm: false,
-    restoreHint: "You can restore them from ChatGPT’s archived list.",
+    action: "archive", // what picking chats in the sidebar does
     preferFixedMount: false,
     concurrencyPrefetch: 4,
     clickActions: ["archive", "delete"],

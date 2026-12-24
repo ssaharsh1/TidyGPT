@@ -34,19 +34,19 @@ if (typeof window.TidySiteAdapter === "undefined") {
   }
 
   // Claude's rail has no "Library" item for the generic anchor logic to
-  // latch onto, and its nav links (/new, /recents, ...) don't match the
-  // generic fallbacks either — without an explicit anchor the card ends up
-  // appended at the very bottom of the sidebar, below the chat list.
-  // Sit it directly above the first conversation-list section header
-  // ("Starred"/"Recents") so it reads as part of the list's own chrome.
+  // latch onto, so name the spot: between its links and its chats, directly
+  // above the first section header ("Pinned"/"Recents").
+  //
+  // Both live in a <nav> that can sit several layers inside the rail. Going by
+  // the rail's own children instead would put the card behind those layers.
   function resolveMountAnchor(root) {
     const firstChat = root.querySelector(selectors.CONVERSATION_SELECTOR);
     if (firstChat) {
-      // Walk up to the direct child of the rail that contains the list, then
-      // step back to whatever section header precedes it.
+      const nav = firstChat.closest("nav");
+      const rail = nav && root.contains(nav) ? nav : root;
       let node = firstChat;
-      while (node.parentElement && node.parentElement !== root) node = node.parentElement;
-      if (node.parentElement === root) return { element: node, position: "before" };
+      while (node.parentElement && node.parentElement !== rail) node = node.parentElement;
+      if (node.parentElement === rail) return { element: node, position: "before" };
     }
 
     const chatsNav = root.querySelector('a[href="/recents"]');
@@ -132,11 +132,7 @@ if (typeof window.TidySiteAdapter === "undefined") {
   window.TidySiteAdapter = {
     id: "claude",
     displayName: "Claude",
-    actionVerb: "delete",
-    actionLabel: "Delete",
-    actionVerbIng: "Deleting",
-    actionVerbPast: "deleted",
-    requiresSecondConfirm: true,
+    action: "delete", // what picking chats in the sidebar does
     preferFixedMount: false,
     concurrencyPrefetch: 1,
     clickActions: ["delete"],

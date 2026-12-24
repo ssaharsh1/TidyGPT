@@ -1,0 +1,380 @@
+{
+  "lang": {
+    "message": "ja"
+  },
+  "extName": {
+    "message": "チャットを一括削除・アーカイブ — ChatGPT、Claude、Gemini"
+  },
+  "extDescription": {
+    "message": "ChatGPT、Claude、Geminiのチャットをまとめて整理。日付やキーワードで絞り込み、バックアップしてから一括削除・アーカイブ。登録不要。"
+  },
+  "cleanUp": {
+    "message": "チャットを整理"
+  },
+  "title": {
+    "message": "$1を整理"
+  },
+  "close": {
+    "message": "閉じる"
+  },
+  "viewActive": {
+    "message": "チャット"
+  },
+  "viewArchived": {
+    "message": "アーカイブ済み"
+  },
+  "loading": {
+    "message": "チャットを読み込んでいます"
+  },
+  "loadingCount_one": {
+    "message": "$1件を読み込みました"
+  },
+  "loadingCount_other": {
+    "message": "$1件を読み込みました"
+  },
+  "waiting": {
+    "message": "$1から一時停止を求められました。$2秒後に再開します。"
+  },
+  "cutoffLabel": {
+    "message": "最終利用日がこれより前のチャットを表示"
+  },
+  "cutoffAll": {
+    "message": "すべてのチャット（全期間）"
+  },
+  "cutoffBefore": {
+    "message": "最終利用が$1より前"
+  },
+  "shown_one": {
+    "message": "$1件のチャット"
+  },
+  "shown_other": {
+    "message": "$1件のチャット"
+  },
+  "search": {
+    "message": "タイトルを検索"
+  },
+  "keepSpecial": {
+    "message": "スター付きとプロジェクトのチャットを残す"
+  },
+  "selectAll_one": {
+    "message": "$1件のチャットを選択"
+  },
+  "selectAll_other": {
+    "message": "$1件のチャットをすべて選択"
+  },
+  "clearSelection": {
+    "message": "選択を解除"
+  },
+  "selectMonth": {
+    "message": "すべて選択：$1"
+  },
+  "undated": {
+    "message": "日付なし"
+  },
+  "untitled": {
+    "message": "無題のチャット"
+  },
+  "open": {
+    "message": "新しいタブで開く：$1"
+  },
+  "keep": {
+    "message": "残す"
+  },
+  "kept": {
+    "message": "保護中"
+  },
+  "keepHint": {
+    "message": "このチャットを一括操作から保護します"
+  },
+  "unkeepHint": {
+    "message": "このチャットの保護を解除します"
+  },
+  "starred": {
+    "message": "スター付き"
+  },
+  "project": {
+    "message": "プロジェクト"
+  },
+  "selected_one": {
+    "message": "$1件を選択中"
+  },
+  "selected_other": {
+    "message": "$1件を選択中"
+  },
+  "selectedNone": {
+    "message": "未選択"
+  },
+  "hiddenByFilter": {
+    "message": "うち$1件は非表示"
+  },
+  "showSelected": {
+    "message": "選択中のチャットを表示"
+  },
+  "showAll": {
+    "message": "すべてのチャットを表示"
+  },
+  "delete": {
+    "message": "削除"
+  },
+  "archive": {
+    "message": "アーカイブ"
+  },
+  "unarchive": {
+    "message": "アーカイブ解除"
+  },
+  "deleteN": {
+    "message": "$1件を削除"
+  },
+  "archiveN": {
+    "message": "$1件をアーカイブ"
+  },
+  "unarchiveN": {
+    "message": "$1件をアーカイブ解除"
+  },
+  "emptyActive": {
+    "message": "チャットはありません。$1はすでに片付いています。"
+  },
+  "emptyArchived": {
+    "message": "アーカイブ済みのチャットはありません。"
+  },
+  "noMatches": {
+    "message": "一致するチャットがありません。もっと新しい日付か、別の言葉をお試しください。"
+  },
+  "confirmDelete_one": {
+    "message": "$1件のチャットを削除しますか？"
+  },
+  "confirmDelete_other": {
+    "message": "$1件のチャットを削除しますか？"
+  },
+  "confirmArchive_one": {
+    "message": "$1件のチャットをアーカイブしますか？"
+  },
+  "confirmArchive_other": {
+    "message": "$1件のチャットをアーカイブしますか？"
+  },
+  "confirmUnarchive_one": {
+    "message": "$1件のチャットのアーカイブを解除しますか？"
+  },
+  "confirmUnarchive_other": {
+    "message": "$1件のチャットのアーカイブを解除しますか？"
+  },
+  "warnDelete": {
+    "message": "この操作は取り消せません。"
+  },
+  "warnArchive": {
+    "message": "サイドバーからは消えますが、$1には残ります。「アーカイブ済み」タブから元に戻せます。"
+  },
+  "warnUnarchive": {
+    "message": "チャット一覧に戻ります。"
+  },
+  "backupFirst": {
+    "message": "先にこのパソコンにバックアップを保存する"
+  },
+  "backupHint": {
+    "message": "すべてのメッセージを読めるテキストで収めたZIPファイルです。画像とファイルは含まれません。どこにもアップロードされません。"
+  },
+  "backUp_one": {
+    "message": "$1件をバックアップ"
+  },
+  "backUp_other": {
+    "message": "$1件をバックアップ"
+  },
+  "back": {
+    "message": "戻る"
+  },
+  "cancel": {
+    "message": "キャンセル"
+  },
+  "backingUp": {
+    "message": "バックアップを保存しています"
+  },
+  "backupDone_one": {
+    "message": "$1件をバックアップしました"
+  },
+  "backupDone_other": {
+    "message": "$1件をバックアップしました"
+  },
+  "backupCheck": {
+    "message": "削除する前に、$1がダウンロードフォルダにあることを確認してください。"
+  },
+  "backupMissed_one": {
+    "message": "$1件は完全に保存できなかったため、削除せずに残します。"
+  },
+  "backupMissed_other": {
+    "message": "$1件は完全に保存できなかったため、削除せずに残します。"
+  },
+  "keepFiles_one": {
+    "message": "画像やファイルを含む$1件のチャットを残す"
+  },
+  "keepFiles_other": {
+    "message": "画像やファイルを含む$1件のチャットを残す"
+  },
+  "keepFilesHint": {
+    "message": "バックアップにはテキストだけが含まれ、画像やファイルは含まれません。"
+  },
+  "backupNone": {
+    "message": "バックアップできたチャットがないため、何も削除していません。"
+  },
+  "deleting": {
+    "message": "削除しています"
+  },
+  "archiving": {
+    "message": "アーカイブしています"
+  },
+  "unarchiving": {
+    "message": "アーカイブを解除しています"
+  },
+  "progress": {
+    "message": "$2件中$1件"
+  },
+  "verifying": {
+    "message": "$1にすべての変更が反映されたか確認しています"
+  },
+  "clicking": {
+    "message": "残りは$1のメニューを使って処理しています。このタブを開いたままにしてください。"
+  },
+  "stop": {
+    "message": "停止"
+  },
+  "stopping": {
+    "message": "処理中のチャットが終わりしだい停止します"
+  },
+  "doneDelete_one": {
+    "message": "$1件のチャットを削除しました"
+  },
+  "doneDelete_other": {
+    "message": "$1件のチャットを削除しました"
+  },
+  "doneArchive_one": {
+    "message": "$1件のチャットをアーカイブしました"
+  },
+  "doneArchive_other": {
+    "message": "$1件のチャットをアーカイブしました"
+  },
+  "doneUnarchive_one": {
+    "message": "$1件のチャットのアーカイブを解除しました"
+  },
+  "doneUnarchive_other": {
+    "message": "$1件のチャットのアーカイブを解除しました"
+  },
+  "leftSkipped_one": {
+    "message": "$1件は変更していません。"
+  },
+  "leftSkipped_other": {
+    "message": "$1件は変更していません。"
+  },
+  "leftUnknown_one": {
+    "message": "$1件は確認できませんでした。ページを再読み込みして、消えているかご確認ください。"
+  },
+  "leftUnknown_other": {
+    "message": "$1件は確認できませんでした。ページを再読み込みして、消えているかご確認ください。"
+  },
+  "leftFailed_one": {
+    "message": "$1件は処理できませんでした。"
+  },
+  "leftFailed_other": {
+    "message": "$1件は処理できませんでした。"
+  },
+  "tryAgain": {
+    "message": "もう一度試す"
+  },
+  "retryLeft": {
+    "message": "$1件を再試行"
+  },
+  "undo": {
+    "message": "元に戻す"
+  },
+  "refresh": {
+    "message": "$1を再読み込み"
+  },
+  "keepCleaning": {
+    "message": "整理を続ける"
+  },
+  "why_auth": {
+    "message": "$1からログアウトしています。ログインしてから、もう一度お試しください。"
+  },
+  "why_blocked": {
+    "message": "$1がリクエストをブロックしました。ページを再読み込みして、もう一度お試しください。"
+  },
+  "why_rate": {
+    "message": "$1がリクエストを制限しています。数分待ってから、もう一度お試しください。"
+  },
+  "why_network": {
+    "message": "接続が切れました。インターネット接続を確認して、もう一度お試しください。"
+  },
+  "why_server": {
+    "message": "$1で現在問題が発生しています。数分後にもう一度お試しください。"
+  },
+  "why_shape": {
+    "message": "この拡張機能が利用している$1の仕組みが変更されました。"
+  },
+  "loadFailed": {
+    "message": "チャットを読み込めませんでした"
+  },
+  "useSidebar": {
+    "message": "サイドバーから選ぶ"
+  },
+  "actionTitle": {
+    "message": "TidyGPT：AIチャットを整理"
+  },
+  "popupIntro": {
+    "message": "チャットを整理するには、ChatGPT、Claude、Geminiのいずれかを開いてください。"
+  },
+  "popupReady": {
+    "message": "$1の全履歴を、ひとつの一覧で。"
+  },
+  "popupSwitch": {
+    "message": "TidyGPTのオン・オフを切り替え"
+  },
+  "on": {
+    "message": "オン"
+  },
+  "off": {
+    "message": "オフ"
+  },
+  "deleteAndArchive": {
+    "message": "削除、アーカイブ"
+  },
+  "review": {
+    "message": "レビューを書く"
+  },
+  "done": {
+    "message": "完了"
+  },
+  "pickTitle": {
+    "message": "サイドバーでチャットを選択"
+  },
+  "pickHelp": {
+    "message": "チャットをクリックすると選択できます。Shiftキーを押しながらクリックすると、範囲で選択できます。選び終えたら、サイドバーの「$1」を押してください。"
+  },
+  "noticeTitle": {
+    "message": "TidyGPTによるデータの扱い"
+  },
+  "noticeChanged": {
+    "message": "これはバージョン3からの変更点です。これまでTidyGPTは、ページ上のボタンを使うだけでした。"
+  },
+  "noticeReads": {
+    "message": "ChatGPT、Claude、Geminiでこの画面を開くと、そのサイトにあるチャットの一覧を、タイトルと日付も含めてすべて読み取ります。"
+  },
+  "noticeSignIn": {
+    "message": "一覧の読み取りと、確認した変更の実行には、そのサイトへの現在のログイン状態を使います。ほかのサイトには接続しません。"
+  },
+  "noticeMessages": {
+    "message": "チャットのメッセージを読み取るのは、そのチャットをバックアップするときだけです。バックアップはこのパソコンに保存されます。"
+  },
+  "noticeStored": {
+    "message": "TidyGPTの開発者には何も送信されません。このブラウザに保存されるのは、設定と、「$1」を選んだチャットのIDだけです。"
+  },
+  "noticeContinue": {
+    "message": "続ける"
+  },
+  "privacyPolicy": {
+    "message": "プライバシーポリシー"
+  },
+  "staleTitle": {
+    "message": "TidyGPTを使うには、このページを再読み込みしてください"
+  },
+  "staleHelp": {
+    "message": "このページを開いている間に、TidyGPTが更新されたか、オフになりました。"
+  }
+}

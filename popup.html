@@ -163,9 +163,9 @@
     <header>
       <div class="wordmark">TidyGPT</div>
       <div class="switchgroup">
-        <span class="state" id="tidy-toggle-state">Off</span>
+        <span class="state" id="tidy-toggle-state"></span>
         <div class="switch">
-          <input type="checkbox" id="tidy-toggle" aria-label="Enable TidyGPT">
+          <input type="checkbox" id="tidy-toggle" data-label="popupSwitch">
           <span class="track"></span>
           <span class="knob"></span>
         </div>
@@ -173,18 +173,18 @@
     </header>
 
     <div class="reading" id="tidy-reading">
-      <div class="reading-line" id="tidy-reading-line">Open ChatGPT, Claude, or Gemini to clean up your chats.</div>
-      <button type="button" class="open" id="tidy-open" hidden>Clean up</button>
+      <div class="reading-line" id="tidy-reading-line" data-text="popupIntro"></div>
+      <button type="button" class="open" id="tidy-open" hidden></button>
       <div class="sites" id="tidy-sites">
-        <a href="https://chatgpt.com/" target="_blank">ChatGPT<span>Delete, archive</span></a>
-        <a href="https://claude.ai/new" target="_blank">Claude<span>Delete</span></a>
-        <a href="https://gemini.google.com/app" target="_blank">Gemini<span>Delete</span></a>
+        <a href="https://chatgpt.com/" target="_blank">ChatGPT<span data-text="deleteAndArchive"></span></a>
+        <a href="https://claude.ai/new" target="_blank">Claude<span data-text="delete"></span></a>
+        <a href="https://gemini.google.com/app" target="_blank">Gemini<span data-text="delete"></span></a>
       </div>
     </div>
 
     <footer>
       <span id="tidy-version"></span>
-      <a href="#" class="review" id="review-button">Leave a review</a>
+      <a href="#" class="review" id="review-button" data-text="review"></a>
     </footer>
   </div>
 

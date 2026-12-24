@@ -1,0 +1,380 @@
+{
+  "lang": {
+    "message": "he"
+  },
+  "extName": {
+    "message": "מחיקה והעברה לארכיון של צ׳אטים בבת אחת — ChatGPT, Claude, Gemini"
+  },
+  "extDescription": {
+    "message": "ניקוי ChatGPT,‏ Claude ו-Gemini: סינון לפי תאריך או מילה, גיבוי, ומחיקה או העברה לארכיון בבת אחת. בלי הרשמה."
+  },
+  "cleanUp": {
+    "message": "ניקוי"
+  },
+  "title": {
+    "message": "ניקוי $1"
+  },
+  "close": {
+    "message": "סגירה"
+  },
+  "viewActive": {
+    "message": "צ׳אטים"
+  },
+  "viewArchived": {
+    "message": "ארכיון"
+  },
+  "loading": {
+    "message": "הצ׳אטים שלך נטענים"
+  },
+  "loadingCount_one": {
+    "message": "צ׳אט אחד עד כה"
+  },
+  "loadingCount_other": {
+    "message": "$1 צ׳אטים עד כה"
+  },
+  "waiting": {
+    "message": "$1 ביקש הפסקה קצרה. ממשיכים בעוד $2 שנ׳."
+  },
+  "cutoffLabel": {
+    "message": "הצגת צ׳אטים שהשימוש האחרון בהם היה לפני"
+  },
+  "cutoffAll": {
+    "message": "כל הצ׳אטים, מכל תאריך"
+  },
+  "cutoffBefore": {
+    "message": "שימוש אחרון לפני $1"
+  },
+  "shown_one": {
+    "message": "צ׳אט אחד"
+  },
+  "shown_other": {
+    "message": "$1 צ׳אטים"
+  },
+  "search": {
+    "message": "חיפוש בכותרות"
+  },
+  "keepSpecial": {
+    "message": "לשמור צ׳אטים עם כוכב ובפרויקטים"
+  },
+  "selectAll_one": {
+    "message": "בחירת צ׳אט אחד"
+  },
+  "selectAll_other": {
+    "message": "בחירת כל $1 הצ׳אטים"
+  },
+  "clearSelection": {
+    "message": "ניקוי הבחירה"
+  },
+  "selectMonth": {
+    "message": "בחירת הכול: $1"
+  },
+  "undated": {
+    "message": "ללא תאריך"
+  },
+  "untitled": {
+    "message": "צ׳אט ללא כותרת"
+  },
+  "open": {
+    "message": "פתיחה בכרטיסייה חדשה: $1"
+  },
+  "keep": {
+    "message": "לשמור"
+  },
+  "kept": {
+    "message": "מוגן"
+  },
+  "keepHint": {
+    "message": "הגנה על הצ׳אט הזה מפעולות מרובות"
+  },
+  "unkeepHint": {
+    "message": "הפסקת ההגנה על הצ׳אט הזה"
+  },
+  "starred": {
+    "message": "עם כוכב"
+  },
+  "project": {
+    "message": "בפרויקט"
+  },
+  "selected_one": {
+    "message": "נבחר אחד"
+  },
+  "selected_other": {
+    "message": "נבחרו $1"
+  },
+  "selectedNone": {
+    "message": "לא נבחר דבר"
+  },
+  "hiddenByFilter": {
+    "message": "$1 לא מוצגים"
+  },
+  "showSelected": {
+    "message": "הצגת הנבחרים"
+  },
+  "showAll": {
+    "message": "הצגת כל הצ׳אטים"
+  },
+  "delete": {
+    "message": "מחיקה"
+  },
+  "archive": {
+    "message": "העברה לארכיון"
+  },
+  "unarchive": {
+    "message": "הוצאה מהארכיון"
+  },
+  "deleteN": {
+    "message": "מחיקה ($1)"
+  },
+  "archiveN": {
+    "message": "העברה לארכיון ($1)"
+  },
+  "unarchiveN": {
+    "message": "הוצאה מהארכיון ($1)"
+  },
+  "emptyActive": {
+    "message": "אין כאן צ׳אטים. $1 כבר מסודר."
+  },
+  "emptyArchived": {
+    "message": "אין צ׳אטים בארכיון."
+  },
+  "noMatches": {
+    "message": "אין צ׳אטים תואמים. כדאי לנסות תאריך מאוחר יותר או מילה אחרת."
+  },
+  "confirmDelete_one": {
+    "message": "למחוק צ׳אט אחד?"
+  },
+  "confirmDelete_other": {
+    "message": "למחוק $1 צ׳אטים?"
+  },
+  "confirmArchive_one": {
+    "message": "להעביר צ׳אט אחד לארכיון?"
+  },
+  "confirmArchive_other": {
+    "message": "להעביר $1 צ׳אטים לארכיון?"
+  },
+  "confirmUnarchive_one": {
+    "message": "להוציא צ׳אט אחד מהארכיון?"
+  },
+  "confirmUnarchive_other": {
+    "message": "להוציא $1 צ׳אטים מהארכיון?"
+  },
+  "warnDelete": {
+    "message": "אי אפשר לבטל את הפעולה הזו."
+  },
+  "warnArchive": {
+    "message": "הם ייעלמו מסרגל הצד אבל יישארו ב-$1. אפשר להחזיר אותם מהכרטיסייה ״ארכיון״."
+  },
+  "warnUnarchive": {
+    "message": "הם יחזרו לרשימת הצ׳אטים שלך."
+  },
+  "backupFirst": {
+    "message": "קודם לשמור גיבוי במחשב הזה"
+  },
+  "backupHint": {
+    "message": "קובץ ZIP עם כל ההודעות כטקסט קריא. תמונות וקבצים לא כלולים. שום דבר לא מועלה לרשת."
+  },
+  "backUp_one": {
+    "message": "גיבוי צ׳אט אחד"
+  },
+  "backUp_other": {
+    "message": "גיבוי $1 צ׳אטים"
+  },
+  "back": {
+    "message": "חזרה"
+  },
+  "cancel": {
+    "message": "ביטול"
+  },
+  "backingUp": {
+    "message": "הגיבוי נשמר"
+  },
+  "backupDone_one": {
+    "message": "צ׳אט אחד גובה"
+  },
+  "backupDone_other": {
+    "message": "$1 צ׳אטים גובו"
+  },
+  "backupCheck": {
+    "message": "לפני שמוחקים משהו, כדאי לוודא שהקובץ $1 נמצא בהורדות."
+  },
+  "backupMissed_one": {
+    "message": "צ׳אט אחד לא נשמר במלואו, ולכן הוא לא יימחק."
+  },
+  "backupMissed_other": {
+    "message": "$1 צ׳אטים לא נשמרו במלואם, ולכן הם לא יימחקו."
+  },
+  "keepFiles_one": {
+    "message": "לשמור צ׳אט אחד עם תמונות או קבצים"
+  },
+  "keepFiles_other": {
+    "message": "לשמור $1 צ׳אטים עם תמונות או קבצים"
+  },
+  "keepFilesHint": {
+    "message": "הגיבוי כולל את הטקסט, אבל לא את התמונות או הקבצים."
+  },
+  "backupNone": {
+    "message": "לא ניתן היה לגבות אף צ׳אט, ולכן שום דבר לא נמחק."
+  },
+  "deleting": {
+    "message": "מתבצעת מחיקה"
+  },
+  "archiving": {
+    "message": "מתבצעת העברה לארכיון"
+  },
+  "unarchiving": {
+    "message": "מתבצעת הוצאה מהארכיון"
+  },
+  "progress": {
+    "message": "$1 מתוך $2"
+  },
+  "verifying": {
+    "message": "מתבצעת בדיקה ש-$1 החיל את כל השינויים"
+  },
+  "clicking": {
+    "message": "מסיימים דרך התפריטים של $1. יש להשאיר את הכרטיסייה פתוחה."
+  },
+  "stop": {
+    "message": "עצירה"
+  },
+  "stopping": {
+    "message": "עוצרים אחרי הצ׳אטים הנוכחיים"
+  },
+  "doneDelete_one": {
+    "message": "צ׳אט אחד נמחק"
+  },
+  "doneDelete_other": {
+    "message": "$1 צ׳אטים נמחקו"
+  },
+  "doneArchive_one": {
+    "message": "צ׳אט אחד הועבר לארכיון"
+  },
+  "doneArchive_other": {
+    "message": "$1 צ׳אטים הועברו לארכיון"
+  },
+  "doneUnarchive_one": {
+    "message": "צ׳אט אחד הוצא מהארכיון"
+  },
+  "doneUnarchive_other": {
+    "message": "$1 צ׳אטים הוצאו מהארכיון"
+  },
+  "leftSkipped_one": {
+    "message": "צ׳אט אחד נשאר ללא שינוי."
+  },
+  "leftSkipped_other": {
+    "message": "$1 צ׳אטים נשארו ללא שינוי."
+  },
+  "leftUnknown_one": {
+    "message": "לא ניתן היה לבדוק צ׳אט אחד. יש לרענן את הדף כדי לראות אם הוא נעלם."
+  },
+  "leftUnknown_other": {
+    "message": "לא ניתן היה לבדוק $1 צ׳אטים. יש לרענן את הדף כדי לראות אם הם נעלמו."
+  },
+  "leftFailed_one": {
+    "message": "הפעולה לא הצליחה בצ׳אט אחד."
+  },
+  "leftFailed_other": {
+    "message": "הפעולה לא הצליחה ב-$1 צ׳אטים."
+  },
+  "tryAgain": {
+    "message": "ניסיון נוסף"
+  },
+  "retryLeft": {
+    "message": "ניסיון נוסף ($1)"
+  },
+  "undo": {
+    "message": "ביטול הפעולה"
+  },
+  "refresh": {
+    "message": "רענון $1"
+  },
+  "keepCleaning": {
+    "message": "המשך ניקוי"
+  },
+  "why_auth": {
+    "message": "אין חיבור לחשבון $1. יש להתחבר ולנסות שוב."
+  },
+  "why_blocked": {
+    "message": "$1 חסם את הבקשה. יש לרענן את הדף ולנסות שוב."
+  },
+  "why_rate": {
+    "message": "$1 מגביל את מספר הבקשות. יש להמתין כמה דקות ולנסות שוב."
+  },
+  "why_network": {
+    "message": "החיבור נותק. יש לבדוק את האינטרנט ולנסות שוב."
+  },
+  "why_server": {
+    "message": "יש כרגע תקלה ב-$1. אפשר לנסות שוב בעוד כמה דקות."
+  },
+  "why_shape": {
+    "message": "$1 שינה משהו שהתוסף הזה מסתמך עליו."
+  },
+  "loadFailed": {
+    "message": "הצ׳אטים שלך לא נטענו"
+  },
+  "useSidebar": {
+    "message": "בחירה מסרגל הצד"
+  },
+  "actionTitle": {
+    "message": "TidyGPT: ניקוי הצ׳אטים שלך עם AI"
+  },
+  "popupIntro": {
+    "message": "יש לפתוח את ChatGPT,‏ Claude או Gemini כדי לנקות את הצ׳אטים."
+  },
+  "popupReady": {
+    "message": "כל ההיסטוריה שלך ב-$1, ברשימה אחת."
+  },
+  "popupSwitch": {
+    "message": "הפעלה או כיבוי של TidyGPT"
+  },
+  "on": {
+    "message": "פועל"
+  },
+  "off": {
+    "message": "כבוי"
+  },
+  "deleteAndArchive": {
+    "message": "מחיקה, ארכיון"
+  },
+  "review": {
+    "message": "כתיבת ביקורת"
+  },
+  "done": {
+    "message": "סיום"
+  },
+  "pickTitle": {
+    "message": "בחירת צ׳אטים בסרגל הצד"
+  },
+  "pickHelp": {
+    "message": "לוחצים על צ׳אט כדי לבחור אותו. לוחצים לחיצה ארוכה על Shift ואז על צ׳אט נוסף כדי לבחור טווח. לאחר מכן בוחרים ״$1״ בסרגל הצד."
+  },
+  "noticeTitle": {
+    "message": "איך TidyGPT משתמש בנתונים שלך"
+  },
+  "noticeChanged": {
+    "message": "זה חדש בגרסה 3. עד עכשיו TidyGPT השתמש רק בלחצנים שבדף."
+  },
+  "noticeReads": {
+    "message": "כשפותחים את המסך הזה ב-ChatGPT, ב-Claude או ב-Gemini, הוא קורא את כל רשימת הצ׳אטים שלך באותו אתר, כולל כותרות ותאריכים."
+  },
+  "noticeSignIn": {
+    "message": "לשם כך, ולביצוע השינויים שאישרת, הוא משתמש בחיבור הנוכחי שלך לאותו אתר. הוא לא פונה לשום אתר אחר."
+  },
+  "noticeMessages": {
+    "message": "ההודעות בצ׳אט נקראות רק אם מגבים אותו. הגיבויים נשמרים במחשב הזה."
+  },
+  "noticeStored": {
+    "message": "שום דבר לא נשלח למפתח של TidyGPT. הדפדפן הזה שומר רק את ההגדרות שלך ואת המזהים של צ׳אטים שסימנת ״$1״."
+  },
+  "noticeContinue": {
+    "message": "המשך"
+  },
+  "privacyPolicy": {
+    "message": "מדיניות הפרטיות"
+  },
+  "staleTitle": {
+    "message": "יש לרענן את הדף כדי להשתמש ב-TidyGPT"
+  },
+  "staleHelp": {
+    "message": "TidyGPT עודכן או כובה בזמן שהדף הזה היה פתוח."
+  }
+}

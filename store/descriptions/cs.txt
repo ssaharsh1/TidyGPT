@@ -1,0 +1,37 @@
+Zbavte se let AI chatů najednou. TidyGPT zobrazí vaši historii z ChatGPT, Claude nebo Gemini v jednom seznamu, takže můžete vybrat vše, co už nepotřebujete, a odstranit to společně místo po jednom chatu.
+
+NAJDĚTE, CO MŮŽE PRYČ
+• Uvidíte celou historii, ne jen chaty načtené v postranním panelu
+• Přetáhněte časovou osu na některý měsíc a uvidíte jen starší chaty
+• Hledejte v názvech, vyberte celý měsíc, nebo rovnou vše
+• Podržením klávesy Shift vyberete rozsah
+
+NECHTE SI, NA ČEM ZÁLEŽÍ
+• Označte chat volbou „Ponechat“ a nepůjde vybrat
+• Chaty s hvězdičkou a z projektů zůstanou, pokud nezvolíte jinak
+• Nejdřív si uložte zálohu: ZIP s čitelným textem ve vašem počítači. Obrázky a soubory v něm nejsou, takže chaty, které je obsahují, zůstanou, pokud nezvolíte jinak.
+• Před potvrzením si zkontrolujte seznam chatů
+
+CO UMÍ NA JEDNOTLIVÝCH WEBECH
+• ChatGPT: archivace, obnovení z archivu a mazání. Archivaci můžete vrátit zpět jedním kliknutím.
+• Claude a Gemini: mazání
+Smazání je trvalé a rozšíření vás na to pokaždé předem upozorní.
+
+ZDARMA A BEZ OMEZENÍ
+Nemusíte si zakládat účet, počet odstraněných chatů není omezený a nejsou tu žádné reklamy. K dispozici ve 24 jazycích.
+
+JAK NA TO
+1. Otevřete ChatGPT, Claude nebo Gemini a přihlaste se jako obvykle
+2. V postranním panelu klikněte na „Uklidit“
+3. Vyberte chaty, zvolte „Smazat“ nebo „Archivovat“ a potvrďte
+
+CO SE DĚJE S VAŠIMI DATY
+TidyGPT pracuje v kartě, ve které jste přihlášeni, a posílá požadavky jen webu, na kterém právě jste. Seznam chatů načte, když otevřete obrazovku pro úklid, a zprávy čte jen v chatech, které se rozhodnete zálohovat. Vaše nastavení a ID chatů označených „Ponechat“ ukládá váš prohlížeč. Vývojáři se nic neodesílá: TidyGPT nemá žádný server ani analytické nástroje.
+
+DOBRÉ VĚDĚT
+• Chaty uvnitř projektů ChatGPT se v seznamu nezobrazují, takže se jich nic nedotkne.
+• TidyGPT používá stejné interní webové požadavky jako samotné stránky těchto webů. Weby je mohou kdykoli změnit a některá funkce pak nemusí fungovat, dokud nevyjde aktualizace.
+• TidyGPT je nezávislý projekt. Nevytvořily ho ani ho nepodporují společnosti OpenAI, Anthropic nebo Google.
+
+NOVINKY VE VERZI 3
+Obrazovka pro úklid celé historie s časovou osou, hledáním, volbou „Ponechat“ a zálohami. Na ChatGPT teď můžete chaty nejen archivovat, ale i mazat.

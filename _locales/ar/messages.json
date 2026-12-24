@@ -1,0 +1,380 @@
+{
+  "lang": {
+    "message": "ar"
+  },
+  "extName": {
+    "message": "حذف المحادثات وأرشفتها دفعة واحدة — ChatGPT وClaude وGemini"
+  },
+  "extDescription": {
+    "message": "نظّف ChatGPT وClaude وGemini: صفِّ حسب التاريخ أو الكلمة، واحفظ نسخة، ثم احذف المحادثات أو أرشفها دفعة واحدة. بلا تسجيل."
+  },
+  "cleanUp": {
+    "message": "تنظيف"
+  },
+  "title": {
+    "message": "تنظيف $1"
+  },
+  "close": {
+    "message": "إغلاق"
+  },
+  "viewActive": {
+    "message": "المحادثات"
+  },
+  "viewArchived": {
+    "message": "الأرشيف"
+  },
+  "loading": {
+    "message": "جارٍ تحميل محادثاتك"
+  },
+  "loadingCount_one": {
+    "message": "المحادثات المحمّلة حتى الآن: $1"
+  },
+  "loadingCount_other": {
+    "message": "المحادثات المحمّلة حتى الآن: $1"
+  },
+  "waiting": {
+    "message": "طلب $1 استراحة قصيرة. المتابعة خلال $2 ث."
+  },
+  "cutoffLabel": {
+    "message": "عرض المحادثات التي استُخدمت آخر مرة قبل"
+  },
+  "cutoffAll": {
+    "message": "كل المحادثات مهما كان تاريخها"
+  },
+  "cutoffBefore": {
+    "message": "آخر استخدام قبل $1"
+  },
+  "shown_one": {
+    "message": "المحادثات: $1"
+  },
+  "shown_other": {
+    "message": "المحادثات: $1"
+  },
+  "search": {
+    "message": "البحث في العناوين"
+  },
+  "keepSpecial": {
+    "message": "الاحتفاظ بالمميّزة بنجمة ومحادثات المشاريع"
+  },
+  "selectAll_one": {
+    "message": "تحديد الكل ($1)"
+  },
+  "selectAll_other": {
+    "message": "تحديد الكل ($1)"
+  },
+  "clearSelection": {
+    "message": "إلغاء التحديد"
+  },
+  "selectMonth": {
+    "message": "تحديد الكل: $1"
+  },
+  "undated": {
+    "message": "بلا تاريخ"
+  },
+  "untitled": {
+    "message": "محادثة بلا عنوان"
+  },
+  "open": {
+    "message": "فتح في علامة تبويب جديدة: $1"
+  },
+  "keep": {
+    "message": "احتفاظ"
+  },
+  "kept": {
+    "message": "محميّة"
+  },
+  "keepHint": {
+    "message": "حماية هذه المحادثة من الإجراءات الجماعية"
+  },
+  "unkeepHint": {
+    "message": "إيقاف حماية هذه المحادثة"
+  },
+  "starred": {
+    "message": "بنجمة"
+  },
+  "project": {
+    "message": "ضمن مشروع"
+  },
+  "selected_one": {
+    "message": "المحدَّد: $1"
+  },
+  "selected_other": {
+    "message": "المحدَّد: $1"
+  },
+  "selectedNone": {
+    "message": "لم يُحدَّد شيء"
+  },
+  "hiddenByFilter": {
+    "message": "غير معروض: $1"
+  },
+  "showSelected": {
+    "message": "عرض المحدَّد"
+  },
+  "showAll": {
+    "message": "عرض كل المحادثات"
+  },
+  "delete": {
+    "message": "حذف"
+  },
+  "archive": {
+    "message": "أرشفة"
+  },
+  "unarchive": {
+    "message": "إلغاء الأرشفة"
+  },
+  "deleteN": {
+    "message": "حذف ($1)"
+  },
+  "archiveN": {
+    "message": "أرشفة ($1)"
+  },
+  "unarchiveN": {
+    "message": "إلغاء الأرشفة ($1)"
+  },
+  "emptyActive": {
+    "message": "لا توجد محادثات هنا. $1 مرتّب بالفعل."
+  },
+  "emptyArchived": {
+    "message": "لا توجد محادثات مؤرشفة."
+  },
+  "noMatches": {
+    "message": "لا توجد محادثات مطابقة. جرّب تاريخًا أحدث أو كلمة أخرى."
+  },
+  "confirmDelete_one": {
+    "message": "هل تريد حذف المحادثات المحدَّدة ($1)؟"
+  },
+  "confirmDelete_other": {
+    "message": "هل تريد حذف المحادثات المحدَّدة ($1)؟"
+  },
+  "confirmArchive_one": {
+    "message": "هل تريد أرشفة المحادثات المحدَّدة ($1)؟"
+  },
+  "confirmArchive_other": {
+    "message": "هل تريد أرشفة المحادثات المحدَّدة ($1)؟"
+  },
+  "confirmUnarchive_one": {
+    "message": "هل تريد إلغاء أرشفة المحادثات المحدَّدة ($1)؟"
+  },
+  "confirmUnarchive_other": {
+    "message": "هل تريد إلغاء أرشفة المحادثات المحدَّدة ($1)؟"
+  },
+  "warnDelete": {
+    "message": "لا يمكن التراجع عن هذا الإجراء."
+  },
+  "warnArchive": {
+    "message": "ستختفي من الشريط الجانبي لكنها ستبقى في $1. يمكنك استعادتها من علامة التبويب «الأرشيف»."
+  },
+  "warnUnarchive": {
+    "message": "ستعود إلى قائمة محادثاتك."
+  },
+  "backupFirst": {
+    "message": "حفظ نسخة احتياطية على هذا الكمبيوتر أولًا"
+  },
+  "backupHint": {
+    "message": "ملف ZIP يضم كل الرسائل كنص مقروء. لا يشمل الصور والملفات. لا يُرفع أي شيء إلى الإنترنت."
+  },
+  "backUp_one": {
+    "message": "حفظ نسخة احتياطية ($1)"
+  },
+  "backUp_other": {
+    "message": "حفظ نسخة احتياطية ($1)"
+  },
+  "back": {
+    "message": "رجوع"
+  },
+  "cancel": {
+    "message": "إلغاء"
+  },
+  "backingUp": {
+    "message": "جارٍ حفظ النسخة الاحتياطية"
+  },
+  "backupDone_one": {
+    "message": "المحادثات المحفوظة في النسخة: $1"
+  },
+  "backupDone_other": {
+    "message": "المحادثات المحفوظة في النسخة: $1"
+  },
+  "backupCheck": {
+    "message": "تأكّد من وجود $1 ضمن التنزيلات قبل حذف أي شيء."
+  },
+  "backupMissed_one": {
+    "message": "محادثات تعذّر حفظها كاملة: $1. ستبقى كما هي."
+  },
+  "backupMissed_other": {
+    "message": "محادثات تعذّر حفظها كاملة: $1. ستبقى كما هي."
+  },
+  "keepFiles_one": {
+    "message": "الاحتفاظ بالمحادثة التي تحتوي على صور أو ملفات ($1)"
+  },
+  "keepFiles_other": {
+    "message": "الاحتفاظ بالمحادثات التي تحتوي على صور أو ملفات ($1)"
+  },
+  "keepFilesHint": {
+    "message": "تضم النسخة الاحتياطية النص، لكن لا تضم الصور أو الملفات."
+  },
+  "backupNone": {
+    "message": "تعذّر حفظ أي محادثة، لذا لم يُحذف شيء."
+  },
+  "deleting": {
+    "message": "جارٍ الحذف"
+  },
+  "archiving": {
+    "message": "جارٍ الأرشفة"
+  },
+  "unarchiving": {
+    "message": "جارٍ إلغاء الأرشفة"
+  },
+  "progress": {
+    "message": "$1 من $2"
+  },
+  "verifying": {
+    "message": "جارٍ التحقق من أن $1 طبّق كل التغييرات"
+  },
+  "clicking": {
+    "message": "يجري الإكمال عبر قوائم $1 نفسها. أبقِ علامة التبويب هذه مفتوحة."
+  },
+  "stop": {
+    "message": "إيقاف"
+  },
+  "stopping": {
+    "message": "سيتوقف بعد إنهاء المحادثات الجارية"
+  },
+  "doneDelete_one": {
+    "message": "المحادثات المحذوفة: $1"
+  },
+  "doneDelete_other": {
+    "message": "المحادثات المحذوفة: $1"
+  },
+  "doneArchive_one": {
+    "message": "المحادثات المؤرشفة: $1"
+  },
+  "doneArchive_other": {
+    "message": "المحادثات المؤرشفة: $1"
+  },
+  "doneUnarchive_one": {
+    "message": "المحادثات التي أُلغيت أرشفتها: $1"
+  },
+  "doneUnarchive_other": {
+    "message": "المحادثات التي أُلغيت أرشفتها: $1"
+  },
+  "leftSkipped_one": {
+    "message": "محادثات بقيت كما هي: $1."
+  },
+  "leftSkipped_other": {
+    "message": "محادثات بقيت كما هي: $1."
+  },
+  "leftUnknown_one": {
+    "message": "محادثات تعذّر التحقق منها: $1. حدِّث الصفحة لمعرفة ما إذا اختفت."
+  },
+  "leftUnknown_other": {
+    "message": "محادثات تعذّر التحقق منها: $1. حدِّث الصفحة لمعرفة ما إذا اختفت."
+  },
+  "leftFailed_one": {
+    "message": "محادثات لم يكتمل تنفيذ الإجراء عليها: $1."
+  },
+  "leftFailed_other": {
+    "message": "محادثات لم يكتمل تنفيذ الإجراء عليها: $1."
+  },
+  "tryAgain": {
+    "message": "إعادة المحاولة"
+  },
+  "retryLeft": {
+    "message": "إعادة المحاولة ($1)"
+  },
+  "undo": {
+    "message": "تراجع"
+  },
+  "refresh": {
+    "message": "تحديث $1"
+  },
+  "keepCleaning": {
+    "message": "متابعة التنظيف"
+  },
+  "why_auth": {
+    "message": "لم تسجّل الدخول إلى $1. سجّل الدخول ثم أعد المحاولة."
+  },
+  "why_blocked": {
+    "message": "حظر $1 الطلب. حدِّث الصفحة ثم أعد المحاولة."
+  },
+  "why_rate": {
+    "message": "يحدّ $1 من عدد الطلبات. انتظر بضع دقائق ثم أعد المحاولة."
+  },
+  "why_network": {
+    "message": "انقطع الاتصال. تحقّق من الإنترنت ثم أعد المحاولة."
+  },
+  "why_server": {
+    "message": "يواجه $1 مشكلة حاليًا. أعد المحاولة بعد بضع دقائق."
+  },
+  "why_shape": {
+    "message": "غيّر $1 شيئًا تعتمد عليه هذه الإضافة."
+  },
+  "loadFailed": {
+    "message": "تعذّر تحميل محادثاتك"
+  },
+  "useSidebar": {
+    "message": "الاختيار من الشريط الجانبي"
+  },
+  "actionTitle": {
+    "message": "TidyGPT: نظّف محادثاتك مع الذكاء الاصطناعي"
+  },
+  "popupIntro": {
+    "message": "افتح ChatGPT أو Claude أو Gemini لتنظيف محادثاتك."
+  },
+  "popupReady": {
+    "message": "كل سجلّ $1 لديك في قائمة واحدة."
+  },
+  "popupSwitch": {
+    "message": "تشغيل TidyGPT أو إيقافه"
+  },
+  "on": {
+    "message": "مفعّل"
+  },
+  "off": {
+    "message": "متوقف"
+  },
+  "deleteAndArchive": {
+    "message": "حذف، أرشفة"
+  },
+  "review": {
+    "message": "كتابة تقييم"
+  },
+  "done": {
+    "message": "تم"
+  },
+  "pickTitle": {
+    "message": "اختر المحادثات من الشريط الجانبي"
+  },
+  "pickHelp": {
+    "message": "انقر على محادثة لتحديدها. اضغط مع الاستمرار على Shift وانقر لتحديد نطاق. ثم اختر «$1» في الشريط الجانبي."
+  },
+  "noticeTitle": {
+    "message": "كيف يستخدم TidyGPT بياناتك"
+  },
+  "noticeChanged": {
+    "message": "هذا جديد في الإصدار 3. حتى الآن كان TidyGPT يستخدم أزرار الصفحة فقط."
+  },
+  "noticeReads": {
+    "message": "عند فتح هذه الشاشة في ChatGPT أو Claude أو Gemini، تُقرأ قائمة محادثاتك الكاملة على ذلك الموقع، بما فيها العناوين والتواريخ."
+  },
+  "noticeSignIn": {
+    "message": "يستخدم TidyGPT لهذا الغرض وللتغييرات التي تؤكّدها تسجيل دخولك الحالي إلى ذلك الموقع، ولا يتصل بأي موقع آخر."
+  },
+  "noticeMessages": {
+    "message": "لا تُقرأ رسائل محادثة إلا إذا حفظت نسخة احتياطية منها. تُحفظ النسخ الاحتياطية على هذا الكمبيوتر."
+  },
+  "noticeStored": {
+    "message": "لا يُرسل أي شيء إلى مطوّر TidyGPT. لا يحتفظ هذا المتصفح إلا بإعداداتك ومعرّفات المحادثات التي تضع عليها «$1»."
+  },
+  "noticeContinue": {
+    "message": "متابعة"
+  },
+  "privacyPolicy": {
+    "message": "سياسة الخصوصية"
+  },
+  "staleTitle": {
+    "message": "حدّث هذه الصفحة لاستخدام TidyGPT"
+  },
+  "staleHelp": {
+    "message": "تم تحديث TidyGPT أو إيقافه بينما كانت هذه الصفحة مفتوحة."
+  }
+}

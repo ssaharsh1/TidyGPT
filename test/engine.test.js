@@ -84,6 +84,106 @@ for (const site of ["chatgpt", "claude", "gemini"]) {
   });
 }
 
+for (const site of ["chatgpt", "claude", "gemini"]) {
+  test(`${site}: a backup says which chats have pictures it couldn't save`, async () => {
+    const { Tidy, list, provider, mock } = open(site, { count: 3 });
+    mock.db.chats[1].image = true;
+    const { saved, missed, leftOut, blob } = await Tidy.backup({ provider, items: await list() });
+    assert.equal(saved.length, 3);
+    assert.equal(missed.length, 0);
+    assert.deepEqual(ids(leftOut), [mock.db.chats[1].id]);
+    const zip = Buffer.from(await blob.arrayBuffer()).toString("utf8");
+    assert.equal(zip.match(/\[Image not saved: photo\.png\]/g).length, 1);
+  });
+}
+
+/** What a backup makes of one chat, given what the site sends for it. */
+async function readRaw(site, raw) {
+  const { provider, mock } = open(site, { count: 1 });
+  mock.faults.push((url) => (/conversation\/|chat_conversations\//.test(url) ? new Response(JSON.stringify(raw)) : undefined));
+  const { messages, incomplete } = await provider.readChat({ id: mock.db.chats[0].id });
+  return { texts: Array.from(messages, (m) => `${m.role}: ${m.text}`), incomplete };
+}
+const chatgptThread = (...messages) => ({
+  current_node: String(messages.length),
+  mapping: Object.fromEntries(messages.map((message, i) => [String(i + 1), { parent: i ? String(i) : null, message }])),
+});
+const says = (role, text, more = {}) => ({ author: { role }, recipient: "all", content: { content_type: "text", parts: [text].flat() }, ...more });
+
+test("ChatGPT: behind-the-scenes steps stay out of the readable text", async () => {
+  const { texts, incomplete } = await readRaw("chatgpt", chatgptThread(
+    says("system", "Be nice"),
+    says("user", "Weather?"),
+    says("assistant", '{"search_query":[{"q":"weather"}]}', { recipient: "web.run" }),
+    says("tool", "Raw results"),
+    says("assistant", "Sunny.")
+  ));
+  assert.deepEqual(texts, ["user: Weather?", "assistant: Sunny."]);
+  assert.equal(incomplete, false);
+});
+
+test("ChatGPT: source codes become links, and leftovers go", async () => {
+  const cite = "\ue200cite\ue202turn0search1\ue201";
+  const { texts } = await readRaw("chatgpt", chatgptThread(
+    says("assistant", `It is $1 sunny ${cite}. \ue200entity\ue202["city","Lisbon","in Portugal"]\ue201 is warm \ue200filecite\ue202turn0file0\ue201.`, {
+      metadata: { content_references: [
+        { type: "grouped_webpages", matched_text: cite, alt: "([Met Office](https://example.com/$&))" },
+        { type: "sources_footnote", matched_text: " ", alt: "" },
+      ] },
+    })
+  ));
+  assert.deepEqual(texts, ["assistant: It is $1 sunny ([Met Office](https://example.com/$&)). Lisbon is warm."]);
+});
+
+test("ChatGPT: pictures, files and canvas documents are named and flagged", async () => {
+  const picture = { content_type: "image_asset_pointer" };
+  const cases = [
+    [says("user", ["Look", picture], { metadata: { attachments: [{ name: "a.pdf", mime_type: "application/pdf" }, { name: "b.png", mime_type: "image/png" }] } }), "user: Look\n\n[Image not saved: b.png]\n\n[File not saved: a.pdf]"],
+    [says("tool", [picture, picture]), "assistant: [Image not saved]\n\n[Image not saved]"],
+    [says("assistant", "[Get it](sandbox:/mnt/data/x.csv)"), "assistant: [Get it](sandbox:/mnt/data/x.csv)"],
+    [says("assistant", '{"name":"Plan","type":"document","content":"Step one"}', { recipient: "canmore.create_textdoc" }), "assistant: [Canvas: Plan]\n\nStep one"],
+    [says("assistant", '{"updates":[{"pattern":".*","replacement":"Step two"}]}', { recipient: "canmore.update_textdoc" }), "assistant: [Canvas edited]\n\nStep two"],
+  ];
+  for (const [message, expected] of cases) assert.deepEqual(await readRaw("chatgpt", chatgptThread(message)), { texts: [expected], incomplete: true });
+});
+
+test("ChatGPT, Claude: a picture without a name is still noted", async () => {
+  assert.deepEqual(await readRaw("chatgpt", chatgptThread(says("user", [{ content_type: "image_asset_pointer" }]))), { texts: ["user: [Image not saved]"], incomplete: true });
+  assert.deepEqual(await readRaw("claude", { chat_messages: [{ uuid: "m", sender: "human", content: [], files: [{ file_uuid: "1", file_kind: "image" }] }] }), { texts: ["user: [Image not saved]"], incomplete: true });
+});
+
+test("Claude: sources become links after the words they support", async () => {
+  const text = "It is warm in Lisbon. Pack light.";
+  const cite = (end_index, title, url) => ({ start_index: 0, end_index, title, url });
+  const citations = [cite(20, "Met [Office]", "https://a.example/x_(y)"), cite(20, "Met [Office]", "https://a.example/x_(y)"), cite(30, "", "https://b.example/"), cite(3, "Bad", "javascript:1")];
+  const { texts } = await readRaw("claude", { chat_messages: [{ uuid: "m", sender: "assistant", content: [{ type: "text", text, citations }] }] });
+  assert.deepEqual(texts, ["assistant: It is warm in Lisbon ([Met Office](https://a.example/x_%28y%29)). Pack light ([b.example](https://b.example/))."]);
+});
+
+test("Gemini: pictures it made are noted, and cited documents aren't mistaken for new ones", async () => {
+  const pdf = [[null, null, null, null, [[null, 1, "a.pdf", null, null, "id-1", null, null, 9, null, null, "application/pdf"]]]];
+  const turn = (q, files, a, extra = null) => [null, null, [[q, null, null, null, files]], [[["rc", [a], extra]]], [1, 0]];
+  const { provider, mock } = open("gemini", { count: 1 });
+  const read = async (...turns) => {
+    mock.faults.length = 0;
+    mock.faults.push((url) => (/hNvQHb/.test(String(url)) ? new Response(`)]}'\n\n9\n${JSON.stringify([["wrb.fr", "hNvQHb", JSON.stringify([turns.reverse(), null]), null, null, null, "generic"]])}\n`) : undefined));
+    const { messages, incomplete } = await provider.readChat({ id: "c_1" });
+    return { texts: Array.from(messages, (m) => m.text), incomplete };
+  };
+  assert.deepEqual(await read(turn("Read this", pdf, "Done.", ["application/pdf"]), turn("And?", pdf, "More.", ["application/pdf"])), { texts: ["Read this\n\n[File not saved: a.pdf]", "Done.", "And?", "More."], incomplete: true });
+  assert.deepEqual(await read(turn("Draw", null, "Here: http://googleusercontent.com/image_generation_content/0", ["image/png"])), { texts: ["Draw", "Here: [Image not saved]"], incomplete: true });
+  assert.deepEqual(await read(turn("Hi", null, "Hello.", ["https://lh3.googleusercontent.com/a/me"])), { texts: ["Hi", "Hello."], incomplete: false });
+});
+
+test("Claude: documents, artifacts and files are named, and flagged when not saved in full", async () => {
+  const read = (message) => readRaw("claude", { current_leaf_message_uuid: "m", chat_messages: [{ uuid: "m", sender: "assistant", content: [], ...message }] });
+  assert.deepEqual(await read({ content: [{ type: "tool_use", name: "artifacts", input: { command: "create", title: "Poem", content: "Roses" } }] }), { texts: ["assistant: [Artifact: Poem]\n\nRoses"], incomplete: false });
+  assert.deepEqual(await read({ attachments: [{ file_name: "", extracted_content: "Pasted" }] }), { texts: ["assistant: [Pasted text]\n\nPasted"], incomplete: false });
+  assert.deepEqual(await read({ attachments: [{ file_name: "cv.docx", file_type: "docx", extracted_content: "Jo" }] }), { texts: ["assistant: [File not saved: cv.docx]\n\n[Text of cv.docx]\n\nJo"], incomplete: true });
+  const file = { file_uuid: "1", file_kind: "document", file_name: "a.pdf" };
+  assert.deepEqual(await read({ files: [file], files_v2: [file] }), { texts: ["assistant: [File not saved: a.pdf]"], incomplete: true });
+});
+
 test("waits when told to slow down, then finishes", async () => {
   const faults = [];
   const { list, run, provider } = open("chatgpt", { count: 6, faults });
@@ -283,6 +383,13 @@ test("the timeline includes empty months and counts everything once", () => {
   const at = (y, m) => new Date(y, m, 10).getTime();
   const months = Tidy.timeline([at(2026, 1), at(2025, 10), at(2026, 1), null].map((updatedAt) => ({ updatedAt })));
   assert.deepEqual(Array.from(months, (m) => m.count), [1, 0, 0, 2]);
+});
+
+test("two backups on the same day get different names", () => {
+  const { Tidy } = open("claude", { count: 1 });
+  const at = (...time) => Tidy.backupName("Claude", new Date(2026, 0, 5, ...time).getTime());
+  assert.equal(at(9, 4, 7), "Claude-backup-2026-01-05-090407.zip");
+  assert.notEqual(at(9, 4, 7), at(9, 4, 8));
 });
 
 test("backup file names are safe on every system", () => {

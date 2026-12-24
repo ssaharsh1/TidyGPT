@@ -9,6 +9,7 @@ if (typeof window.TidySiteAdapter === "undefined") {
     HISTORY: 'conversations-list[data-test-id="all-conversations"]',
     CONVERSATION_SELECTOR: 'a[href^="/app/"]',
     TITLE_SELECTOR: null, // aria-label on the row link already carries the title
+    sectionSelector: '[data-test-id="chats-expandable-section"]',
     rowSelector: 'gem-nav-list-item[data-test-id="conversation"]',
     // The label is translated; the rest work in any language.
     rowMenuTriggers: [
@@ -32,8 +33,13 @@ if (typeof window.TidySiteAdapter === "undefined") {
   // adjacent to the rows it acts on rather than buried among the top-level
   // nav items (New chat / Images / Videos / Library / Notebooks).
   function resolveMountAnchor(root) {
-    const list = root.querySelector(selectors.HISTORY) || root.querySelector("conversations-list");
+    const list = document.querySelector(selectors.HISTORY) || document.querySelector("conversations-list");
     if (!list) return null;
+
+    // The part marked as navigation can be inside the list, not around it.
+    const section = list.closest(selectors.sectionSelector);
+    if (section) return { element: section, position: "before" };
+    if (!root.contains(list)) return { element: list, position: "before" };
 
     // Insert above the list's own section wrapper where there is one, so we
     // land above the "Recents" heading rather than between it and the rows.
@@ -88,11 +94,7 @@ if (typeof window.TidySiteAdapter === "undefined") {
   window.TidySiteAdapter = {
     id: "gemini",
     displayName: "Gemini",
-    actionVerb: "delete",
-    actionLabel: "Delete",
-    actionVerbIng: "Deleting",
-    actionVerbPast: "deleted",
-    requiresSecondConfirm: true,
+    action: "delete", // what picking chats in the sidebar does
     preferFixedMount: false,
     concurrencyPrefetch: 1,
     clickActions: ["delete"],

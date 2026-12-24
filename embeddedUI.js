@@ -139,6 +139,7 @@ if (window.tidyGPTInitialized) {
       sidebarRoot =
         lib?.closest('aside, nav, [role="navigation"]') ||
         document.querySelector("nav[aria-label]") ||
+        document.querySelector("aside nav") ||
         document.querySelector("aside");
     }
 
@@ -213,8 +214,9 @@ if (window.tidyGPTInitialized) {
     if (sidebarMountObserver) return;
     sidebarMountObserver = new MutationObserver(() => {
       if (!embeddedUIEnabled || !isActivePage()) return;
+      // A floating card doesn't count: it still has to move into the sidebar
+      // when the user opens one.
       if (document.getElementById("tidy-gpt-sidebar-buttons")) return;
-      if (document.getElementById("tidy-gpt-button-container")) return;
       clearTimeout(sidebarMountDebounceTimer);
       sidebarMountDebounceTimer = setTimeout(() => {
         if (!embeddedUIEnabled || !isActivePage()) return;
@@ -236,7 +238,7 @@ if (window.tidyGPTInitialized) {
   }
 
   function ensureTidyGPTSurfaceStyles() {
-    const STYLE_ID = "tidy-gpt-surface-styles-v8";
+    const STYLE_ID = "tidy-gpt-surface-styles-v9";
     if (document.getElementById(STYLE_ID)) return;
     [
       "tidy-gpt-surface-styles",
@@ -245,6 +247,7 @@ if (window.tidyGPTInitialized) {
       "tidy-gpt-surface-styles-v5",
       "tidy-gpt-surface-styles-v6",
       "tidy-gpt-surface-styles-v7",
+      "tidy-gpt-surface-styles-v8",
     ].forEach((id) => document.getElementById(id)?.remove());
     const style = document.createElement("style");
     style.id = STYLE_ID;
@@ -257,6 +260,7 @@ if (window.tidyGPTInitialized) {
       margin: 4px 6px 8px;
       position: relative;
       z-index: 5;
+      container-type: inline-size;
       flex-shrink: 0;
       align-self: flex-start;
       box-sizing: border-box;
@@ -275,14 +279,30 @@ if (window.tidyGPTInitialized) {
       max-width: calc(100% - 16px);
       margin: 6px 8px 10px;
     }
+    /* A collapsed sidebar is only as wide as an icon. */
+    @container (max-width: 90px) {
+      #tidy-gpt-sidebar-buttons #tidy-gpt-trigger-label { display: none; }
+    }
+
+    /* Clear of the top left corner, where every site keeps the button that
+       opens its sidebar, and of the strip a collapsed sidebar leaves. */
     #tidy-gpt-button-container.tidy-gpt-fixed-mount {
       position: fixed !important;
-      top: 12px !important;
-      left: 12px !important;
+      bottom: 16px !important;
+      left: 72px !important;
       z-index: 999999 !important;
       width: 160px;
       font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
       -webkit-font-smoothing: antialiased;
+    }
+    /* On a narrow window the message box fills the bottom edge. */
+    @media (max-width: 900px) {
+      #tidy-gpt-button-container.tidy-gpt-fixed-mount {
+        bottom: auto !important;
+        left: auto !important;
+        top: 64px !important;
+        right: 12px !important;
+      }
     }
 
     #tidy-gpt-sidebar-buttons .tidy-gpt-shell,
@@ -330,7 +350,7 @@ if (window.tidyGPTInitialized) {
       width: 100%;
       max-width: 100%;
       min-width: 0;
-      text-align: left;
+      text-align: start;
       font-family: inherit;
       font-size: 12.5px;
       font-weight: 500;
@@ -461,10 +481,6 @@ if (window.tidyGPTInitialized) {
     #tidy-gpt-button-container .tidy-gpt-action-btn .tidy-gpt-row-icon {
       opacity: 1;
     }
-    #tidy-gpt-sidebar-buttons .tidy-gpt-action-btn .tidy-gpt-count,
-    #tidy-gpt-button-container .tidy-gpt-action-btn .tidy-gpt-count {
-      font-variant-numeric: tabular-nums;
-    }
 
     /* First-run hint. Shown once, ever. */
     #tidy-instructions.tidy-gpt-toast {
@@ -493,7 +509,7 @@ if (window.tidyGPTInitialized) {
       border: 1px solid rgba(255,255,255,0.14);
     }
 
-    /* Confirmation. The count is the subject of the sentence. */
+    /* Confirmation. */
     #tidy-gpt-confirm-backdrop {
       position: fixed;
       inset: 0;
@@ -515,21 +531,15 @@ if (window.tidyGPTInitialized) {
       box-shadow: 0 18px 52px rgba(0,0,0,0.45);
       animation: tidy-gpt-rise 0.2s cubic-bezier(0.22, 1, 0.36, 1) both;
     }
-    #tidy-gpt-confirm-dialog .tidy-gpt-confirm-count {
-      font-size: 30px;
-      font-weight: 600;
-      letter-spacing: -0.035em;
-      font-variant-numeric: tabular-nums;
-      line-height: 1;
-    }
     #tidy-gpt-confirm-dialog h2 {
-      margin: 8px 0 0;
-      font-size: 13.5px;
-      font-weight: 500;
-      color: rgba(242,240,236,0.72);
+      margin: 0;
+      font-size: 18px;
+      font-weight: 600;
+      line-height: 1.3;
+      color: #f2f0ec;
     }
     #tidy-gpt-confirm-dialog p {
-      margin: 14px 0 18px;
+      margin: 8px 0 18px;
       font-size: 12.5px;
       line-height: 1.5;
       color: rgba(242,240,236,0.55);
@@ -596,7 +606,8 @@ if (window.tidyGPTInitialized) {
 
   const TIDY_ICON_DONE = `<svg viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/></svg>`;
 
-  const IDLE_LABEL = window.Tidy.text.t("cleanUp");
+  const { t, tn, n, language, direction } = window.Tidy.text;
+  const IDLE_LABEL = t("cleanUp");
 
   function tidyClearCollapseTimer(buttonContainer) {
     const prev = buttonContainer.dataset.tidyCollapseTimer;
@@ -614,7 +625,8 @@ if (window.tidyGPTInitialized) {
     trigger.setAttribute("data-active", selecting ? "true" : "false");
     trigger.setAttribute("aria-pressed", selecting ? "true" : "false");
     trigger.setAttribute("aria-expanded", selecting ? "true" : "false");
-    label.textContent = selecting ? "Done" : IDLE_LABEL;
+    label.textContent = selecting ? t("done") : IDLE_LABEL;
+    trigger.setAttribute("aria-label", label.textContent); // the icon can be alone
     iconWrap.innerHTML = selecting ? TIDY_ICON_DONE : TIDY_ICON_SELECT;
   }
 
@@ -633,20 +645,16 @@ if (window.tidyGPTInitialized) {
       dialog.setAttribute("role", "alertdialog");
       dialog.setAttribute("aria-modal", "true");
 
-      // The count is the subject of the sentence — it's the thing worth
-      // double-checking before an unattended run.
-      const noun = `chat${count === 1 ? "" : "s"}`;
-      const bodyText = a.requiresSecondConfirm
-        ? "This can’t be undone."
-        : a.restoreHint || "You can undo this from the site’s own history.";
+      const isDelete = a.action === "delete";
+      dialog.lang = language;
+      dialog.dir = direction;
 
       dialog.innerHTML = `
-      <div class="tidy-gpt-confirm-count">${count}</div>
-      <h2>${noun} selected in ${a.displayName}</h2>
-      <p class="${a.requiresSecondConfirm ? "tidy-gpt-confirm-danger" : ""}">${bodyText}</p>
+      <h2>${tn(isDelete ? "confirmDelete" : "confirmArchive", count)}</h2>
+      <p class="${isDelete ? "tidy-gpt-confirm-danger" : ""}">${t(isDelete ? "warnDelete" : "warnArchive", a.displayName)}</p>
       <div id="tidy-gpt-confirm-actions">
-        <button type="button" id="tidy-gpt-confirm-cancel">Cancel</button>
-        <button type="button" id="tidy-gpt-confirm-ok" data-destructive="${a.requiresSecondConfirm}">${a.actionLabel} ${count}</button>
+        <button type="button" id="tidy-gpt-confirm-cancel">${t("cancel")}</button>
+        <button type="button" id="tidy-gpt-confirm-ok" data-destructive="${isDelete}">${t(`${a.action}N`, n(count))}</button>
       </div>
     `;
 
@@ -678,12 +686,11 @@ if (window.tidyGPTInitialized) {
     const a = adapter();
     const actionButton = document.createElement("button");
     actionButton.type = "button";
-    actionButton.className = `tidy-gpt-row tidy-gpt-action-btn ${a.requiresSecondConfirm ? "tidy-gpt-action-btn--danger" : "tidy-gpt-action-btn--neutral"}`;
-    actionButton.setAttribute("aria-label", `${a.actionLabel} selected chats`);
+    actionButton.className = `tidy-gpt-row tidy-gpt-action-btn ${a.action === "delete" ? "tidy-gpt-action-btn--danger" : "tidy-gpt-action-btn--neutral"}`;
 
     const actionIcon = document.createElement("span");
     actionIcon.className = "tidy-gpt-row-icon";
-    actionIcon.innerHTML = a.requiresSecondConfirm
+    actionIcon.innerHTML = a.action === "delete"
       ? `<svg viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M9 2a1 1 0 00-1 1v1H4a1 1 0 000 2h12a1 1 0 100-2h-4V3a1 1 0 00-1-1H9zM5 7a1 1 0 011 1v9a2 2 0 002 2h4a2 2 0 002-2V8a1 1 0 112 0v9a4 4 0 01-4 4H8a4 4 0 01-4-4V8a1 1 0 011-1z" clip-rule="evenodd"/></svg>`
       : `<svg viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path d="M2 3a1 1 0 011-1h14a1 1 0 011 1v2a1 1 0 01-1 1H3a1 1 0 01-1-1V3zM3 7a1 1 0 011-1h12a1 1 0 011 1v8a1 1 0 01-1 1H4a1 1 0 01-1-1V7z"/><path d="M7 9a1 1 0 011-1h4a1 1 0 110 2H8a1 1 0 01-1-1z"/></svg>`;
 
@@ -700,9 +707,7 @@ if (window.tidyGPTInitialized) {
       const selected = countSelected();
       const disabled = selected === 0;
       actionButton.setAttribute("aria-disabled", String(disabled));
-      actionText.innerHTML = disabled
-        ? a.actionLabel
-        : `${a.actionLabel} <span class="tidy-gpt-count">${selected}</span>`;
+      actionText.textContent = disabled ? t(a.action) : t(`${a.action}N`, n(selected));
     };
     actionButton.tidyRefresh = renderIdleLabel;
     renderIdleLabel();
@@ -723,13 +728,13 @@ if (window.tidyGPTInitialized) {
         buttonContainer.dataset.tidyRunning = "true";
         trigger?.setAttribute("aria-busy", "true");
         actionButton.setAttribute("aria-busy", "true");
-        actionText.textContent = `${a.actionVerbIng}…`;
+        actionText.textContent = t(a.action === "delete" ? "deleting" : "archiving");
 
         await window.bulkRunConversations();
 
         exitSelectionMode(buttonContainer);
       } catch (error) {
-        console.error(`Error during ${a.actionVerb}:`, error);
+        console.error(`Error during ${a.action}:`, error);
       } finally {
         runInProgress = false;
         delete buttonContainer.dataset.tidyRunning;
@@ -753,7 +758,7 @@ if (window.tidyGPTInitialized) {
     const count = countSelected();
     document.querySelectorAll(".tidy-gpt-action-btn").forEach((btn) => btn.tidyRefresh?.());
     document.querySelectorAll(".tidy-gpt-tally").forEach((tally) => {
-      tally.textContent = count > 0 ? String(count) : "";
+      tally.textContent = count > 0 ? n(count) : "";
     });
   }
   window.tidyRefreshSelectionUi = refreshSelectionUi;
@@ -771,6 +776,7 @@ if (window.tidyGPTInitialized) {
     trigger.setAttribute("aria-pressed", "false");
     trigger.setAttribute("aria-expanded", "false");
     trigger.setAttribute("data-active", "false");
+    trigger.setAttribute("aria-label", IDLE_LABEL);
 
     const iconWrap = document.createElement("span");
     iconWrap.id = "tidy-gpt-trigger-icon";
@@ -937,6 +943,15 @@ if (window.tidyGPTInitialized) {
     document.body.insertBefore(buttonContainer, document.body.firstChild);
   }
 
+  // Sign-in pages have no sidebar either, but there is nothing to clean up yet.
+  function isSignInPage() {
+    const fields = 'input[type="email"], input[name="email"], [data-testid="login-button"], a[href*="accounts.google.com/ServiceLogin"]';
+    return (
+      !document.querySelector(window.Selectors.CONVERSATION_SELECTOR) &&
+      [...document.querySelectorAll(fields)].some((el) => el.checkVisibility())
+    );
+  }
+
   function addTidyPanel() {
     if (!isActivePage()) return;
 
@@ -966,6 +981,11 @@ if (window.tidyGPTInitialized) {
       }
       mountSidebarPanel(sidebarRoot, anchor);
       restoreSelectionStateIfNeeded();
+      return;
+    }
+
+    if (isSignInPage()) {
+      existingFixedContainer?.remove();
       return;
     }
 
@@ -1151,13 +1171,19 @@ if (window.tidyGPTInitialized) {
       return;
     }
 
-    chrome.storage.sync.get(["tidyGPTEnabled"], (result) => {
-      embeddedUIEnabled = result.tidyGPTEnabled !== false;
+    const mount = () => {
       if (!embeddedUIEnabled) return;
-
       startSidebarMountObserver();
       scheduleMountAttempts([400, 900, 1800, 3000, 5000]);
-    });
+    };
+    // After an update this copy can't read settings, but its card should stay:
+    // clicking it is how people find out that they need to refresh.
+    if (!window.Tidy.isConnected()) mount();
+    else
+      chrome.storage.sync.get(["tidyGPTEnabled"], (result) => {
+        embeddedUIEnabled = result.tidyGPTEnabled !== false;
+        mount();
+      });
 
     // Clear caches periodically to prevent memory leaks. This function runs
     // again on every in-app navigation, so guard against stacking timers.
@@ -1172,6 +1198,7 @@ if (window.tidyGPTInitialized) {
   // Shown exactly once, ever — the full instructions live in the extension
   // popup, so this only exists to orient someone on their very first run.
   function maybeShowFirstRunHint() {
+    if (!window.Tidy.isConnected()) return;
     chrome.storage.sync.get(["tidyHelpSeen"], (result) => {
       if (result.tidyHelpSeen) return;
       chrome.storage.sync.set({ tidyHelpSeen: true });
@@ -1189,10 +1216,11 @@ if (window.tidyGPTInitialized) {
     instructions.className = "tidy-gpt-toast";
     instructions.setAttribute("role", "status");
 
+    instructions.lang = language;
+    instructions.dir = direction;
     instructions.innerHTML = `
-    <div style="font-weight:600;margin-bottom:7px;letter-spacing:-0.01em;">Picking chats</div>
-    <div style="opacity:0.75;margin-bottom:6px;">Click a row to select it, or hold <kbd>Shift</kbd> to take a whole range.</div>
-    <div style="opacity:0.75;">Then hit <strong>${a.actionLabel}</strong> in the card. Click here to dismiss.</div>
+    <div style="font-weight:600;margin-bottom:7px;">${t("pickTitle")}</div>
+    <div style="opacity:0.8;">${t("pickHelp", t(a.action))}</div>
   `;
 
     instructions.addEventListener("click", (e) => {

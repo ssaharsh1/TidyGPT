@@ -1,0 +1,37 @@
+Livre-se de anos de conversas com IA de uma só vez. O TidyGPT reúne o seu histórico do ChatGPT, Claude ou Gemini numa única lista, para escolher tudo aquilo de que já não precisa e remover em conjunto, em vez de uma conversa de cada vez.
+
+ENCONTRE O QUE PODE SAIR
+• Veja todo o seu histórico, e não apenas as conversas que a barra lateral carregou
+• Arraste a linha cronológica até um mês para ver só o que é mais antigo
+• Pesquise títulos, selecione um mês inteiro ou selecione tudo
+• Mantenha premida a tecla Shift para selecionar um intervalo
+
+MANTENHA O QUE IMPORTA
+• Marque uma conversa com “Manter” e deixará de poder ser selecionada
+• As favoritas e as conversas de projetos são mantidas, salvo se escolher o contrário
+• Guarde primeiro uma cópia de segurança: um ZIP com texto legível no seu próprio computador. As imagens e os ficheiros não estão incluídos, por isso as conversas que os contêm são mantidas, salvo se escolher o contrário.
+• Verifique a lista de conversas antes de confirmar
+
+O QUE FAZ EM CADA SITE
+• ChatGPT: arquivar, desarquivar e eliminar. Pode anular o arquivamento com um clique.
+• Claude e Gemini: eliminar
+A eliminação é permanente, e a extensão avisa sempre antes de começar.
+
+GRÁTIS E SEM LIMITES
+Sem criar conta, sem limite de conversas e sem anúncios. Disponível em 24 idiomas.
+
+COMO USAR
+1. Abra o ChatGPT, o Claude ou o Gemini e inicie sessão como habitualmente
+2. Clique em “Limpar conversas” na barra lateral
+3. Escolha as conversas, clique em “Eliminar” ou “Arquivar” e confirme
+
+O QUE ACONTECE AOS SEUS DADOS
+O TidyGPT funciona dentro do separador em que já iniciou sessão e só envia pedidos ao site em que está. Lê a sua lista de conversas quando abre o ecrã de limpeza e só lê mensagens nas conversas de que escolhe guardar uma cópia de segurança. As suas definições e os IDs das conversas marcadas com “Manter” ficam guardados no seu navegador. Nada é enviado ao programador: o TidyGPT não tem servidor nem ferramentas de análise.
+
+É BOM SABER
+• As conversas dentro de projetos do ChatGPT não aparecem na lista, por isso nunca são alteradas.
+• O TidyGPT usa os mesmos pedidos web internos que as páginas dos próprios sites. Os sites podem alterá-los a qualquer momento, e uma funcionalidade pode deixar de funcionar até haver uma atualização.
+• O TidyGPT é um projeto independente. Não é feito nem apoiado pela OpenAI, Anthropic ou Google.
+
+NOVIDADES DA VERSÃO 3
+Um ecrã de limpeza para todo o seu histórico, com linha cronológica, pesquisa, “Manter” e cópias de segurança. Agora também pode eliminar no ChatGPT, além de arquivar.

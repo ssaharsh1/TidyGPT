@@ -105,6 +105,22 @@
     throw new TidyError("shape", "No reply from Gemini");
   }
 
+  const NO_TEXT = "[non-text response]";
+  const STAND_IN = /https?:\/\/googleusercontent\.com\/(\w+)\/\S+/g;
+  // Nothing in a reply is labelled, so a picture is known by its type, or by
+  // an address where Google keeps them (/a/ is for profile photos).
+  const PICTURE = /^(image|video|audio)\/[\w.+-]+$|^https?:\/\/\w+\.googleusercontent\.com\/(?!a\/|a-\/)/;
+  const hasPicture = (value) => (Array.isArray(value) ? value.some(hasPicture) : typeof value === "string" && PICTURE.test(value));
+
+  /** Every upload mentioned in a prompt: a list with its name, id and type. */
+  function uploadsIn(value) {
+    if (!Array.isArray(value)) return [];
+    if (typeof value[11] === "string" && /^\w+\/[\w.+-]+$/.test(value[11])) {
+      return [{ name: typeof value[2] === "string" ? value[2] : "", id: value[5] || value[2], kind: value[11].startsWith("image/") ? "Image" : "File" }];
+    }
+    return value.flatMap(uploadsIn);
+  }
+
   const bare = (id) => id.replace(/^c_/, "");
 
   Tidy.providers.gemini = {
@@ -170,17 +186,28 @@
       if (typeof body[1] === "string" && body[1]) throw new TidyError("shape", "Chat too long to back up");
 
       const messages = [];
+      let incomplete = false; // it had images or files, which we don't download
+      const named = new Set();
       for (const turn of turns.slice().reverse()) {
         const at = Number.isFinite(turn?.[4]?.[0]) ? turn[4][0] * 1000 : null;
         const prompt = turn?.[2]?.[0]?.[0];
         const reply = turn?.[3]?.[0]?.[0]?.[1]?.[0];
-        if (typeof prompt === "string" && prompt) messages.push({ role: "user", text: prompt, at });
-        messages.push({ role: "assistant", text: typeof reply === "string" && reply ? reply : "[non-text response]", at });
+        // Later prompts list earlier uploads again, so name each one only once.
+        const uploads = uploadsIn(turn?.[2]).filter(({ id }) => !named.has(id) && named.add(id));
+        const asked = [typeof prompt === "string" ? prompt : "", ...uploads.map(({ kind, name }) => Tidy.notSaved(kind, name))];
+        if (!uploads.length && !named.size && hasPicture(turn?.[2])) asked.push(Tidy.notSaved("Image or file"));
+        // A picture or document in a reply is a stand-in address in its text.
+        const said = typeof reply === "string" ? reply.replace(STAND_IN, (_, kind) => Tidy.notSaved(/image/.test(kind) ? "Image" : "Embedded item")) : "";
+        const answered = [said, said === (reply || "") && hasPicture(turn?.[3]) ? Tidy.notSaved("Image or file") : ""];
+        if (asked.length > 1 || answered[1] || said !== (reply || "")) incomplete = true;
+
+        if (asked.some(Boolean)) messages.push({ role: "user", text: asked.filter(Boolean).join("\n\n"), at });
+        messages.push({ role: "assistant", text: answered.filter(Boolean).join("\n\n") || NO_TEXT, at });
       }
-      if (turns.length && !messages.some((m) => m.text !== "[non-text response]")) {
+      if (turns.length && !messages.some((m) => m.text !== NO_TEXT)) {
         throw new TidyError("shape", "No text found in this Gemini chat");
       }
-      return { messages, raw: body };
+      return { messages, raw: body, incomplete };
     },
   };
 })();

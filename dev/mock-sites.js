@@ -63,7 +63,11 @@
           current_node: "c",
           mapping: {
             root: { id: "root", children: ["a"] },
-            a: { id: "a", parent: "root", children: ["b", "c"], message: { author: { role: "user" }, content: { parts: [`About: ${chat.title}`] } } },
+            a: { id: "a", parent: "root", children: ["b", "c"], message: {
+              author: { role: "user" },
+              content: { parts: [`About: ${chat.title}`, ...(chat.image ? [{ content_type: "image_asset_pointer" }] : [])] },
+              metadata: chat.image ? { attachments: [{ name: "photo.png", mime_type: "image/png" }] } : {},
+            } },
             b: { id: "b", parent: "a", children: [], message: { author: { role: "assistant" }, content: { parts: ["An abandoned branch"] } } },
             c: { id: "c", parent: "a", children: [], message: { author: { role: "assistant" }, content: { parts: ["Here is the answer."] } } },
           },
@@ -101,7 +105,7 @@
         return json({
           current_leaf_message_uuid: "m2",
           chat_messages: [
-            { uuid: "m1", sender: "human", content: [{ type: "text", text: `About: ${chat.title}` }] },
+            { uuid: "m1", sender: "human", content: [{ type: "text", text: `About: ${chat.title}` }], files: chat.image ? [{ file_uuid: "f", file_kind: "image", file_name: "photo.png" }] : [] },
             { uuid: "mx", parent_message_uuid: "m1", sender: "assistant", content: [{ type: "text", text: "An abandoned branch" }] },
             { uuid: "m2", parent_message_uuid: "m1", sender: "assistant", content: [{ type: "text", text: "Here is the answer." }] },
           ],
@@ -137,8 +141,10 @@
         }
         if (id === "hNvQHb") {
           if (!chat) return reply(id, null, 5);
-          const turn = (q, a) => [null, null, [[q]], [[["rc", [a]]]], [Math.floor(chat.at / 1000), 0]];
-          return reply(id, [[turn("Second question", "Second answer"), turn(`About: ${chat.title}`, "Here is the answer.")], db.longChats ? "more" : null]);
+          // Gemini lists an upload again in every later prompt.
+          const PHOTO = [[null, null, null, [[null, 1, "photo.png", null, null, "file-1", null, null, 9, null, null, "image/png"]]]];
+          const turn = (q, a, media = null) => [null, null, [[q, null, null, null, media]], [[["rc", [a]]]], [Math.floor(chat.at / 1000), 0]];
+          return reply(id, [[turn("Second question", "Second answer", chat.image ? PHOTO : null), turn(`About: ${chat.title}`, "Here is the answer.", chat.image ? PHOTO : null)], db.longChats ? "more" : null]);
         }
         return reply(id, null, 3);
       };

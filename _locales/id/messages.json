@@ -1,0 +1,380 @@
+{
+  "lang": {
+    "message": "id"
+  },
+  "extName": {
+    "message": "Hapus & arsipkan chat massal — ChatGPT, Claude, Gemini"
+  },
+  "extDescription": {
+    "message": "Rapikan ChatGPT, Claude, dan Gemini: filter menurut tanggal atau kata, cadangkan, lalu hapus atau arsipkan massal. Tanpa akun."
+  },
+  "cleanUp": {
+    "message": "Bersihkan"
+  },
+  "title": {
+    "message": "Bersihkan $1"
+  },
+  "close": {
+    "message": "Tutup"
+  },
+  "viewActive": {
+    "message": "Chat"
+  },
+  "viewArchived": {
+    "message": "Diarsipkan"
+  },
+  "loading": {
+    "message": "Memuat chat Anda"
+  },
+  "loadingCount_one": {
+    "message": "$1 chat sejauh ini"
+  },
+  "loadingCount_other": {
+    "message": "$1 chat sejauh ini"
+  },
+  "waiting": {
+    "message": "$1 meminta jeda sebentar. Lanjut dalam $2 dtk."
+  },
+  "cutoffLabel": {
+    "message": "Tampilkan chat yang terakhir digunakan sebelum"
+  },
+  "cutoffAll": {
+    "message": "Semua chat, kapan pun"
+  },
+  "cutoffBefore": {
+    "message": "Terakhir digunakan sebelum $1"
+  },
+  "shown_one": {
+    "message": "$1 chat"
+  },
+  "shown_other": {
+    "message": "$1 chat"
+  },
+  "search": {
+    "message": "Cari judul"
+  },
+  "keepSpecial": {
+    "message": "Simpan chat berbintang dan chat proyek"
+  },
+  "selectAll_one": {
+    "message": "Pilih $1 chat"
+  },
+  "selectAll_other": {
+    "message": "Pilih semua $1 chat"
+  },
+  "clearSelection": {
+    "message": "Hapus pilihan"
+  },
+  "selectMonth": {
+    "message": "Pilih semua: $1"
+  },
+  "undated": {
+    "message": "Tanpa tanggal"
+  },
+  "untitled": {
+    "message": "Chat tanpa judul"
+  },
+  "open": {
+    "message": "Buka di tab baru: $1"
+  },
+  "keep": {
+    "message": "Simpan"
+  },
+  "kept": {
+    "message": "Dilindungi"
+  },
+  "keepHint": {
+    "message": "Lindungi chat ini dari tindakan massal"
+  },
+  "unkeepHint": {
+    "message": "Berhenti melindungi chat ini"
+  },
+  "starred": {
+    "message": "Berbintang"
+  },
+  "project": {
+    "message": "Dalam proyek"
+  },
+  "selected_one": {
+    "message": "$1 dipilih"
+  },
+  "selected_other": {
+    "message": "$1 dipilih"
+  },
+  "selectedNone": {
+    "message": "Belum ada yang dipilih"
+  },
+  "hiddenByFilter": {
+    "message": "$1 tidak ditampilkan"
+  },
+  "showSelected": {
+    "message": "Tampilkan yang dipilih"
+  },
+  "showAll": {
+    "message": "Tampilkan semua chat"
+  },
+  "delete": {
+    "message": "Hapus"
+  },
+  "archive": {
+    "message": "Arsipkan"
+  },
+  "unarchive": {
+    "message": "Batalkan arsip"
+  },
+  "deleteN": {
+    "message": "Hapus $1"
+  },
+  "archiveN": {
+    "message": "Arsipkan $1"
+  },
+  "unarchiveN": {
+    "message": "Batalkan arsip $1"
+  },
+  "emptyActive": {
+    "message": "Tidak ada chat di sini. $1 sudah rapi."
+  },
+  "emptyArchived": {
+    "message": "Tidak ada chat yang diarsipkan."
+  },
+  "noMatches": {
+    "message": "Tidak ada chat yang cocok. Coba tanggal yang lebih baru atau kata lain."
+  },
+  "confirmDelete_one": {
+    "message": "Hapus $1 chat?"
+  },
+  "confirmDelete_other": {
+    "message": "Hapus $1 chat?"
+  },
+  "confirmArchive_one": {
+    "message": "Arsipkan $1 chat?"
+  },
+  "confirmArchive_other": {
+    "message": "Arsipkan $1 chat?"
+  },
+  "confirmUnarchive_one": {
+    "message": "Batalkan arsip $1 chat?"
+  },
+  "confirmUnarchive_other": {
+    "message": "Batalkan arsip $1 chat?"
+  },
+  "warnDelete": {
+    "message": "Tindakan ini tidak dapat dibatalkan."
+  },
+  "warnArchive": {
+    "message": "Chat akan hilang dari sidebar, tetapi tetap ada di $1. Anda bisa mengembalikannya dari tab Diarsipkan."
+  },
+  "warnUnarchive": {
+    "message": "Chat akan kembali ke daftar Anda."
+  },
+  "backupFirst": {
+    "message": "Simpan cadangan ke komputer ini dulu"
+  },
+  "backupHint": {
+    "message": "File ZIP berisi semua pesan dalam teks yang mudah dibaca. Gambar dan file tidak disertakan. Tidak ada yang diunggah."
+  },
+  "backUp_one": {
+    "message": "Cadangkan $1 chat"
+  },
+  "backUp_other": {
+    "message": "Cadangkan $1 chat"
+  },
+  "back": {
+    "message": "Kembali"
+  },
+  "cancel": {
+    "message": "Batal"
+  },
+  "backingUp": {
+    "message": "Menyimpan cadangan Anda"
+  },
+  "backupDone_one": {
+    "message": "$1 chat dicadangkan"
+  },
+  "backupDone_other": {
+    "message": "$1 chat dicadangkan"
+  },
+  "backupCheck": {
+    "message": "Pastikan $1 ada di folder unduhan sebelum menghapus apa pun."
+  },
+  "backupMissed_one": {
+    "message": "$1 chat tidak bisa disimpan secara utuh, jadi tidak akan dihapus."
+  },
+  "backupMissed_other": {
+    "message": "$1 chat tidak bisa disimpan secara utuh, jadi tidak akan dihapus."
+  },
+  "keepFiles_one": {
+    "message": "Simpan $1 chat yang berisi gambar atau file"
+  },
+  "keepFiles_other": {
+    "message": "Simpan $1 chat yang berisi gambar atau file"
+  },
+  "keepFilesHint": {
+    "message": "Cadangan berisi teksnya, tetapi tidak berisi gambar atau file."
+  },
+  "backupNone": {
+    "message": "Tidak ada chat yang bisa dicadangkan, jadi tidak ada yang dihapus."
+  },
+  "deleting": {
+    "message": "Menghapus"
+  },
+  "archiving": {
+    "message": "Mengarsipkan"
+  },
+  "unarchiving": {
+    "message": "Membatalkan arsip"
+  },
+  "progress": {
+    "message": "$1 dari $2"
+  },
+  "verifying": {
+    "message": "Memeriksa apakah $1 menerapkan semua perubahan"
+  },
+  "clicking": {
+    "message": "Menyelesaikan lewat menu $1 sendiri. Biarkan tab ini terbuka."
+  },
+  "stop": {
+    "message": "Hentikan"
+  },
+  "stopping": {
+    "message": "Menyelesaikan chat yang sedang diproses, lalu berhenti"
+  },
+  "doneDelete_one": {
+    "message": "$1 chat dihapus"
+  },
+  "doneDelete_other": {
+    "message": "$1 chat dihapus"
+  },
+  "doneArchive_one": {
+    "message": "$1 chat diarsipkan"
+  },
+  "doneArchive_other": {
+    "message": "$1 chat diarsipkan"
+  },
+  "doneUnarchive_one": {
+    "message": "Arsip $1 chat dibatalkan"
+  },
+  "doneUnarchive_other": {
+    "message": "Arsip $1 chat dibatalkan"
+  },
+  "leftSkipped_one": {
+    "message": "$1 chat tidak diubah."
+  },
+  "leftSkipped_other": {
+    "message": "$1 chat tidak diubah."
+  },
+  "leftUnknown_one": {
+    "message": "$1 chat tidak bisa diperiksa. Muat ulang halaman untuk melihat apakah sudah hilang."
+  },
+  "leftUnknown_other": {
+    "message": "$1 chat tidak bisa diperiksa. Muat ulang halaman untuk melihat apakah sudah hilang."
+  },
+  "leftFailed_one": {
+    "message": "$1 chat tidak berhasil diproses."
+  },
+  "leftFailed_other": {
+    "message": "$1 chat tidak berhasil diproses."
+  },
+  "tryAgain": {
+    "message": "Coba lagi"
+  },
+  "retryLeft": {
+    "message": "Coba lagi $1"
+  },
+  "undo": {
+    "message": "Urungkan"
+  },
+  "refresh": {
+    "message": "Muat ulang $1"
+  },
+  "keepCleaning": {
+    "message": "Lanjut bersihkan"
+  },
+  "why_auth": {
+    "message": "Anda belum masuk ke $1. Masuk, lalu coba lagi."
+  },
+  "why_blocked": {
+    "message": "$1 memblokir permintaan. Muat ulang halaman, lalu coba lagi."
+  },
+  "why_rate": {
+    "message": "$1 sedang membatasi permintaan. Tunggu beberapa menit, lalu coba lagi."
+  },
+  "why_network": {
+    "message": "Koneksi terputus. Periksa internet Anda, lalu coba lagi."
+  },
+  "why_server": {
+    "message": "$1 sedang bermasalah. Coba lagi dalam beberapa menit."
+  },
+  "why_shape": {
+    "message": "$1 mengubah sesuatu yang diandalkan ekstensi ini."
+  },
+  "loadFailed": {
+    "message": "Chat Anda tidak berhasil dimuat"
+  },
+  "useSidebar": {
+    "message": "Pilih dari sidebar"
+  },
+  "actionTitle": {
+    "message": "TidyGPT: rapikan chat AI Anda"
+  },
+  "popupIntro": {
+    "message": "Buka ChatGPT, Claude, atau Gemini untuk merapikan chat Anda."
+  },
+  "popupReady": {
+    "message": "Seluruh riwayat $1 Anda dalam satu daftar."
+  },
+  "popupSwitch": {
+    "message": "Aktifkan atau nonaktifkan TidyGPT"
+  },
+  "on": {
+    "message": "Aktif"
+  },
+  "off": {
+    "message": "Nonaktif"
+  },
+  "deleteAndArchive": {
+    "message": "Hapus, arsipkan"
+  },
+  "review": {
+    "message": "Tulis ulasan"
+  },
+  "done": {
+    "message": "Selesai"
+  },
+  "pickTitle": {
+    "message": "Pilih chat di sidebar"
+  },
+  "pickHelp": {
+    "message": "Klik chat untuk memilihnya. Tahan Shift lalu klik untuk memilih beberapa sekaligus. Kemudian pilih “$1” di sidebar."
+  },
+  "noticeTitle": {
+    "message": "Cara TidyGPT menggunakan data Anda"
+  },
+  "noticeChanged": {
+    "message": "Ini baru di versi 3. Sebelumnya, TidyGPT hanya memakai tombol yang ada di halaman."
+  },
+  "noticeReads": {
+    "message": "Saat Anda membuka layar ini di ChatGPT, Claude, atau Gemini, seluruh daftar chat Anda di situs itu dibaca, termasuk judul dan tanggalnya."
+  },
+  "noticeSignIn": {
+    "message": "Untuk itu dan untuk perubahan yang Anda konfirmasi, TidyGPT memakai sesi masuk Anda saat ini di situs tersebut. Tidak ada situs lain yang dihubungi."
+  },
+  "noticeMessages": {
+    "message": "Pesan dalam chat hanya dibaca jika Anda mencadangkan chat itu. Cadangan disimpan di komputer ini."
+  },
+  "noticeStored": {
+    "message": "Tidak ada yang dikirim ke pengembang TidyGPT. Browser ini hanya menyimpan setelan Anda dan ID chat yang Anda tandai “$1”."
+  },
+  "noticeContinue": {
+    "message": "Lanjutkan"
+  },
+  "privacyPolicy": {
+    "message": "Kebijakan privasi"
+  },
+  "staleTitle": {
+    "message": "Muat ulang halaman ini untuk memakai TidyGPT"
+  },
+  "staleHelp": {
+    "message": "TidyGPT diperbarui atau dinonaktifkan saat halaman ini terbuka."
+  }
+}

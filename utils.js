@@ -35,11 +35,18 @@ function tidyDelay(ms) {
   return new Promise((resolve) => setTimeout(resolve, ms));
 }
 
+// Sites animate a menu away before removing it, and a background tab pauses
+// that animation, so the last chat's closed menu can still be on the page when
+// the next one opens. Its "Delete" belongs to the wrong chat.
+function tidyIsLive(el) {
+  return !el.closest('[data-closed], [data-state="closed"][role="menu"], [data-state="closed"][role="dialog"], [data-state="closed"][role="alertdialog"]');
+}
+
 async function tidyWaitForElement(selector, parent = document, timeout = 800) {
   const startedAt = Date.now();
   let pollInterval = 15;
   while (Date.now() - startedAt < timeout) {
-    const element = parent.querySelector(selector);
+    const element = [...parent.querySelectorAll(selector)].find(tidyIsLive);
     if (element) return element;
     if (Date.now() - startedAt > timeout / 2) pollInterval = 25;
     await tidyDelay(pollInterval);
@@ -71,10 +78,13 @@ async function tidyWaitForTextMatch(selectors, textMatches, parent = document, t
   // "Sil" is Turkish for delete, but it's also inside plenty of other words.
   const partials = lowerTexts.filter((t) => t.length > 3 || /[^\x00-\x7f]/.test(t));
   const textOf = (el) => el.textContent.trim().toLowerCase();
+  // ChatGPT prints the shortcut key straight after the label: "ArchiveA".
+  const hasShortcut = (text) => lowerTexts.some((t) => text.startsWith(t) && text.length - t.length <= 2);
   while (Date.now() - startedAt < timeout) {
-    const elements = selectors.flatMap((selector) => Array.from(parent.querySelectorAll(selector)));
+    const elements = selectors.flatMap((selector) => Array.from(parent.querySelectorAll(selector))).filter(tidyIsLive);
     const match =
       elements.find((el) => lowerTexts.includes(textOf(el))) ||
+      elements.find((el) => hasShortcut(textOf(el))) ||
       elements.find((el) => partials.some((t) => textOf(el).includes(t)));
     if (match) return match;
     if (Date.now() - startedAt > timeout / 2) pollInterval = 25;

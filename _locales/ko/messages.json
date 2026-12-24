@@ -1,0 +1,380 @@
+{
+  "lang": {
+    "message": "ko"
+  },
+  "extName": {
+    "message": "채팅 일괄 삭제 및 보관 — ChatGPT, Claude, Gemini"
+  },
+  "extDescription": {
+    "message": "ChatGPT, Claude, Gemini 채팅을 한 번에 정리하세요. 날짜나 키워드로 고르고, 백업한 뒤 일괄 삭제하거나 보관합니다. 가입이 필요 없습니다."
+  },
+  "cleanUp": {
+    "message": "채팅 정리"
+  },
+  "title": {
+    "message": "$1 정리"
+  },
+  "close": {
+    "message": "닫기"
+  },
+  "viewActive": {
+    "message": "채팅"
+  },
+  "viewArchived": {
+    "message": "보관됨"
+  },
+  "loading": {
+    "message": "채팅을 불러오는 중"
+  },
+  "loadingCount_one": {
+    "message": "지금까지 $1개"
+  },
+  "loadingCount_other": {
+    "message": "지금까지 $1개"
+  },
+  "waiting": {
+    "message": "$1에서 잠시 쉬어 달라고 요청했습니다. $2초 후 계속합니다."
+  },
+  "cutoffLabel": {
+    "message": "이 날짜 전에 마지막으로 사용한 채팅 표시"
+  },
+  "cutoffAll": {
+    "message": "모든 채팅, 전체 기간"
+  },
+  "cutoffBefore": {
+    "message": "마지막 사용: $1 이전"
+  },
+  "shown_one": {
+    "message": "채팅 $1개"
+  },
+  "shown_other": {
+    "message": "채팅 $1개"
+  },
+  "search": {
+    "message": "제목 검색"
+  },
+  "keepSpecial": {
+    "message": "별표 및 프로젝트 채팅 유지"
+  },
+  "selectAll_one": {
+    "message": "채팅 $1개 선택"
+  },
+  "selectAll_other": {
+    "message": "채팅 $1개 모두 선택"
+  },
+  "clearSelection": {
+    "message": "선택 해제"
+  },
+  "selectMonth": {
+    "message": "모두 선택: $1"
+  },
+  "undated": {
+    "message": "날짜 없음"
+  },
+  "untitled": {
+    "message": "제목 없는 채팅"
+  },
+  "open": {
+    "message": "새 탭에서 열기: $1"
+  },
+  "keep": {
+    "message": "유지"
+  },
+  "kept": {
+    "message": "보호됨"
+  },
+  "keepHint": {
+    "message": "이 채팅을 일괄 작업에서 보호합니다"
+  },
+  "unkeepHint": {
+    "message": "이 채팅의 보호를 해제합니다"
+  },
+  "starred": {
+    "message": "별표"
+  },
+  "project": {
+    "message": "프로젝트"
+  },
+  "selected_one": {
+    "message": "$1개 선택됨"
+  },
+  "selected_other": {
+    "message": "$1개 선택됨"
+  },
+  "selectedNone": {
+    "message": "선택한 채팅 없음"
+  },
+  "hiddenByFilter": {
+    "message": "$1개는 표시되지 않음"
+  },
+  "showSelected": {
+    "message": "선택한 채팅 보기"
+  },
+  "showAll": {
+    "message": "모든 채팅 보기"
+  },
+  "delete": {
+    "message": "삭제"
+  },
+  "archive": {
+    "message": "보관"
+  },
+  "unarchive": {
+    "message": "보관 해제"
+  },
+  "deleteN": {
+    "message": "$1개 삭제"
+  },
+  "archiveN": {
+    "message": "$1개 보관"
+  },
+  "unarchiveN": {
+    "message": "$1개 보관 해제"
+  },
+  "emptyActive": {
+    "message": "채팅이 없습니다. $1은(는) 이미 깔끔합니다."
+  },
+  "emptyArchived": {
+    "message": "보관된 채팅이 없습니다."
+  },
+  "noMatches": {
+    "message": "일치하는 채팅이 없습니다. 더 최근 날짜나 다른 단어로 찾아보세요."
+  },
+  "confirmDelete_one": {
+    "message": "채팅 $1개를 삭제할까요?"
+  },
+  "confirmDelete_other": {
+    "message": "채팅 $1개를 삭제할까요?"
+  },
+  "confirmArchive_one": {
+    "message": "채팅 $1개를 보관할까요?"
+  },
+  "confirmArchive_other": {
+    "message": "채팅 $1개를 보관할까요?"
+  },
+  "confirmUnarchive_one": {
+    "message": "채팅 $1개를 보관 해제할까요?"
+  },
+  "confirmUnarchive_other": {
+    "message": "채팅 $1개를 보관 해제할까요?"
+  },
+  "warnDelete": {
+    "message": "이 작업은 되돌릴 수 없습니다."
+  },
+  "warnArchive": {
+    "message": "사이드바에서는 사라지지만 $1에는 남아 있습니다. ‘보관됨’ 탭에서 되돌릴 수 있습니다."
+  },
+  "warnUnarchive": {
+    "message": "채팅 목록으로 돌아갑니다."
+  },
+  "backupFirst": {
+    "message": "먼저 이 컴퓨터에 백업 저장"
+  },
+  "backupHint": {
+    "message": "모든 메시지를 읽기 쉬운 텍스트로 담은 ZIP 파일입니다. 이미지와 파일은 포함되지 않습니다. 어디에도 업로드되지 않습니다."
+  },
+  "backUp_one": {
+    "message": "채팅 $1개 백업"
+  },
+  "backUp_other": {
+    "message": "채팅 $1개 백업"
+  },
+  "back": {
+    "message": "뒤로"
+  },
+  "cancel": {
+    "message": "취소"
+  },
+  "backingUp": {
+    "message": "백업을 저장하는 중"
+  },
+  "backupDone_one": {
+    "message": "채팅 $1개를 백업했습니다"
+  },
+  "backupDone_other": {
+    "message": "채팅 $1개를 백업했습니다"
+  },
+  "backupCheck": {
+    "message": "삭제하기 전에 $1 파일이 다운로드 폴더에 있는지 확인하세요."
+  },
+  "backupMissed_one": {
+    "message": "채팅 $1개는 전체를 저장하지 못해 삭제하지 않고 유지합니다."
+  },
+  "backupMissed_other": {
+    "message": "채팅 $1개는 전체를 저장하지 못해 삭제하지 않고 유지합니다."
+  },
+  "keepFiles_one": {
+    "message": "이미지나 파일이 있는 채팅 $1개 유지"
+  },
+  "keepFiles_other": {
+    "message": "이미지나 파일이 있는 채팅 $1개 유지"
+  },
+  "keepFilesHint": {
+    "message": "백업에는 텍스트만 있고 이미지나 파일은 없습니다."
+  },
+  "backupNone": {
+    "message": "백업된 채팅이 없어 아무것도 삭제하지 않았습니다."
+  },
+  "deleting": {
+    "message": "삭제하는 중"
+  },
+  "archiving": {
+    "message": "보관하는 중"
+  },
+  "unarchiving": {
+    "message": "보관 해제하는 중"
+  },
+  "progress": {
+    "message": "$2개 중 $1개"
+  },
+  "verifying": {
+    "message": "$1에 모든 변경 사항이 적용되었는지 확인하는 중"
+  },
+  "clicking": {
+    "message": "나머지는 $1의 자체 메뉴로 처리하고 있습니다. 이 탭을 열어 두세요."
+  },
+  "stop": {
+    "message": "중지"
+  },
+  "stopping": {
+    "message": "진행 중인 채팅을 마치고 중지합니다"
+  },
+  "doneDelete_one": {
+    "message": "채팅 $1개를 삭제했습니다"
+  },
+  "doneDelete_other": {
+    "message": "채팅 $1개를 삭제했습니다"
+  },
+  "doneArchive_one": {
+    "message": "채팅 $1개를 보관했습니다"
+  },
+  "doneArchive_other": {
+    "message": "채팅 $1개를 보관했습니다"
+  },
+  "doneUnarchive_one": {
+    "message": "채팅 $1개를 보관 해제했습니다"
+  },
+  "doneUnarchive_other": {
+    "message": "채팅 $1개를 보관 해제했습니다"
+  },
+  "leftSkipped_one": {
+    "message": "채팅 $1개는 그대로 두었습니다."
+  },
+  "leftSkipped_other": {
+    "message": "채팅 $1개는 그대로 두었습니다."
+  },
+  "leftUnknown_one": {
+    "message": "채팅 $1개는 확인하지 못했습니다. 페이지를 새로고침해 사라졌는지 확인하세요."
+  },
+  "leftUnknown_other": {
+    "message": "채팅 $1개는 확인하지 못했습니다. 페이지를 새로고침해 사라졌는지 확인하세요."
+  },
+  "leftFailed_one": {
+    "message": "채팅 $1개는 처리하지 못했습니다."
+  },
+  "leftFailed_other": {
+    "message": "채팅 $1개는 처리하지 못했습니다."
+  },
+  "tryAgain": {
+    "message": "다시 시도"
+  },
+  "retryLeft": {
+    "message": "$1개 다시 시도"
+  },
+  "undo": {
+    "message": "실행 취소"
+  },
+  "refresh": {
+    "message": "$1 새로고침"
+  },
+  "keepCleaning": {
+    "message": "계속 정리"
+  },
+  "why_auth": {
+    "message": "$1에서 로그아웃된 상태입니다. 로그인한 뒤 다시 시도하세요."
+  },
+  "why_blocked": {
+    "message": "$1에서 요청을 차단했습니다. 페이지를 새로고침한 뒤 다시 시도하세요."
+  },
+  "why_rate": {
+    "message": "$1에서 요청을 제한하고 있습니다. 몇 분 기다린 뒤 다시 시도하세요."
+  },
+  "why_network": {
+    "message": "연결이 끊어졌습니다. 인터넷을 확인한 뒤 다시 시도하세요."
+  },
+  "why_server": {
+    "message": "$1에 문제가 발생했습니다. 몇 분 후 다시 시도하세요."
+  },
+  "why_shape": {
+    "message": "이 확장 프로그램이 사용하는 $1의 기능이 변경되었습니다."
+  },
+  "loadFailed": {
+    "message": "채팅을 불러오지 못했습니다"
+  },
+  "useSidebar": {
+    "message": "사이드바에서 선택"
+  },
+  "actionTitle": {
+    "message": "TidyGPT: AI 채팅 정리"
+  },
+  "popupIntro": {
+    "message": "채팅을 정리하려면 ChatGPT, Claude 또는 Gemini를 여세요."
+  },
+  "popupReady": {
+    "message": "$1의 전체 기록을 한 목록에서 볼 수 있습니다."
+  },
+  "popupSwitch": {
+    "message": "TidyGPT 켜기 또는 끄기"
+  },
+  "on": {
+    "message": "켜짐"
+  },
+  "off": {
+    "message": "꺼짐"
+  },
+  "deleteAndArchive": {
+    "message": "삭제, 보관"
+  },
+  "review": {
+    "message": "리뷰 남기기"
+  },
+  "done": {
+    "message": "완료"
+  },
+  "pickTitle": {
+    "message": "사이드바에서 채팅 선택"
+  },
+  "pickHelp": {
+    "message": "채팅을 클릭하면 선택됩니다. Shift 키를 누른 채 클릭하면 범위를 선택할 수 있습니다. 그런 다음 사이드바에서 ‘$1’을(를) 누르세요."
+  },
+  "noticeTitle": {
+    "message": "TidyGPT가 데이터를 사용하는 방식"
+  },
+  "noticeChanged": {
+    "message": "버전 3에서 달라진 점입니다. 지금까지 TidyGPT는 페이지에 있는 버튼만 사용했습니다."
+  },
+  "noticeReads": {
+    "message": "ChatGPT, Claude, Gemini에서 이 화면을 열면 해당 사이트의 전체 채팅 목록을 제목과 날짜까지 읽습니다."
+  },
+  "noticeSignIn": {
+    "message": "목록을 읽고 확인한 변경을 적용할 때 해당 사이트의 현재 로그인 상태를 사용합니다. 다른 사이트에는 연결하지 않습니다."
+  },
+  "noticeMessages": {
+    "message": "채팅의 메시지는 그 채팅을 백업할 때만 읽습니다. 백업은 이 컴퓨터에 저장됩니다."
+  },
+  "noticeStored": {
+    "message": "TidyGPT 개발자에게는 아무것도 전송되지 않습니다. 이 브라우저에는 설정과 ‘$1’(으)로 표시한 채팅의 ID만 저장됩니다."
+  },
+  "noticeContinue": {
+    "message": "계속"
+  },
+  "privacyPolicy": {
+    "message": "개인정보처리방침"
+  },
+  "staleTitle": {
+    "message": "TidyGPT를 사용하려면 이 페이지를 새로고침하세요"
+  },
+  "staleHelp": {
+    "message": "이 페이지가 열려 있는 동안 TidyGPT가 업데이트되었거나 꺼졌습니다."
+  }
+}

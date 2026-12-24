@@ -1,0 +1,380 @@
+{
+  "lang": {
+    "message": "hi"
+  },
+  "extName": {
+    "message": "चैट एक साथ हटाएं और संग्रहित करें — ChatGPT, Claude, Gemini"
+  },
+  "extDescription": {
+    "message": "ChatGPT, Claude और Gemini साफ़ करें: तारीख या शब्द से छांटें, बैकअप लें, फिर एक साथ हटाएं या संग्रहित करें। साइन-अप नहीं चाहिए।"
+  },
+  "cleanUp": {
+    "message": "सफ़ाई करें"
+  },
+  "title": {
+    "message": "$1 की सफ़ाई"
+  },
+  "close": {
+    "message": "बंद करें"
+  },
+  "viewActive": {
+    "message": "चैट"
+  },
+  "viewArchived": {
+    "message": "संग्रहित"
+  },
+  "loading": {
+    "message": "आपकी चैट लोड हो रही हैं"
+  },
+  "loadingCount_one": {
+    "message": "अब तक $1 चैट"
+  },
+  "loadingCount_other": {
+    "message": "अब तक $1 चैट"
+  },
+  "waiting": {
+    "message": "$1 ने थोड़ा रुकने को कहा है। $2 सेकंड में जारी होगा।"
+  },
+  "cutoffLabel": {
+    "message": "इससे पहले आखिरी बार इस्तेमाल हुई चैट दिखाएं"
+  },
+  "cutoffAll": {
+    "message": "सभी चैट, किसी भी तारीख की"
+  },
+  "cutoffBefore": {
+    "message": "आखिरी इस्तेमाल $1 से पहले"
+  },
+  "shown_one": {
+    "message": "$1 चैट"
+  },
+  "shown_other": {
+    "message": "$1 चैट"
+  },
+  "search": {
+    "message": "शीर्षक खोजें"
+  },
+  "keepSpecial": {
+    "message": "तारांकित और प्रोजेक्ट वाली चैट रखें"
+  },
+  "selectAll_one": {
+    "message": "$1 चैट चुनें"
+  },
+  "selectAll_other": {
+    "message": "सभी $1 चैट चुनें"
+  },
+  "clearSelection": {
+    "message": "चयन हटाएं"
+  },
+  "selectMonth": {
+    "message": "सभी चुनें: $1"
+  },
+  "undated": {
+    "message": "तारीख नहीं"
+  },
+  "untitled": {
+    "message": "बिना शीर्षक की चैट"
+  },
+  "open": {
+    "message": "नए टैब में खोलें: $1"
+  },
+  "keep": {
+    "message": "रखें"
+  },
+  "kept": {
+    "message": "सुरक्षित"
+  },
+  "keepHint": {
+    "message": "इस चैट को एक साथ होने वाली कार्रवाइयों से बचाएं"
+  },
+  "unkeepHint": {
+    "message": "इस चैट की सुरक्षा हटाएं"
+  },
+  "starred": {
+    "message": "तारांकित"
+  },
+  "project": {
+    "message": "प्रोजेक्ट में"
+  },
+  "selected_one": {
+    "message": "$1 चुनी गई"
+  },
+  "selected_other": {
+    "message": "$1 चुनी गईं"
+  },
+  "selectedNone": {
+    "message": "कुछ नहीं चुना गया"
+  },
+  "hiddenByFilter": {
+    "message": "$1 नहीं दिख रहीं"
+  },
+  "showSelected": {
+    "message": "चुनी हुई दिखाएं"
+  },
+  "showAll": {
+    "message": "सभी चैट दिखाएं"
+  },
+  "delete": {
+    "message": "हटाएं"
+  },
+  "archive": {
+    "message": "संग्रहित करें"
+  },
+  "unarchive": {
+    "message": "संग्रह से निकालें"
+  },
+  "deleteN": {
+    "message": "$1 हटाएं"
+  },
+  "archiveN": {
+    "message": "$1 संग्रहित करें"
+  },
+  "unarchiveN": {
+    "message": "$1 संग्रह से निकालें"
+  },
+  "emptyActive": {
+    "message": "यहां कोई चैट नहीं है। $1 पहले से साफ़ है।"
+  },
+  "emptyArchived": {
+    "message": "कोई संग्रहित चैट नहीं है।"
+  },
+  "noMatches": {
+    "message": "कोई चैट नहीं मिली। बाद की तारीख या कोई दूसरा शब्द आज़माएं।"
+  },
+  "confirmDelete_one": {
+    "message": "$1 चैट हटाएं?"
+  },
+  "confirmDelete_other": {
+    "message": "$1 चैट हटाएं?"
+  },
+  "confirmArchive_one": {
+    "message": "$1 चैट संग्रहित करें?"
+  },
+  "confirmArchive_other": {
+    "message": "$1 चैट संग्रहित करें?"
+  },
+  "confirmUnarchive_one": {
+    "message": "$1 चैट संग्रह से निकालें?"
+  },
+  "confirmUnarchive_other": {
+    "message": "$1 चैट संग्रह से निकालें?"
+  },
+  "warnDelete": {
+    "message": "इसे वापस नहीं लाया जा सकता।"
+  },
+  "warnArchive": {
+    "message": "ये साइडबार से हट जाएंगी, लेकिन $1 में रहेंगी। आप इन्हें “संग्रहित” टैब से वापस ला सकते हैं।"
+  },
+  "warnUnarchive": {
+    "message": "ये आपकी चैट सूची में वापस आ जाएंगी।"
+  },
+  "backupFirst": {
+    "message": "पहले इस कंप्यूटर पर बैकअप सेव करें"
+  },
+  "backupHint": {
+    "message": "एक ZIP फ़ाइल, जिसमें हर मैसेज पढ़ने लायक टेक्स्ट में होगा। इमेज और फ़ाइलें इसमें शामिल नहीं हैं। कुछ भी अपलोड नहीं होता।"
+  },
+  "backUp_one": {
+    "message": "$1 चैट का बैकअप लें"
+  },
+  "backUp_other": {
+    "message": "$1 चैट का बैकअप लें"
+  },
+  "back": {
+    "message": "वापस"
+  },
+  "cancel": {
+    "message": "रद्द करें"
+  },
+  "backingUp": {
+    "message": "आपका बैकअप सेव हो रहा है"
+  },
+  "backupDone_one": {
+    "message": "$1 चैट का बैकअप हो गया"
+  },
+  "backupDone_other": {
+    "message": "$1 चैट का बैकअप हो गया"
+  },
+  "backupCheck": {
+    "message": "कुछ भी हटाने से पहले देख लें कि $1 आपके डाउनलोड में है।"
+  },
+  "backupMissed_one": {
+    "message": "$1 चैट पूरी तरह सेव नहीं हो सकी, इसलिए उसे रखा जाएगा।"
+  },
+  "backupMissed_other": {
+    "message": "$1 चैट पूरी तरह सेव नहीं हो सकीं, इसलिए उन्हें रखा जाएगा।"
+  },
+  "keepFiles_one": {
+    "message": "इमेज या फ़ाइलों वाली $1 चैट रखें"
+  },
+  "keepFiles_other": {
+    "message": "इमेज या फ़ाइलों वाली $1 चैट रखें"
+  },
+  "keepFilesHint": {
+    "message": "बैकअप में टेक्स्ट है, लेकिन इमेज या फ़ाइलें नहीं हैं।"
+  },
+  "backupNone": {
+    "message": "किसी भी चैट का बैकअप नहीं हो सका, इसलिए कुछ नहीं हटाया गया।"
+  },
+  "deleting": {
+    "message": "हटाया जा रहा है"
+  },
+  "archiving": {
+    "message": "संग्रहित किया जा रहा है"
+  },
+  "unarchiving": {
+    "message": "संग्रह से निकाला जा रहा है"
+  },
+  "progress": {
+    "message": "$2 में से $1"
+  },
+  "verifying": {
+    "message": "जांच हो रही है कि $1 ने हर बदलाव लागू किया या नहीं"
+  },
+  "clicking": {
+    "message": "बाकी काम $1 के अपने मेन्यू से पूरा हो रहा है। यह टैब खुला रखें।"
+  },
+  "stop": {
+    "message": "रोकें"
+  },
+  "stopping": {
+    "message": "मौजूदा चैट पूरी करके रुक रहा है"
+  },
+  "doneDelete_one": {
+    "message": "$1 चैट हटाई गई"
+  },
+  "doneDelete_other": {
+    "message": "$1 चैट हटाई गईं"
+  },
+  "doneArchive_one": {
+    "message": "$1 चैट संग्रहित की गई"
+  },
+  "doneArchive_other": {
+    "message": "$1 चैट संग्रहित की गईं"
+  },
+  "doneUnarchive_one": {
+    "message": "$1 चैट संग्रह से निकाली गई"
+  },
+  "doneUnarchive_other": {
+    "message": "$1 चैट संग्रह से निकाली गईं"
+  },
+  "leftSkipped_one": {
+    "message": "$1 चैट में कोई बदलाव नहीं हुआ।"
+  },
+  "leftSkipped_other": {
+    "message": "$1 चैट में कोई बदलाव नहीं हुआ।"
+  },
+  "leftUnknown_one": {
+    "message": "$1 चैट की जांच नहीं हो सकी। वह हटी या नहीं, यह देखने के लिए पेज रीफ़्रेश करें।"
+  },
+  "leftUnknown_other": {
+    "message": "$1 चैट की जांच नहीं हो सकी। वे हटीं या नहीं, यह देखने के लिए पेज रीफ़्रेश करें।"
+  },
+  "leftFailed_one": {
+    "message": "$1 चैट पर कार्रवाई पूरी नहीं हुई।"
+  },
+  "leftFailed_other": {
+    "message": "$1 चैट पर कार्रवाई पूरी नहीं हुई।"
+  },
+  "tryAgain": {
+    "message": "फिर कोशिश करें"
+  },
+  "retryLeft": {
+    "message": "$1 फिर आज़माएं"
+  },
+  "undo": {
+    "message": "वापस लाएं"
+  },
+  "refresh": {
+    "message": "$1 रीफ़्रेश करें"
+  },
+  "keepCleaning": {
+    "message": "सफ़ाई जारी रखें"
+  },
+  "why_auth": {
+    "message": "आप $1 से साइन आउट हैं। साइन इन करके फिर कोशिश करें।"
+  },
+  "why_blocked": {
+    "message": "$1 ने अनुरोध रोक दिया। पेज रीफ़्रेश करके फिर कोशिश करें।"
+  },
+  "why_rate": {
+    "message": "$1 अनुरोधों की संख्या सीमित कर रहा है। कुछ मिनट रुककर फिर कोशिश करें।"
+  },
+  "why_network": {
+    "message": "कनेक्शन टूट गया। अपना इंटरनेट जांचें और फिर कोशिश करें।"
+  },
+  "why_server": {
+    "message": "$1 में अभी दिक्कत है। कुछ मिनट बाद फिर कोशिश करें।"
+  },
+  "why_shape": {
+    "message": "$1 ने कुछ ऐसा बदला है जिस पर यह एक्सटेंशन निर्भर है।"
+  },
+  "loadFailed": {
+    "message": "आपकी चैट लोड नहीं हुईं"
+  },
+  "useSidebar": {
+    "message": "साइडबार से चुनें"
+  },
+  "actionTitle": {
+    "message": "TidyGPT: अपनी AI चैट साफ़ करें"
+  },
+  "popupIntro": {
+    "message": "अपनी चैट साफ़ करने के लिए ChatGPT, Claude या Gemini खोलें।"
+  },
+  "popupReady": {
+    "message": "आपका पूरा $1 इतिहास, एक ही सूची में।"
+  },
+  "popupSwitch": {
+    "message": "TidyGPT चालू या बंद करें"
+  },
+  "on": {
+    "message": "चालू"
+  },
+  "off": {
+    "message": "बंद"
+  },
+  "deleteAndArchive": {
+    "message": "हटाएं, संग्रहित करें"
+  },
+  "review": {
+    "message": "समीक्षा लिखें"
+  },
+  "done": {
+    "message": "हो गया"
+  },
+  "pickTitle": {
+    "message": "साइडबार में चैट चुनें"
+  },
+  "pickHelp": {
+    "message": "किसी चैट को चुनने के लिए उस पर क्लिक करें। कई चैट एक साथ चुनने के लिए Shift दबाकर क्लिक करें। फिर साइडबार में “$1” चुनें।"
+  },
+  "noticeTitle": {
+    "message": "TidyGPT आपके डेटा का इस्तेमाल कैसे करता है"
+  },
+  "noticeChanged": {
+    "message": "यह वर्शन 3 में नया है। अब तक TidyGPT सिर्फ़ पेज के बटन इस्तेमाल करता था।"
+  },
+  "noticeReads": {
+    "message": "जब आप ChatGPT, Claude या Gemini में यह स्क्रीन खोलते हैं, तो उस साइट की आपकी पूरी चैट सूची पढ़ी जाती है, जिसमें शीर्षक और तारीखें शामिल हैं।"
+  },
+  "noticeSignIn": {
+    "message": "इसके लिए और आपके पुष्टि किए गए बदलावों के लिए, TidyGPT उस साइट पर आपके मौजूदा साइन-इन का इस्तेमाल करता है। यह किसी और साइट से संपर्क नहीं करता।"
+  },
+  "noticeMessages": {
+    "message": "किसी चैट के मैसेज तभी पढ़े जाते हैं, जब आप उसका बैकअप लेते हैं। बैकअप इसी कंप्यूटर पर सेव होते हैं।"
+  },
+  "noticeStored": {
+    "message": "TidyGPT के डेवलपर को कुछ भी नहीं भेजा जाता। यह ब्राउज़र सिर्फ़ आपकी सेटिंग और उन चैट के आईडी रखता है जिन पर आप “$1” चुनते हैं।"
+  },
+  "noticeContinue": {
+    "message": "जारी रखें"
+  },
+  "privacyPolicy": {
+    "message": "निजता नीति"
+  },
+  "staleTitle": {
+    "message": "TidyGPT इस्तेमाल करने के लिए यह पेज रीफ़्रेश करें"
+  },
+  "staleHelp": {
+    "message": "यह पेज खुला रहने के दौरान TidyGPT अपडेट या बंद किया गया।"
+  }
+}

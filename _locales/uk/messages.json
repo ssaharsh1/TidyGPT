@@ -1,0 +1,380 @@
+{
+  "lang": {
+    "message": "uk"
+  },
+  "extName": {
+    "message": "Масове видалення й архівування чатів — ChatGPT, Claude, Gemini"
+  },
+  "extDescription": {
+    "message": "Очищення ChatGPT, Claude і Gemini: фільтр за датою чи словом, резервна копія, масове видалення й архівування. Без реєстрації."
+  },
+  "cleanUp": {
+    "message": "Очистити"
+  },
+  "title": {
+    "message": "Очищення $1"
+  },
+  "close": {
+    "message": "Закрити"
+  },
+  "viewActive": {
+    "message": "Чати"
+  },
+  "viewArchived": {
+    "message": "Архів"
+  },
+  "loading": {
+    "message": "Завантажуємо ваші чати"
+  },
+  "loadingCount_one": {
+    "message": "Завантажено чатів: $1"
+  },
+  "loadingCount_other": {
+    "message": "Завантажено чатів: $1"
+  },
+  "waiting": {
+    "message": "$1 просить зробити паузу. Продовжимо через $2 с."
+  },
+  "cutoffLabel": {
+    "message": "Показати чати, які востаннє використовувалися до"
+  },
+  "cutoffAll": {
+    "message": "Усі чати за весь час"
+  },
+  "cutoffBefore": {
+    "message": "Востаннє використано до: $1"
+  },
+  "shown_one": {
+    "message": "Чатів: $1"
+  },
+  "shown_other": {
+    "message": "Чатів: $1"
+  },
+  "search": {
+    "message": "Пошук за назвами"
+  },
+  "keepSpecial": {
+    "message": "Залишити обрані та чати з проєктів"
+  },
+  "selectAll_one": {
+    "message": "Вибрати всі ($1)"
+  },
+  "selectAll_other": {
+    "message": "Вибрати всі ($1)"
+  },
+  "clearSelection": {
+    "message": "Зняти виділення"
+  },
+  "selectMonth": {
+    "message": "Вибрати всі: $1"
+  },
+  "undated": {
+    "message": "Без дати"
+  },
+  "untitled": {
+    "message": "Чат без назви"
+  },
+  "open": {
+    "message": "Відкрити в новій вкладці: $1"
+  },
+  "keep": {
+    "message": "Залишити"
+  },
+  "kept": {
+    "message": "Захищено"
+  },
+  "keepHint": {
+    "message": "Захистити цей чат від масових дій"
+  },
+  "unkeepHint": {
+    "message": "Зняти захист із цього чату"
+  },
+  "starred": {
+    "message": "Обраний"
+  },
+  "project": {
+    "message": "У проєкті"
+  },
+  "selected_one": {
+    "message": "Вибрано: $1"
+  },
+  "selected_other": {
+    "message": "Вибрано: $1"
+  },
+  "selectedNone": {
+    "message": "Нічого не вибрано"
+  },
+  "hiddenByFilter": {
+    "message": "Не показано: $1"
+  },
+  "showSelected": {
+    "message": "Показати вибрані"
+  },
+  "showAll": {
+    "message": "Показати всі чати"
+  },
+  "delete": {
+    "message": "Видалити"
+  },
+  "archive": {
+    "message": "Архівувати"
+  },
+  "unarchive": {
+    "message": "Повернути з архіву"
+  },
+  "deleteN": {
+    "message": "Видалити ($1)"
+  },
+  "archiveN": {
+    "message": "Архівувати ($1)"
+  },
+  "unarchiveN": {
+    "message": "Повернути з архіву ($1)"
+  },
+  "emptyActive": {
+    "message": "Чатів немає. У $1 вже лад."
+  },
+  "emptyArchived": {
+    "message": "В архіві немає чатів."
+  },
+  "noMatches": {
+    "message": "Нічого не знайдено. Виберіть пізнішу дату або інше слово."
+  },
+  "confirmDelete_one": {
+    "message": "Видалити вибрані чати ($1)?"
+  },
+  "confirmDelete_other": {
+    "message": "Видалити вибрані чати ($1)?"
+  },
+  "confirmArchive_one": {
+    "message": "Архівувати вибрані чати ($1)?"
+  },
+  "confirmArchive_other": {
+    "message": "Архівувати вибрані чати ($1)?"
+  },
+  "confirmUnarchive_one": {
+    "message": "Повернути вибрані чати з архіву ($1)?"
+  },
+  "confirmUnarchive_other": {
+    "message": "Повернути вибрані чати з архіву ($1)?"
+  },
+  "warnDelete": {
+    "message": "Цю дію не можна скасувати."
+  },
+  "warnArchive": {
+    "message": "Вони зникнуть із бічної панелі, але залишаться в $1. Повернути їх можна на вкладці «Архів»."
+  },
+  "warnUnarchive": {
+    "message": "Вони повернуться до списку чатів."
+  },
+  "backupFirst": {
+    "message": "Спочатку зберегти копію на цей комп’ютер"
+  },
+  "backupHint": {
+    "message": "ZIP-архів з усіма повідомленнями у вигляді звичайного тексту. Зображення та файли до нього не входять. Нічого нікуди не надсилається."
+  },
+  "backUp_one": {
+    "message": "Зберегти копію ($1)"
+  },
+  "backUp_other": {
+    "message": "Зберегти копію ($1)"
+  },
+  "back": {
+    "message": "Назад"
+  },
+  "cancel": {
+    "message": "Скасувати"
+  },
+  "backingUp": {
+    "message": "Зберігаємо копію"
+  },
+  "backupDone_one": {
+    "message": "Чатів збережено в копії: $1"
+  },
+  "backupDone_other": {
+    "message": "Чатів збережено в копії: $1"
+  },
+  "backupCheck": {
+    "message": "Перш ніж щось видаляти, перевірте, чи є файл $1 у завантаженнях."
+  },
+  "backupMissed_one": {
+    "message": "Не вдалося повністю зберегти чатів: $1. Вони залишаться на місці."
+  },
+  "backupMissed_other": {
+    "message": "Не вдалося повністю зберегти чатів: $1. Вони залишаться на місці."
+  },
+  "keepFiles_one": {
+    "message": "Залишити $1 чат із зображеннями або файлами"
+  },
+  "keepFiles_other": {
+    "message": "Залишити чати із зображеннями або файлами ($1)"
+  },
+  "keepFilesHint": {
+    "message": "У копії є текст, але немає зображень і файлів."
+  },
+  "backupNone": {
+    "message": "Не вдалося зберегти жодного чату, тому нічого не видалено."
+  },
+  "deleting": {
+    "message": "Видалення"
+  },
+  "archiving": {
+    "message": "Архівування"
+  },
+  "unarchiving": {
+    "message": "Повернення з архіву"
+  },
+  "progress": {
+    "message": "$1 із $2"
+  },
+  "verifying": {
+    "message": "Перевіряємо, чи $1 застосував усі зміни"
+  },
+  "clicking": {
+    "message": "Завершуємо через меню самого $1. Не закривайте цю вкладку."
+  },
+  "stop": {
+    "message": "Зупинити"
+  },
+  "stopping": {
+    "message": "Закінчуємо з поточними чатами й зупиняємося"
+  },
+  "doneDelete_one": {
+    "message": "Видалено чатів: $1"
+  },
+  "doneDelete_other": {
+    "message": "Видалено чатів: $1"
+  },
+  "doneArchive_one": {
+    "message": "Архівовано чатів: $1"
+  },
+  "doneArchive_other": {
+    "message": "Архівовано чатів: $1"
+  },
+  "doneUnarchive_one": {
+    "message": "Повернуто з архіву чатів: $1"
+  },
+  "doneUnarchive_other": {
+    "message": "Повернуто з архіву чатів: $1"
+  },
+  "leftSkipped_one": {
+    "message": "Не зачеплено чатів: $1."
+  },
+  "leftSkipped_other": {
+    "message": "Не зачеплено чатів: $1."
+  },
+  "leftUnknown_one": {
+    "message": "Не вдалося перевірити чатів: $1. Оновіть сторінку, щоб дізнатися, чи їх видалено."
+  },
+  "leftUnknown_other": {
+    "message": "Не вдалося перевірити чатів: $1. Оновіть сторінку, щоб дізнатися, чи їх видалено."
+  },
+  "leftFailed_one": {
+    "message": "Не вдалося обробити чатів: $1."
+  },
+  "leftFailed_other": {
+    "message": "Не вдалося обробити чатів: $1."
+  },
+  "tryAgain": {
+    "message": "Повторити"
+  },
+  "retryLeft": {
+    "message": "Повторити ($1)"
+  },
+  "undo": {
+    "message": "Скасувати дію"
+  },
+  "refresh": {
+    "message": "Оновити $1"
+  },
+  "keepCleaning": {
+    "message": "Продовжити очищення"
+  },
+  "why_auth": {
+    "message": "Ви не ввійшли в $1. Увійдіть і спробуйте ще раз."
+  },
+  "why_blocked": {
+    "message": "$1 заблокував запит. Оновіть сторінку та спробуйте ще раз."
+  },
+  "why_rate": {
+    "message": "$1 обмежує кількість запитів. Зачекайте кілька хвилин і спробуйте ще раз."
+  },
+  "why_network": {
+    "message": "З’єднання перервалося. Перевірте інтернет і спробуйте ще раз."
+  },
+  "why_server": {
+    "message": "У $1 зараз неполадки. Спробуйте ще раз за кілька хвилин."
+  },
+  "why_shape": {
+    "message": "$1 змінив щось, від чого залежить це розширення."
+  },
+  "loadFailed": {
+    "message": "Не вдалося завантажити чати"
+  },
+  "useSidebar": {
+    "message": "Вибрати на бічній панелі"
+  },
+  "actionTitle": {
+    "message": "TidyGPT: наведіть лад у чатах зі ШІ"
+  },
+  "popupIntro": {
+    "message": "Відкрийте ChatGPT, Claude або Gemini, щоб навести лад у чатах."
+  },
+  "popupReady": {
+    "message": "Уся історія $1 в одному списку."
+  },
+  "popupSwitch": {
+    "message": "Увімкнути або вимкнути TidyGPT"
+  },
+  "on": {
+    "message": "Увімк."
+  },
+  "off": {
+    "message": "Вимк."
+  },
+  "deleteAndArchive": {
+    "message": "Видалення, архівування"
+  },
+  "review": {
+    "message": "Залишити відгук"
+  },
+  "done": {
+    "message": "Готово"
+  },
+  "pickTitle": {
+    "message": "Виберіть чати на бічній панелі"
+  },
+  "pickHelp": {
+    "message": "Натисніть на чат, щоб вибрати його. Утримуйте Shift і натисніть, щоб вибрати кілька поспіль. Потім натисніть «$1» на бічній панелі."
+  },
+  "noticeTitle": {
+    "message": "Як TidyGPT використовує ваші дані"
+  },
+  "noticeChanged": {
+    "message": "Це нововведення версії 3. Раніше TidyGPT лише натискав кнопки на сторінці."
+  },
+  "noticeReads": {
+    "message": "Коли ви відкриваєте цей екран у ChatGPT, Claude або Gemini, він зчитує весь список ваших чатів на цьому сайті, зокрема назви й дати."
+  },
+  "noticeSignIn": {
+    "message": "Для цього та для змін, які ви підтвердите, використовується ваш поточний вхід на цьому сайті. До інших сайтів TidyGPT не звертається."
+  },
+  "noticeMessages": {
+    "message": "Повідомлення чату зчитуються, лише якщо ви зберігаєте його копію. Копії зберігаються на цьому комп’ютері."
+  },
+  "noticeStored": {
+    "message": "Розробнику TidyGPT нічого не надсилається. У цьому браузері зберігаються лише ваші налаштування та ідентифікатори чатів із позначкою «$1»."
+  },
+  "noticeContinue": {
+    "message": "Продовжити"
+  },
+  "privacyPolicy": {
+    "message": "Політика конфіденційності"
+  },
+  "staleTitle": {
+    "message": "Оновіть сторінку, щоб користуватися TidyGPT"
+  },
+  "staleHelp": {
+    "message": "TidyGPT оновився або був вимкнений, поки ця сторінка була відкрита."
+  }
+}

@@ -1,0 +1,37 @@
+Clear out years of AI chats at once. TidyGPT puts your ChatGPT, Claude or Gemini history in one list, so you can pick everything you no longer need and remove it together instead of one chat at a time.
+
+FIND WHAT TO CLEAR
+• See your full history, not just the chats your sidebar has loaded
+• Drag the timeline to a month to see only what's older
+• Search titles, select a whole month, or select everything
+• Hold Shift to select a range
+
+KEEP WHAT MATTERS
+• Mark any chat Keep, and it can't be selected
+• Starred and project chats are kept unless you choose otherwise
+• Save a backup first: a ZIP of readable text on your own computer. Images and files aren't included, so chats that have them are kept unless you choose otherwise.
+• Check the list of chats before you confirm
+
+WHAT IT DOES ON EACH SITE
+• ChatGPT: archive, unarchive and delete. You can undo an archive with one click.
+• Claude and Gemini: delete
+Deleting is permanent, and the extension says so every time before it starts.
+
+FREE, WITH NO LIMITS
+No account to create, no cap on how many chats you clear, and no ads. Available in 24 languages.
+
+HOW TO USE IT
+1. Open ChatGPT, Claude or Gemini and sign in as usual
+2. Click "Clean up" in the sidebar
+3. Pick your chats, choose Delete or Archive, and confirm
+
+WHAT HAPPENS TO YOUR DATA
+TidyGPT works inside your own signed-in tab and sends requests only to the site you're on. It reads your chat list when you open the cleanup screen, and reads messages only in chats you choose to back up. Your settings and the IDs of chats you marked Keep are stored by your browser. Nothing is sent to the developer: there is no TidyGPT server and no analytics.
+
+GOOD TO KNOW
+• Chats inside ChatGPT projects don't appear in the list, so they're never touched.
+• TidyGPT uses the same internal web requests as the sites' own pages. The sites can change these at any time, which may stop a feature working until there's an update.
+• TidyGPT is an independent project. It isn't made or endorsed by OpenAI, Anthropic or Google.
+
+NEW IN VERSION 3
+A cleanup screen for your full history, with a timeline, search, Keep and backups. You can now delete on ChatGPT as well as archive.

@@ -1,0 +1,380 @@
+{
+  "lang": {
+    "message": "pl"
+  },
+  "extName": {
+    "message": "Masowe usuwanie i archiwizacja czatów — ChatGPT, Claude, Gemini"
+  },
+  "extDescription": {
+    "message": "Posprzątaj ChatGPT, Claude i Gemini: filtruj po dacie lub słowie, zrób kopię, usuwaj lub archiwizuj masowo. Bez konta."
+  },
+  "cleanUp": {
+    "message": "Posprzątaj"
+  },
+  "title": {
+    "message": "Porządki w $1"
+  },
+  "close": {
+    "message": "Zamknij"
+  },
+  "viewActive": {
+    "message": "Czaty"
+  },
+  "viewArchived": {
+    "message": "Archiwum"
+  },
+  "loading": {
+    "message": "Wczytywanie czatów"
+  },
+  "loadingCount_one": {
+    "message": "Wczytane czaty: $1"
+  },
+  "loadingCount_other": {
+    "message": "Wczytane czaty: $1"
+  },
+  "waiting": {
+    "message": "$1 prosi o krótką przerwę. Wznowienie za $2 s."
+  },
+  "cutoffLabel": {
+    "message": "Pokaż czaty ostatnio używane przed"
+  },
+  "cutoffAll": {
+    "message": "Wszystkie czaty, bez względu na datę"
+  },
+  "cutoffBefore": {
+    "message": "Ostatnio używane przed: $1"
+  },
+  "shown_one": {
+    "message": "Czaty: $1"
+  },
+  "shown_other": {
+    "message": "Czaty: $1"
+  },
+  "search": {
+    "message": "Szukaj w tytułach"
+  },
+  "keepSpecial": {
+    "message": "Zachowaj oznaczone gwiazdką i z projektów"
+  },
+  "selectAll_one": {
+    "message": "Zaznacz wszystkie ($1)"
+  },
+  "selectAll_other": {
+    "message": "Zaznacz wszystkie ($1)"
+  },
+  "clearSelection": {
+    "message": "Wyczyść zaznaczenie"
+  },
+  "selectMonth": {
+    "message": "Zaznacz wszystkie: $1"
+  },
+  "undated": {
+    "message": "Bez daty"
+  },
+  "untitled": {
+    "message": "Czat bez tytułu"
+  },
+  "open": {
+    "message": "Otwórz w nowej karcie: $1"
+  },
+  "keep": {
+    "message": "Zachowaj"
+  },
+  "kept": {
+    "message": "Chroniony"
+  },
+  "keepHint": {
+    "message": "Chroń ten czat przed działaniami zbiorczymi"
+  },
+  "unkeepHint": {
+    "message": "Przestań chronić ten czat"
+  },
+  "starred": {
+    "message": "Z gwiazdką"
+  },
+  "project": {
+    "message": "W projekcie"
+  },
+  "selected_one": {
+    "message": "Zaznaczone: $1"
+  },
+  "selected_other": {
+    "message": "Zaznaczone: $1"
+  },
+  "selectedNone": {
+    "message": "Nic nie zaznaczono"
+  },
+  "hiddenByFilter": {
+    "message": "Niewidoczne: $1"
+  },
+  "showSelected": {
+    "message": "Pokaż zaznaczone"
+  },
+  "showAll": {
+    "message": "Pokaż wszystkie czaty"
+  },
+  "delete": {
+    "message": "Usuń"
+  },
+  "archive": {
+    "message": "Archiwizuj"
+  },
+  "unarchive": {
+    "message": "Przywróć"
+  },
+  "deleteN": {
+    "message": "Usuń ($1)"
+  },
+  "archiveN": {
+    "message": "Archiwizuj ($1)"
+  },
+  "unarchiveN": {
+    "message": "Przywróć ($1)"
+  },
+  "emptyActive": {
+    "message": "Brak czatów. W $1 jest już porządek."
+  },
+  "emptyArchived": {
+    "message": "Brak zarchiwizowanych czatów."
+  },
+  "noMatches": {
+    "message": "Brak pasujących czatów. Spróbuj późniejszej daty lub innego słowa."
+  },
+  "confirmDelete_one": {
+    "message": "Usunąć zaznaczone czaty ($1)?"
+  },
+  "confirmDelete_other": {
+    "message": "Usunąć zaznaczone czaty ($1)?"
+  },
+  "confirmArchive_one": {
+    "message": "Zarchiwizować zaznaczone czaty ($1)?"
+  },
+  "confirmArchive_other": {
+    "message": "Zarchiwizować zaznaczone czaty ($1)?"
+  },
+  "confirmUnarchive_one": {
+    "message": "Przywrócić zaznaczone czaty ($1)?"
+  },
+  "confirmUnarchive_other": {
+    "message": "Przywrócić zaznaczone czaty ($1)?"
+  },
+  "warnDelete": {
+    "message": "Tego nie można cofnąć."
+  },
+  "warnArchive": {
+    "message": "Znikną z paska bocznego, ale pozostaną w $1. Możesz je przywrócić z karty Archiwum."
+  },
+  "warnUnarchive": {
+    "message": "Wrócą na listę czatów."
+  },
+  "backupFirst": {
+    "message": "Najpierw zapisz kopię na tym komputerze"
+  },
+  "backupHint": {
+    "message": "Plik ZIP ze wszystkimi wiadomościami w postaci czytelnego tekstu. Nie zawiera obrazów ani plików. Nic nie jest nigdzie wysyłane."
+  },
+  "backUp_one": {
+    "message": "Zapisz kopię ($1)"
+  },
+  "backUp_other": {
+    "message": "Zapisz kopię ($1)"
+  },
+  "back": {
+    "message": "Wstecz"
+  },
+  "cancel": {
+    "message": "Anuluj"
+  },
+  "backingUp": {
+    "message": "Zapisywanie kopii"
+  },
+  "backupDone_one": {
+    "message": "Czaty zapisane w kopii: $1"
+  },
+  "backupDone_other": {
+    "message": "Czaty zapisane w kopii: $1"
+  },
+  "backupCheck": {
+    "message": "Zanim cokolwiek usuniesz, sprawdź, czy $1 jest w pobranych plikach."
+  },
+  "backupMissed_one": {
+    "message": "Czaty, których nie udało się zapisać w całości: $1. Zostaną zachowane."
+  },
+  "backupMissed_other": {
+    "message": "Czaty, których nie udało się zapisać w całości: $1. Zostaną zachowane."
+  },
+  "keepFiles_one": {
+    "message": "Zachowaj $1 czat z obrazami lub plikami"
+  },
+  "keepFiles_other": {
+    "message": "Zachowaj czaty z obrazami lub plikami ($1)"
+  },
+  "keepFilesHint": {
+    "message": "Kopia zawiera tekst, ale nie zawiera obrazów ani plików."
+  },
+  "backupNone": {
+    "message": "Nie udało się zapisać kopii żadnego czatu, więc nic nie usunięto."
+  },
+  "deleting": {
+    "message": "Usuwanie"
+  },
+  "archiving": {
+    "message": "Archiwizowanie"
+  },
+  "unarchiving": {
+    "message": "Przywracanie"
+  },
+  "progress": {
+    "message": "$1 z $2"
+  },
+  "verifying": {
+    "message": "Sprawdzanie, czy $1 zapisał wszystkie zmiany"
+  },
+  "clicking": {
+    "message": "Kończenie za pomocą menu $1. Nie zamykaj tej karty."
+  },
+  "stop": {
+    "message": "Zatrzymaj"
+  },
+  "stopping": {
+    "message": "Kończenie bieżących czatów przed zatrzymaniem"
+  },
+  "doneDelete_one": {
+    "message": "Usunięte czaty: $1"
+  },
+  "doneDelete_other": {
+    "message": "Usunięte czaty: $1"
+  },
+  "doneArchive_one": {
+    "message": "Zarchiwizowane czaty: $1"
+  },
+  "doneArchive_other": {
+    "message": "Zarchiwizowane czaty: $1"
+  },
+  "doneUnarchive_one": {
+    "message": "Przywrócone czaty: $1"
+  },
+  "doneUnarchive_other": {
+    "message": "Przywrócone czaty: $1"
+  },
+  "leftSkipped_one": {
+    "message": "Czaty pozostawione bez zmian: $1."
+  },
+  "leftSkipped_other": {
+    "message": "Czaty pozostawione bez zmian: $1."
+  },
+  "leftUnknown_one": {
+    "message": "Czaty, których nie udało się sprawdzić: $1. Odśwież stronę, aby zobaczyć, czy zniknęły."
+  },
+  "leftUnknown_other": {
+    "message": "Czaty, których nie udało się sprawdzić: $1. Odśwież stronę, aby zobaczyć, czy zniknęły."
+  },
+  "leftFailed_one": {
+    "message": "Czaty, których nie udało się przetworzyć: $1."
+  },
+  "leftFailed_other": {
+    "message": "Czaty, których nie udało się przetworzyć: $1."
+  },
+  "tryAgain": {
+    "message": "Spróbuj ponownie"
+  },
+  "retryLeft": {
+    "message": "Ponów ($1)"
+  },
+  "undo": {
+    "message": "Cofnij"
+  },
+  "refresh": {
+    "message": "Odśwież $1"
+  },
+  "keepCleaning": {
+    "message": "Sprzątaj dalej"
+  },
+  "why_auth": {
+    "message": "Nie jesteś zalogowany w $1. Zaloguj się i spróbuj ponownie."
+  },
+  "why_blocked": {
+    "message": "$1 zablokował żądanie. Odśwież stronę i spróbuj ponownie."
+  },
+  "why_rate": {
+    "message": "$1 ogranicza liczbę żądań. Odczekaj kilka minut i spróbuj ponownie."
+  },
+  "why_network": {
+    "message": "Połączenie zostało przerwane. Sprawdź internet i spróbuj ponownie."
+  },
+  "why_server": {
+    "message": "$1 ma teraz problemy. Spróbuj ponownie za kilka minut."
+  },
+  "why_shape": {
+    "message": "$1 zmienił coś, na czym polega to rozszerzenie."
+  },
+  "loadFailed": {
+    "message": "Nie udało się wczytać czatów"
+  },
+  "useSidebar": {
+    "message": "Wybierz na pasku bocznym"
+  },
+  "actionTitle": {
+    "message": "TidyGPT: posprzątaj czaty z AI"
+  },
+  "popupIntro": {
+    "message": "Otwórz ChatGPT, Claude lub Gemini, aby posprzątać czaty."
+  },
+  "popupReady": {
+    "message": "Cała historia $1 na jednej liście."
+  },
+  "popupSwitch": {
+    "message": "Włącz lub wyłącz TidyGPT"
+  },
+  "on": {
+    "message": "Wł."
+  },
+  "off": {
+    "message": "Wył."
+  },
+  "deleteAndArchive": {
+    "message": "Usuwanie, archiwizacja"
+  },
+  "review": {
+    "message": "Napisz opinię"
+  },
+  "done": {
+    "message": "Gotowe"
+  },
+  "pickTitle": {
+    "message": "Wybierz czaty na pasku bocznym"
+  },
+  "pickHelp": {
+    "message": "Kliknij czat, aby go zaznaczyć. Przytrzymaj Shift i kliknij, aby zaznaczyć zakres. Następnie wybierz „$1” na pasku bocznym."
+  },
+  "noticeTitle": {
+    "message": "Jak TidyGPT używa Twoich danych"
+  },
+  "noticeChanged": {
+    "message": "To nowość w wersji 3. Do tej pory TidyGPT używał tylko przycisków na stronie."
+  },
+  "noticeReads": {
+    "message": "Gdy otwierasz ten ekran w ChatGPT, Claude lub Gemini, odczytuje on całą listę Twoich czatów w tym serwisie, łącznie z tytułami i datami."
+  },
+  "noticeSignIn": {
+    "message": "Do tego i do zmian, które potwierdzisz, TidyGPT używa Twojego obecnego logowania w tym serwisie. Nie łączy się z żadnym innym."
+  },
+  "noticeMessages": {
+    "message": "Wiadomości z czatu są odczytywane tylko wtedy, gdy tworzysz jego kopię. Kopie są zapisywane na tym komputerze."
+  },
+  "noticeStored": {
+    "message": "Nic nie jest wysyłane do twórcy TidyGPT. Ta przeglądarka przechowuje tylko Twoje ustawienia i identyfikatory czatów oznaczonych „$1”."
+  },
+  "noticeContinue": {
+    "message": "Dalej"
+  },
+  "privacyPolicy": {
+    "message": "Polityka prywatności"
+  },
+  "staleTitle": {
+    "message": "Odśwież tę stronę, aby używać TidyGPT"
+  },
+  "staleHelp": {
+    "message": "TidyGPT został zaktualizowany lub wyłączony, gdy ta strona była otwarta."
+  }
+}

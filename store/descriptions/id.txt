@@ -1,0 +1,37 @@
+Bersihkan chat AI bertahun-tahun sekaligus. TidyGPT menampilkan riwayat ChatGPT, Claude, atau Gemini Anda dalam satu daftar, sehingga Anda bisa memilih semua yang tidak lagi diperlukan dan menghapusnya bersamaan, bukan satu per satu.
+
+TEMUKAN YANG PERLU DIBERSIHKAN
+• Lihat seluruh riwayat Anda, bukan hanya chat yang sudah dimuat di sidebar
+• Geser linimasa ke bulan tertentu untuk melihat hanya chat yang lebih lama
+• Cari judul, pilih satu bulan penuh, atau pilih semuanya
+• Tahan Shift untuk memilih rentang
+
+SIMPAN YANG PENTING
+• Tandai chat dengan “Simpan”, dan chat itu tidak bisa dipilih
+• Chat berbintang dan chat proyek tetap disimpan kecuali Anda memilih sebaliknya
+• Simpan cadangan dulu: file ZIP berisi teks yang mudah dibaca di komputer Anda sendiri. Gambar dan file tidak disertakan, jadi chat yang memilikinya tetap disimpan kecuali Anda memilih sebaliknya.
+• Periksa daftar chat sebelum mengonfirmasi
+
+YANG BISA DILAKUKAN DI SETIAP SITUS
+• ChatGPT: arsipkan, batalkan arsip, dan hapus. Pengarsipan bisa diurungkan dengan satu klik.
+• Claude dan Gemini: hapus
+Penghapusan bersifat permanen, dan ekstensi selalu memberi tahu Anda sebelum memulai.
+
+GRATIS, TANPA BATAS
+Tidak perlu membuat akun, tidak ada batas jumlah chat, dan tidak ada iklan. Tersedia dalam 24 bahasa.
+
+CARA MENGGUNAKAN
+1. Buka ChatGPT, Claude, atau Gemini dan masuk seperti biasa
+2. Klik “Bersihkan” di sidebar
+3. Pilih chat Anda, pilih “Hapus” atau “Arsipkan”, lalu konfirmasi
+
+APA YANG TERJADI PADA DATA ANDA
+TidyGPT bekerja di dalam tab tempat Anda sudah masuk dan hanya mengirim permintaan ke situs yang sedang Anda buka. Ekstensi ini membaca daftar chat saat Anda membuka layar pembersihan, dan hanya membaca pesan dalam chat yang Anda pilih untuk dicadangkan. Setelan Anda dan ID chat yang Anda tandai “Simpan” disimpan oleh browser Anda. Tidak ada yang dikirim ke pengembang: TidyGPT tidak memiliki server maupun analitik.
+
+PERLU DIKETAHUI
+• Chat di dalam proyek ChatGPT tidak muncul dalam daftar, jadi tidak pernah tersentuh.
+• TidyGPT menggunakan permintaan web internal yang sama dengan halaman situs-situs itu sendiri. Situs dapat mengubahnya kapan saja, sehingga suatu fitur mungkin berhenti berfungsi sampai ada pembaruan.
+• TidyGPT adalah proyek independen, tidak dibuat atau didukung oleh OpenAI, Anthropic, atau Google.
+
+BARU DI VERSI 3
+Layar pembersihan untuk seluruh riwayat Anda, dengan linimasa, pencarian, “Simpan”, dan cadangan. Kini Anda juga bisa menghapus di ChatGPT, bukan hanya mengarsipkan.
