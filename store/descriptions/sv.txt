@@ -1,0 +1,37 @@
+Rensa bort flera års AI-chattar på en gång. TidyGPT samlar din historik från ChatGPT, Claude eller Gemini i en enda lista, så att du kan välja allt du inte längre behöver och ta bort det tillsammans i stället för en chatt i taget.
+
+HITTA DET SOM KAN BORT
+• Se hela din historik, inte bara de chattar som sidofältet har laddat
+• Dra tidslinjen till en månad för att bara se det som är äldre
+• Sök bland titlar, markera en hel månad eller markera allt
+• Håll ned Skift för att markera ett intervall
+
+BEHÅLL DET SOM ÄR VIKTIGT
+• Märk en chatt med ”Behåll” så går den inte att markera
+• Stjärnmärkta chattar och projektchattar behålls om du inte väljer något annat
+• Spara en säkerhetskopia först: en ZIP-fil med läsbar text på din egen dator. Bilder och filer ingår inte, så chattar som innehåller sådana behålls om du inte väljer något annat.
+• Kontrollera listan med chattar innan du bekräftar
+
+VAD TILLÄGGET GÖR PÅ VARJE WEBBPLATS
+• ChatGPT: arkivera, återställa och radera. Du kan ångra en arkivering med ett klick.
+• Claude och Gemini: radera
+Radering är permanent, och tillägget säger det varje gång innan det börjar.
+
+GRATIS OCH UTAN GRÄNSER
+Du behöver inte skapa något konto, det finns ingen gräns för antalet chattar och ingen reklam. Finns på 24 språk.
+
+SÅ HÄR GÖR DU
+1. Öppna ChatGPT, Claude eller Gemini och logga in som vanligt
+2. Klicka på ”Städa” i sidofältet
+3. Välj dina chattar, klicka på ”Radera” eller ”Arkivera” och bekräfta
+
+VAD SOM HÄNDER MED DINA DATA
+TidyGPT arbetar i fliken där du redan är inloggad och skickar bara förfrågningar till den webbplats du är på. Det läser din chattlista när du öppnar städskärmen, och läser bara meddelanden i chattar som du väljer att säkerhetskopiera. Dina inställningar och ID för chattar som du har märkt med ”Behåll” sparas av din webbläsare. Inget skickas till utvecklaren: TidyGPT har ingen server och inga analysverktyg.
+
+BRA ATT VETA
+• Chattar i ChatGPT-projekt visas inte i listan, så de rörs aldrig.
+• TidyGPT använder samma interna webbförfrågningar som webbplatsernas egna sidor. Webbplatserna kan ändra dem när som helst, vilket kan göra att en funktion slutar fungera tills det kommer en uppdatering.
+• TidyGPT är ett fristående projekt. Det är inte skapat eller godkänt av OpenAI, Anthropic eller Google.
+
+NYTT I VERSION 3
+En städskärm för hela din historik, med tidslinje, sökning, ”Behåll” och säkerhetskopior. I ChatGPT kan du nu även radera chattar, inte bara arkivera dem.

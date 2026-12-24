@@ -1,0 +1,37 @@
+Yılların yapay zekâ sohbetlerini tek seferde temizleyin. TidyGPT; ChatGPT, Claude veya Gemini geçmişinizi tek bir listede gösterir. Artık ihtiyacınız olmayan her şeyi seçip sohbetleri tek tek değil, hep birlikte silebilirsiniz.
+
+NELERİN GİDECEĞİNİ BULUN
+• Yalnızca kenar çubuğunun yüklediği sohbetleri değil, tüm geçmişinizi görün
+• Zaman çizelgesini bir aya sürükleyin, yalnızca daha eskileri görün
+• Başlıklarda arayın, bütün bir ayı veya her şeyi seçin
+• Bir aralık seçmek için Shift tuşunu basılı tutun
+
+ÖNEMLİ OLANLARI KORUYUN
+• Bir sohbeti “Koru” olarak işaretleyin; artık seçilemez
+• Yıldızlı ve projelerdeki sohbetler, siz aksini seçmedikçe korunur
+• Önce yedek alın: kendi bilgisayarınızda okunabilir metin içeren bir ZIP dosyası. Görseller ve dosyalar dahil değildir; bu yüzden bunları içeren sohbetler, siz aksini seçmedikçe korunur.
+• Onaylamadan önce sohbet listesini kontrol edin
+
+HER SİTEDE NELER YAPAR
+• ChatGPT: arşivleme, arşivden çıkarma ve silme. Arşivlemeyi tek tıkla geri alabilirsiniz.
+• Claude ve Gemini: silme
+Silme işlemi kalıcıdır ve uzantı her seferinde başlamadan önce bunu belirtir.
+
+ÜCRETSİZ VE SINIRSIZ
+Hesap açmanız gerekmez, temizleyeceğiniz sohbet sayısında sınır yoktur, reklam da yoktur. 24 dilde kullanılabilir.
+
+NASIL KULLANILIR
+1. ChatGPT, Claude veya Gemini’yi açın ve her zamanki gibi oturum açın
+2. Kenar çubuğunda “Temizle” düğmesine tıklayın
+3. Sohbetlerinizi seçin, “Sil” veya “Arşivle” düğmesine tıklayın ve onaylayın
+
+VERİLERİNİZE NE OLUR
+TidyGPT, oturum açtığınız sekmenin içinde çalışır ve yalnızca bulunduğunuz siteye istek gönderir. Temizlik ekranını açtığınızda sohbet listenizi okur; mesajları ise yalnızca yedeklemeyi seçtiğiniz sohbetlerde okur. Ayarlarınız ve “Koru” olarak işaretlediğiniz sohbetlerin kimlikleri tarayıcınızda saklanır. Geliştiriciye hiçbir şey gönderilmez: TidyGPT’nin sunucusu ve analiz aracı yoktur.
+
+BİLMENİZDE FAYDA VAR
+• ChatGPT projelerinin içindeki sohbetler listede görünmez, bu yüzden onlara hiç dokunulmaz.
+• TidyGPT, sitelerin kendi sayfalarıyla aynı dahili web isteklerini kullanır. Siteler bunları istediği zaman değiştirebilir; bu durumda bir özellik, güncelleme gelene kadar çalışmayabilir.
+• TidyGPT bağımsız bir projedir. OpenAI, Anthropic veya Google tarafından yapılmamış ve onaylanmamıştır.
+
+SÜRÜM 3’TEKİ YENİLİKLER
+Tüm geçmişiniz için zaman çizelgesi, arama, “Koru” ve yedekleme sunan bir temizlik ekranı. Artık ChatGPT’de arşivlemenin yanı sıra silme de yapabilirsiniz.

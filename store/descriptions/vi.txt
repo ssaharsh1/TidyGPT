@@ -1,0 +1,37 @@
+Dọn sạch nhiều năm trò chuyện với AI chỉ trong một lần. TidyGPT đưa lịch sử ChatGPT, Claude hoặc Gemini của bạn vào một danh sách, để bạn chọn mọi đoạn chat không còn cần và xóa cùng lúc thay vì từng đoạn một.
+
+TÌM NHỮNG GÌ CẦN DỌN
+• Xem toàn bộ lịch sử, không chỉ những đoạn chat mà thanh bên đã tải
+• Kéo dòng thời gian đến một tháng để chỉ xem những đoạn chat cũ hơn
+• Tìm theo tiêu đề, chọn cả tháng hoặc chọn tất cả
+• Giữ phím Shift để chọn một dải
+
+GIỮ LẠI NHỮNG GÌ QUAN TRỌNG
+• Đánh dấu “Giữ lại” cho một đoạn chat và đoạn chat đó sẽ không thể bị chọn
+• Đoạn chat có gắn sao và trong dự án được giữ lại, trừ khi bạn chọn khác
+• Lưu bản sao lưu trước: một tệp ZIP chứa văn bản dễ đọc trên máy tính của bạn. Không bao gồm hình ảnh và tệp, nên những đoạn chat có hình ảnh hoặc tệp được giữ lại, trừ khi bạn chọn khác.
+• Kiểm tra danh sách đoạn chat trước khi xác nhận
+
+CHỨC NĂNG TRÊN TỪNG TRANG
+• ChatGPT: lưu trữ, bỏ lưu trữ và xóa. Bạn có thể hoàn tác việc lưu trữ chỉ bằng một cú nhấp.
+• Claude và Gemini: xóa
+Việc xóa là vĩnh viễn, và tiện ích luôn nhắc bạn điều này trước khi bắt đầu.
+
+MIỄN PHÍ, KHÔNG GIỚI HẠN
+Không cần tạo tài khoản, không giới hạn số đoạn chat và không có quảng cáo. Có 24 ngôn ngữ.
+
+CÁCH SỬ DỤNG
+1. Mở ChatGPT, Claude hoặc Gemini và đăng nhập như bình thường
+2. Nhấp vào “Dọn dẹp” ở thanh bên
+3. Chọn đoạn chat, chọn “Xóa” hoặc “Lưu trữ” rồi xác nhận
+
+DỮ LIỆU CỦA BẠN ĐƯỢC XỬ LÝ THẾ NÀO
+TidyGPT hoạt động ngay trong thẻ mà bạn đã đăng nhập và chỉ gửi yêu cầu đến trang bạn đang mở. Tiện ích đọc danh sách đoạn chat khi bạn mở màn hình dọn dẹp, và chỉ đọc tin nhắn trong những đoạn chat bạn chọn sao lưu. Cài đặt của bạn và ID của các đoạn chat được đánh dấu “Giữ lại” do trình duyệt của bạn lưu giữ. Không có gì được gửi cho nhà phát triển: TidyGPT không có máy chủ và không có công cụ phân tích.
+
+NÊN BIẾT
+• Đoạn chat nằm trong dự án ChatGPT không xuất hiện trong danh sách, nên không bao giờ bị động đến.
+• TidyGPT dùng cùng các yêu cầu web nội bộ mà chính các trang này sử dụng. Các trang có thể thay đổi chúng bất cứ lúc nào, khiến một tính năng có thể ngừng hoạt động cho đến khi có bản cập nhật.
+• TidyGPT là một dự án độc lập, không do OpenAI, Anthropic hay Google tạo ra hoặc bảo trợ.
+
+MỚI TRONG PHIÊN BẢN 3
+Màn hình dọn dẹp cho toàn bộ lịch sử, với dòng thời gian, tìm kiếm, “Giữ lại” và sao lưu. Giờ đây bạn có thể xóa trên ChatGPT, không chỉ lưu trữ.

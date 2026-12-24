@@ -34,10 +34,9 @@ TidyGPT runs in your own signed-in tab and calls the same internal web endpoints
 
 ## Privacy
 
-- Requests go only to the site you're on. There is no TidyGPT server and no analytics.
-- Your session token is read when needed to make those requests, held in memory, and never stored or sent anywhere else.
-- Chrome's extension storage holds your on/off setting, your preferences, and the ids of chats you marked **Keep**.
-- The only permission requested is `storage`.
+There is no TidyGPT server and no analytics. Requests go only to the site you're on, and nothing is stored except your settings and the ids of chats you marked **Keep**. The only permission requested is `storage`.
+
+The full details are in the [privacy policy](PRIVACY.md).
 
 ## Development
 
@@ -47,6 +46,8 @@ There's no build step and there are no dependencies. Load the folder at `chrome:
 node --test               # engine tests against mock sites, and checks on every translation
 node dev/e2e.js           # the packaged extension in a real Chromium, all sites mocked (E2E_LANG=ar for another language)
 sh dev/package.sh         # dist/tidygpt-<version>.zip for the Chrome Web Store
+node dev/store-images.js  # store/images/<language>/*.png for the store listing (macOS)
+node dev/video/make.js    # store/video/tidygpt.mp4, the promo video (macOS, and Python with numpy)
 ```
 
 To work on the screen without a real account, serve the folder (`python3 -m http.server 8417`) and open `/dev/harness.html?site=chatgpt`. The options are listed at the top of that file.

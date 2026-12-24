@@ -1,0 +1,37 @@
+Ruim jaren aan AI-chats in één keer op. TidyGPT zet je geschiedenis van ChatGPT, Claude of Gemini in één lijst, zodat je alles kunt kiezen wat je niet meer nodig hebt en het samen kunt verwijderen in plaats van chat voor chat.
+
+VIND WAT WEG KAN
+• Bekijk je hele geschiedenis, niet alleen de chats die je zijbalk heeft geladen
+• Sleep de tijdlijn naar een maand om alleen oudere chats te zien
+• Zoek op titel, selecteer een hele maand of selecteer alles
+• Houd Shift ingedrukt om een reeks te selecteren
+
+BEWAAR WAT BELANGRIJK IS
+• Markeer een chat met ‘Bewaren’ en hij kan niet meer worden geselecteerd
+• Chats met ster en in projecten blijven bewaard, tenzij je iets anders kiest
+• Maak eerst een back-up: een ZIP met leesbare tekst op je eigen computer. Afbeeldingen en bestanden zitten er niet bij, dus chats met afbeeldingen of bestanden blijven bewaard, tenzij je iets anders kiest.
+• Controleer de lijst met chats voordat je bevestigt
+
+WAT HET OP ELKE SITE DOET
+• ChatGPT: archiveren, terugzetten en verwijderen. Archiveren kun je met één klik ongedaan maken.
+• Claude en Gemini: verwijderen
+Verwijderen is definitief, en dat meldt de extensie elke keer voordat ze begint.
+
+GRATIS, ZONDER LIMIET
+Je hoeft geen account te maken, er is geen maximum aan het aantal chats en er zijn geen advertenties. Beschikbaar in 24 talen.
+
+ZO WERKT HET
+1. Open ChatGPT, Claude of Gemini en log in zoals je gewend bent
+2. Klik in de zijbalk op ‘Opruimen’
+3. Kies je chats, klik op ‘Verwijderen’ of ‘Archiveren’ en bevestig
+
+WAT ER MET JE GEGEVENS GEBEURT
+TidyGPT werkt in het tabblad waarin je al bent ingelogd en stuurt alleen verzoeken naar de site waarop je bent. Het leest je chatlijst wanneer je het opruimscherm opent, en leest alleen berichten in chats waarvan je een back-up wilt maken. Je instellingen en de ID’s van chats die je met ‘Bewaren’ hebt gemarkeerd, worden door je browser bewaard. Er wordt niets naar de ontwikkelaar gestuurd: TidyGPT heeft geen server en geen analysetools.
+
+GOED OM TE WETEN
+• Chats in ChatGPT-projecten staan niet in de lijst en worden dus nooit aangeraakt.
+• TidyGPT gebruikt dezelfde interne webverzoeken als de pagina’s van de sites zelf. De sites kunnen die op elk moment wijzigen, waardoor een functie mogelijk niet werkt tot er een update is.
+• TidyGPT is een onafhankelijk project. Het is niet gemaakt of goedgekeurd door OpenAI, Anthropic of Google.
+
+NIEUW IN VERSIE 3
+Een opruimscherm voor je hele geschiedenis, met een tijdlijn, zoeken, ‘Bewaren’ en back-ups. In ChatGPT kun je chats nu ook verwijderen, naast archiveren.

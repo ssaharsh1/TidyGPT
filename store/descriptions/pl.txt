@@ -1,0 +1,37 @@
+Pozbądź się lat czatów z AI za jednym razem. TidyGPT pokazuje historię z ChatGPT, Claude lub Gemini na jednej liście, dzięki czemu możesz wybrać wszystko, czego już nie potrzebujesz, i usunąć to razem zamiast czat po czacie.
+
+ZNAJDŹ TO, CO ZBĘDNE
+• Zobacz całą historię, a nie tylko czaty wczytane w panelu bocznym
+• Przeciągnij oś czasu na wybrany miesiąc, aby zobaczyć tylko starsze czaty
+• Szukaj w tytułach, zaznacz cały miesiąc albo wszystko
+• Przytrzymaj Shift, aby zaznaczyć zakres
+
+ZACHOWAJ TO, CO WAŻNE
+• Oznacz czat przyciskiem „Zachowaj”, a nie będzie można go zaznaczyć
+• Czaty z gwiazdką i z projektów zostają, chyba że zdecydujesz inaczej
+• Najpierw zapisz kopię zapasową: plik ZIP z czytelnym tekstem na własnym komputerze. Nie zawiera obrazów ani plików, więc czaty, które je mają, zostają, chyba że zdecydujesz inaczej.
+• Sprawdź listę czatów przed potwierdzeniem
+
+CO ROBI W KAŻDYM SERWISIE
+• ChatGPT: archiwizowanie, przywracanie i usuwanie. Archiwizację można cofnąć jednym kliknięciem.
+• Claude i Gemini: usuwanie
+Usunięcie jest trwałe, a rozszerzenie przypomina o tym za każdym razem, zanim zacznie.
+
+ZA DARMO I BEZ LIMITÓW
+Nie trzeba zakładać konta, nie ma limitu czatów ani reklam. Dostępne w 24 językach.
+
+JAK UŻYWAĆ
+1. Otwórz ChatGPT, Claude lub Gemini i zaloguj się jak zwykle
+2. Kliknij „Posprzątaj” w panelu bocznym
+3. Wybierz czaty, kliknij „Usuń” lub „Archiwizuj” i potwierdź
+
+CO DZIEJE SIĘ Z TWOIMI DANYMI
+TidyGPT działa w karcie, w której masz zalogowane konto, i wysyła żądania tylko do serwisu, z którego właśnie korzystasz. Odczytuje listę czatów, gdy otwierasz ekran porządkowania, a wiadomości tylko w czatach, których kopię chcesz zapisać. Twoje ustawienia i identyfikatory czatów oznaczonych „Zachowaj” przechowuje Twoja przeglądarka. Nic nie jest wysyłane do twórcy: TidyGPT nie ma serwera ani narzędzi analitycznych.
+
+WARTO WIEDZIEĆ
+• Czaty wewnątrz projektów ChatGPT nie pojawiają się na liście, więc nigdy nie są zmieniane.
+• TidyGPT używa tych samych wewnętrznych żądań sieciowych co strony tych serwisów. Serwisy mogą je zmienić w każdej chwili, przez co jakaś funkcja może przestać działać do czasu aktualizacji.
+• TidyGPT to niezależny projekt. Nie został stworzony ani zatwierdzony przez OpenAI, Anthropic ani Google.
+
+NOWOŚCI W WERSJI 3
+Ekran porządkowania całej historii z osią czasu, wyszukiwaniem, przyciskiem „Zachowaj” i kopiami zapasowymi. W ChatGPT możesz teraz nie tylko archiwizować czaty, ale też je usuwać.

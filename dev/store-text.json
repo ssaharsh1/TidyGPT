@@ -1,0 +1,194 @@
+{
+  "en": {
+    "hero": ["Clear out", "years of", "chats", "at once"],
+    "timeline": ["Drag to a month. See only what’s older."],
+    "keep": ["Keep the", "ones you", "need"],
+    "backup": ["Save a", "copy first"],
+    "sites": ["Works on", "all three"],
+    "titles": ["Trip to Lisbon in May", "Fix the login redirect loop", "Cover letter for a design role", "Sourdough starter won’t rise", "Compound interest, explained", "Monthly revenue query", "Birthday ideas for Dad", "Script to rename photos", "Why is my basil dying?", "Make this email friendlier", "Marathon training plan", "Café names and a logo brief", "Compare two laptops", "Regex for phone numbers", "Lease agreement summary", "Spanish past tense practice", "New chat", "Meeting notes to action items", "Budget spreadsheet formulas", "Quick dinner with chickpeas", "Wedding toast, second draft", "Convert cups to grams", "Rename this variable", "Book club questions", "Packing list for Iceland", "CSS grid won’t center", "Explain this error message", "Haiku about Mondays", "Guitar chords for beginners", "Resume bullet points", "Moving house checklist", "What’s a good tent?", "Study plan for finals", "Paint colors for a small room", "Untangle this SQL join", "Gift for a coworker", "Translate a menu", "Podcast episode outline", "Is this plant toxic to cats?", "Test chat"]
+  },
+  "ar": {
+    "hero": ["أزِل سنوات", "من المحادثات", "دفعة واحدة"],
+    "timeline": ["اسحب إلى شهر، وشاهد ما هو أقدم فقط."],
+    "keep": ["احتفظ", "بما", "تحتاجه"],
+    "backup": ["احفظ نسخة", "أولًا"],
+    "sites": ["تعمل على", "المواقع", "الثلاثة"],
+    "titles": ["رحلة إلى لشبونة في مايو", "إصلاح مشكلة تسجيل الدخول", "خطاب تقديم لوظيفة مصمّم", "لماذا لا يختمر العجين؟", "شرح الفائدة المركّبة", "أفكار لعيد ميلاد أبي", "لماذا يذبل الريحان؟", "خطة تدريب للماراثون", "مقارنة بين حاسوبين محمولين", "اجعل هذه الرسالة ألطف", "عشاء سريع بالحمّص", "قائمة مهام الانتقال إلى منزل جديد"]
+  },
+  "cs": {
+    "hero": ["Roky", "chatů", "pryč", "najednou"],
+    "timeline": ["Vyberte měsíc. Uvidíte jen to starší."],
+    "keep": ["Nechte si,", "co je", "potřeba"],
+    "backup": ["Nejdřív", "záloha"],
+    "sites": ["Funguje", "na všech", "třech"],
+    "titles": ["Výlet do Lisabonu v květnu", "Oprava smyčky při přihlášení", "Motivační dopis pro designéra", "Kvásek nechce kynout", "Složené úročení srozumitelně", "Nápady na narozeniny pro tátu", "Proč mi vadne bazalka?", "Tréninkový plán na maraton", "Porovnání dvou notebooků", "Napiš ten e-mail přátelštěji", "Rychlá večeře s cizrnou", "Seznam úkolů ke stěhování"]
+  },
+  "de": {
+    "hero": ["Jahre an", "Chats auf", "einmal", "löschen"],
+    "timeline": ["Monat wählen. Nur Älteres sehen."],
+    "keep": ["Behalte,", "was du", "brauchst"],
+    "backup": ["Erst", "sichern"],
+    "sites": ["Läuft auf", "allen drei"],
+    "titles": ["Lissabon-Reise im Mai", "Login-Weiterleitung reparieren", "Anschreiben für eine Designstelle", "Sauerteig geht nicht auf", "Zinseszins einfach erklärt", "Geburtstagsideen für Papa", "Warum geht mein Basilikum ein?", "Trainingsplan für den Marathon", "Zwei Laptops im Vergleich", "E-Mail freundlicher formulieren", "Schnelles Abendessen mit Kichererbsen", "Checkliste für den Umzug"]
+  },
+  "es": {
+    "hero": ["Años de", "chats,", "fuera de", "una vez"],
+    "timeline": ["Arrastra hasta un mes. Verás solo lo anterior."],
+    "keep": ["Conserva", "lo que", "necesitas"],
+    "backup": ["Primero,", "una copia"],
+    "sites": ["Funciona", "en los", "tres"],
+    "titles": ["Viaje a Lisboa en mayo", "Arreglar el bucle de inicio de sesión", "Carta para un puesto de diseño", "La masa madre no sube", "El interés compuesto, explicado", "Ideas para el cumpleaños de papá", "¿Por qué se muere mi albahaca?", "Plan para correr un maratón", "Comparar dos portátiles", "Haz este correo más amable", "Cena rápida con garbanzos", "Lista para la mudanza"]
+  },
+  "fr": {
+    "hero": ["Des années", "de chats", "en moins,", "d’un coup"],
+    "timeline": ["Choisissez un mois. Ne voyez que le plus ancien."],
+    "keep": ["Gardez", "l’essentiel"],
+    "backup": ["D’abord,", "une copie"],
+    "sites": ["Pour", "les trois", "sites"],
+    "titles": ["Voyage à Lisbonne en mai", "Corriger la boucle de connexion", "Lettre pour un poste de designer", "Mon levain ne monte pas", "Les intérêts composés expliqués", "Idées pour l’anniversaire de papa", "Pourquoi mon basilic meurt ?", "Plan d’entraînement marathon", "Comparer deux ordinateurs", "Rendre cet e-mail plus aimable", "Dîner rapide aux pois chiches", "Liste pour le déménagement"]
+  },
+  "he": {
+    "hero": ["מנקים", "שנים של", "צ׳אטים", "בבת אחת"],
+    "timeline": ["גוררים לחודש ורואים רק את מה שישן יותר."],
+    "keep": ["שומרים", "את מה", "שצריך"],
+    "backup": ["קודם", "מגבים"],
+    "sites": ["עובד", "בשלושת", "האתרים"],
+    "titles": ["טיול לליסבון במאי", "תיקון לולאת ההתחברות", "מכתב מקדים למשרת עיצוב", "המחמצת לא תופחת", "ריבית דריבית בפשטות", "רעיונות ליום ההולדת של אבא", "למה הבזיליקום שלי נובל?", "תוכנית אימונים למרתון", "השוואה בין שני מחשבים ניידים", "לנסח את המייל ידידותי יותר", "ארוחת ערב מהירה עם חומוס", "רשימת מטלות למעבר דירה"]
+  },
+  "hi": {
+    "hero": ["सालों की", "चैट", "एक साथ", "हटाएं"],
+    "timeline": ["किसी महीने तक खींचें। सिर्फ़ पुरानी चैट देखें।"],
+    "keep": ["ज़रूरी", "चैट", "रखें"],
+    "backup": ["पहले", "बैकअप लें"],
+    "sites": ["तीनों", "साइटों पर", "चलता है"],
+    "titles": ["मई में लिस्बन की यात्रा", "लॉगिन रीडायरेक्ट की गड़बड़ी ठीक करना", "डिज़ाइन की नौकरी के लिए कवर लेटर", "खमीर फूल क्यों नहीं रहा?", "चक्रवृद्धि ब्याज आसान शब्दों में", "पापा के जन्मदिन के लिए आइडिया", "मेरी तुलसी क्यों सूख रही है?", "मैराथन की ट्रेनिंग का प्लान", "दो लैपटॉप की तुलना", "इस ईमेल को थोड़ा दोस्ताना बनाओ", "छोले से झटपट डिनर", "घर बदलने की चेकलिस्ट"]
+  },
+  "id": {
+    "hero": ["Bersihkan", "chat lama", "sekaligus"],
+    "timeline": ["Geser ke satu bulan. Lihat yang lebih lama saja."],
+    "keep": ["Simpan", "yang Anda", "perlukan"],
+    "backup": ["Cadangkan", "dulu"],
+    "sites": ["Bisa di", "ketiganya"],
+    "titles": ["Liburan ke Lisbon bulan Mei", "Perbaiki login yang terus berulang", "Surat lamaran untuk posisi desain", "Ragi alami tidak mengembang", "Penjelasan bunga majemuk", "Ide ulang tahun untuk Ayah", "Kenapa tanaman kemangi saya layu?", "Rencana latihan maraton", "Bandingkan dua laptop", "Buat email ini lebih ramah", "Makan malam cepat dengan kacang arab", "Daftar persiapan pindah rumah"]
+  },
+  "it": {
+    "hero": ["Anni di", "chat via", "in un", "colpo"],
+    "timeline": ["Trascina su un mese. Vedi solo le più vecchie."],
+    "keep": ["Conserva", "quello che", "ti serve"],
+    "backup": ["Prima,", "una copia"],
+    "sites": ["Funziona", "su tutti", "e tre"],
+    "titles": ["Viaggio a Lisbona a maggio", "Correggere il loop di accesso", "Lettera per un ruolo da designer", "Il lievito madre non cresce", "L’interesse composto, spiegato", "Idee per il compleanno di papà", "Perché il mio basilico muore?", "Piano di allenamento per la maratona", "Confronto tra due portatili", "Rendi questa email più cordiale", "Cena veloce con i ceci", "Lista per il trasloco"]
+  },
+  "ja": {
+    "hero": ["何年分もの", "チャットを", "まとめて", "削除"],
+    "timeline": ["月までドラッグ。古いチャットだけを表示。"],
+    "keep": ["必要な", "チャットは", "残す"],
+    "backup": ["まずは", "バックアップ"],
+    "sites": ["3つの", "サイトに", "対応"],
+    "titles": ["5月のリスボン旅行", "ログインのループを直す", "デザイン職の志望動機", "サワードウの種が膨らまない", "複利をわかりやすく", "父の誕生日プレゼント案", "バジルが枯れそう", "マラソンの練習計画", "ノートパソコン2台の比較", "メールをやわらかい文面に", "ひよこ豆の時短レシピ", "引っ越しのチェックリスト"]
+  },
+  "ko": {
+    "hero": ["몇 년 치", "채팅을", "한 번에", "정리"],
+    "timeline": ["원하는 달로 드래그하면 오래된 채팅만."],
+    "keep": ["필요한", "채팅은", "그대로"],
+    "backup": ["먼저", "백업부터"],
+    "sites": ["세 곳", "모두", "지원"],
+    "titles": ["5월 리스본 여행", "로그인 무한 반복 고치기", "디자인 직무 자기소개서", "사워도우 스타터가 안 부풀어요", "복리 쉽게 설명하기", "아빠 생신 선물 아이디어", "바질이 왜 시들까?", "마라톤 훈련 계획", "노트북 두 대 비교", "이메일을 더 부드럽게", "병아리콩으로 간단한 저녁", "이사 체크리스트"]
+  },
+  "nl": {
+    "hero": ["Jaren aan", "chats in", "één keer", "weg"],
+    "timeline": ["Sleep naar een maand. Zie alleen wat ouder is."],
+    "keep": ["Bewaar", "wat je", "nodig hebt"],
+    "backup": ["Eerst een", "back-up"],
+    "sites": ["Werkt op", "alle drie"],
+    "titles": ["Reis naar Lissabon in mei", "Inloglus oplossen", "Sollicitatiebrief voor een designfunctie", "Zuurdesem wil niet rijzen", "Samengestelde rente uitgelegd", "Verjaardagsideeën voor papa", "Waarom gaat mijn basilicum dood?", "Trainingsschema voor de marathon", "Twee laptops vergelijken", "Maak deze e-mail vriendelijker", "Snel avondeten met kikkererwten", "Checklist voor de verhuizing"]
+  },
+  "pl": {
+    "hero": ["Lata", "czatów", "znikają", "naraz"],
+    "timeline": ["Wybierz miesiąc. Zobacz tylko starsze."],
+    "keep": ["Zachowaj", "to, co", "potrzebne"],
+    "backup": ["Najpierw", "kopia"],
+    "sites": ["Działa", "w trzech", "serwisach"],
+    "titles": ["Wyjazd do Lizbony w maju", "Naprawa pętli logowania", "List motywacyjny dla projektanta", "Zakwas nie chce rosnąć", "Procent składany po prostu", "Pomysły na urodziny taty", "Dlaczego moja bazylia więdnie?", "Plan treningowy do maratonu", "Porównanie dwóch laptopów", "Napisz tego maila milej", "Szybka kolacja z ciecierzycą", "Lista rzeczy przed przeprowadzką"]
+  },
+  "pt_BR": {
+    "hero": ["Anos de", "chats fora", "de uma", "só vez"],
+    "timeline": ["Arraste até um mês. Veja só os mais antigos."],
+    "keep": ["Mantenha", "o que você", "precisa"],
+    "backup": ["Primeiro,", "um backup"],
+    "sites": ["Funciona", "nos três"],
+    "titles": ["Viagem para Lisboa em maio", "Corrigir o loop de login", "Carta para uma vaga de design", "Meu levain não cresce", "Juros compostos explicados", "Ideias para o aniversário do papai", "Por que meu manjericão está morrendo?", "Plano de treino para maratona", "Comparar dois notebooks", "Deixe este e-mail mais simpático", "Jantar rápido com grão-de-bico", "Checklist da mudança"]
+  },
+  "pt_PT": {
+    "hero": ["Anos de", "conversas", "fora de", "uma vez"],
+    "timeline": ["Arraste até um mês. Veja só o mais antigo."],
+    "keep": ["Mantenha", "o que lhe", "faz falta"],
+    "backup": ["Primeiro,", "uma cópia"],
+    "sites": ["Funciona", "nos três"],
+    "titles": ["Viagem a Itália em maio", "Corrigir o ciclo de início de sessão", "Carta para um cargo de design", "A massa-mãe não cresce", "Juros compostos explicados", "Ideias para os anos do pai", "Porque está o manjericão a morrer?", "Plano de treino para a maratona", "Comparar dois portáteis", "Tornar este e-mail mais simpático", "Jantar rápido com grão-de-bico", "Lista para a mudança de casa"]
+  },
+  "ru": {
+    "hero": ["Удалите", "чаты", "за годы", "разом"],
+    "timeline": ["Выберите месяц. Увидите только более старые."],
+    "keep": ["Оставьте", "то, что", "нужно"],
+    "backup": ["Сначала", "копия"],
+    "sites": ["Для всех", "трёх", "сайтов"],
+    "titles": ["Поездка в Лиссабон в мае", "Исправить зацикленный вход", "Письмо на вакансию дизайнера", "Закваска не поднимается", "Сложный процент простыми словами", "Идеи ко дню рождения папы", "Почему вянет базилик?", "План подготовки к марафону", "Сравнить два ноутбука", "Сделай письмо дружелюбнее", "Быстрый ужин с нутом", "Список дел перед переездом"]
+  },
+  "sv": {
+    "hero": ["Rensa", "flera års", "chattar", "på en gång"],
+    "timeline": ["Dra till en månad. Se bara det som är äldre."],
+    "keep": ["Behåll", "det du", "behöver"],
+    "backup": ["Spara en", "kopia först"],
+    "sites": ["Funkar på", "alla tre"],
+    "titles": ["Resa till Lissabon i maj", "Fixa inloggningsloopen", "Personligt brev till designjobb", "Surdegen vill inte jäsa", "Ränta på ränta förklarat", "Födelsedagsidéer till pappa", "Varför dör min basilika?", "Träningsplan för maraton", "Jämför två bärbara datorer", "Gör mejlet vänligare", "Snabb middag med kikärtor", "Checklista inför flytten"]
+  },
+  "th": {
+    "hero": ["ล้างแชท", "หลายปี", "ในครั้งเดียว"],
+    "timeline": ["ลากไปยังเดือนที่ต้องการ ดูเฉพาะแชทที่เก่ากว่า"],
+    "keep": ["เก็บแชท", "ที่ยัง", "ต้องใช้"],
+    "backup": ["สำรอง", "ไว้ก่อน"],
+    "sites": ["ใช้ได้", "ทั้งสาม", "เว็บไซต์"],
+    "titles": ["ทริปลิสบอนเดือนพฤษภาคม", "แก้ปัญหาล็อกอินวนซ้ำ", "จดหมายสมัครงานดีไซเนอร์", "ทำไมแป้งซาวร์โดไม่ขึ้นฟู", "อธิบายดอกเบี้ยทบต้น", "ไอเดียวันเกิดคุณพ่อ", "ทำไมต้นโหระพาถึงเหี่ยว", "แผนซ้อมวิ่งมาราธอน", "เปรียบเทียบโน้ตบุ๊กสองรุ่น", "ปรับอีเมลให้เป็นกันเองขึ้น", "มื้อเย็นง่ายๆ จากถั่วลูกไก่", "เช็กลิสต์ย้ายบ้าน"]
+  },
+  "tr": {
+    "hero": ["Yılların", "sohbetleri", "tek seferde", "gitsin"],
+    "timeline": ["Bir aya sürükleyin. Yalnızca eskileri görün."],
+    "keep": ["Gerekli", "olanları", "koruyun"],
+    "backup": ["Önce", "yedek alın"],
+    "sites": ["Üç sitede", "de çalışır"],
+    "titles": ["Mayısta Lizbon gezisi", "Giriş döngüsünü düzelt", "Tasarım işi için ön yazı", "Ekşi maya kabarmıyor", "Bileşik faiz nedir?", "Babam için doğum günü fikirleri", "Fesleğenim neden soluyor?", "Maraton antrenman planı", "İki dizüstünü karşılaştır", "Bu e-postayı daha samimi yap", "Nohutlu hızlı akşam yemeği", "Taşınma kontrol listesi"]
+  },
+  "uk": {
+    "hero": ["Видаліть", "чати", "за роки", "разом"],
+    "timeline": ["Виберіть місяць. Побачите лише давніші."],
+    "keep": ["Залиште", "те, що", "потрібно"],
+    "backup": ["Спершу", "копія"],
+    "sites": ["Для всіх", "трьох", "сайтів"],
+    "titles": ["Подорож до Лісабона в травні", "Виправити зациклений вхід", "Лист на вакансію дизайнера", "Закваска не піднімається", "Складний відсоток простими словами", "Ідеї до дня народження тата", "Чому в’яне базилік?", "План підготовки до марафону", "Порівняти два ноутбуки", "Зроби лист привітнішим", "Швидка вечеря з нутом", "Список справ перед переїздом"]
+  },
+  "vi": {
+    "hero": ["Dọn nhiều", "năm chat", "trong", "một lần"],
+    "timeline": ["Kéo đến một tháng. Chỉ xem đoạn chat cũ hơn."],
+    "keep": ["Giữ lại", "những gì", "bạn cần"],
+    "backup": ["Sao lưu", "trước đã"],
+    "sites": ["Dùng được", "trên cả ba"],
+    "titles": ["Chuyến đi Lisbon tháng 5", "Sửa lỗi đăng nhập lặp lại", "Thư xin việc vị trí thiết kế", "Men tự nhiên không nở", "Giải thích lãi kép", "Ý tưởng sinh nhật cho bố", "Vì sao cây húng quế bị héo?", "Kế hoạch tập chạy marathon", "So sánh hai chiếc laptop", "Viết lại email thân thiện hơn", "Bữa tối nhanh với đậu gà", "Danh sách việc khi chuyển nhà"]
+  },
+  "zh_CN": {
+    "hero": ["多年聊天", "一次清空"],
+    "timeline": ["拖到某个月份，只看更早的聊天。"],
+    "keep": ["需要的", "聊天", "都保留"],
+    "backup": ["先存", "一份备份"],
+    "sites": ["三个网站", "都能用"],
+    "titles": ["五月里斯本之旅", "修复登录循环跳转", "设计岗位求职信", "酸面团发不起来", "复利是怎么回事", "给爸爸的生日点子", "我的罗勒为什么枯了？", "马拉松训练计划", "两款笔记本电脑对比", "把这封邮件写得更亲切", "鹰嘴豆快手晚餐", "搬家清单"]
+  },
+  "zh_TW": {
+    "hero": ["多年聊天", "一次清空"],
+    "timeline": ["拖曳到某個月份，只看更早的聊天。"],
+    "keep": ["需要的", "聊天", "都保留"],
+    "backup": ["先存", "一份備份"],
+    "sites": ["三個網站", "都能用"],
+    "titles": ["五月里斯本之旅", "修正登入循環轉址", "設計職缺求職信", "酸種麵團發不起來", "複利是怎麼回事", "給爸爸的生日點子", "我的羅勒為什麼枯了？", "馬拉松訓練計畫", "兩款筆電比較", "把這封信寫得更親切", "鷹嘴豆快速晚餐", "搬家清單"]
+  }
+}
