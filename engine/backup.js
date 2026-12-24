@@ -10,6 +10,12 @@
     return `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`;
   }
 
+  /** The time is in the name so a second backup that day isn't mistaken for the first. */
+  function backupName(siteName, ms) {
+    const d = new Date(ms);
+    return `${siteName}-backup-${day(ms)}-${pad(d.getHours())}${pad(d.getMinutes())}${pad(d.getSeconds())}.zip`;
+  }
+
   /** A name every desktop file system accepts, unique through the chat's id. */
   function fileStem(item) {
     const title = (item.title || "Untitled")
@@ -19,6 +25,9 @@
     const short = [...title].slice(0, 60).join("").trim() || "Untitled";
     return `${day(item.updatedAt)} ${short} (${item.id.slice(-8)})`;
   }
+
+  /** Marks the spot where the text can't show something that was there. */
+  const notSaved = (kind, name) => `[${kind} not saved${name ? `: ${name}` : ""}]`;
 
   function toMarkdown(item, messages, siteName) {
     const lines = [`# ${(item.title || "Untitled").replace(/\s+/g, " ")}`, "", `${siteName} chat, last used ${day(item.updatedAt)}`, ""];
@@ -93,11 +102,13 @@
   /**
    * Reads every chat in full. A chat only counts as saved if all of it was
    * read: `missed` is what must not be deleted on the strength of this backup.
+   * `leftOut` is the part of `saved` with images or files we don't download.
    */
   async function backup({ provider, items, shouldStop = () => false, onProgress }) {
     const files = [];
     const saved = [];
     const missed = [];
+    const leftOut = [];
     const queue = items.slice(0, MAX_CHATS);
     missed.push(...items.slice(MAX_CHATS));
     let fatal = null;
@@ -109,13 +120,14 @@
         while (queue.length && !fatal && !shouldStop()) {
           const item = queue.shift();
           try {
-            const { messages, raw } = await provider.readChat(item);
+            const { messages, raw, incomplete } = await provider.readChat(item);
             const stem = fileStem(item);
             files.push(
               { name: `${stem}.md`, text: toMarkdown(item, messages, provider.name) },
               { name: `data/${stem}.json`, text: JSON.stringify(raw) }
             );
             saved.push(item);
+            if (incomplete) leftOut.push(item);
           } catch (error) {
             missed.push(item);
             if (["auth", "blocked", "rate"].includes(error.kind)) fatal = error.kind;
@@ -130,7 +142,7 @@
     missed.push(...queue);
 
     files.sort((a, b) => (a.name < b.name ? -1 : 1));
-    return { saved, missed, fatal, stopped: shouldStop(), blob: saved.length ? zip(files) : null };
+    return { saved, missed, leftOut, fatal, stopped: shouldStop(), blob: saved.length ? zip(files) : null };
   }
 
   function download(blob, name) {
@@ -143,5 +155,5 @@
     setTimeout(() => URL.revokeObjectURL(url), 60000);
   }
 
-  Object.assign(Tidy, { backup, download, zip, toMarkdown, fileStem, day });
+  Object.assign(Tidy, { backup, download, zip, toMarkdown, fileStem, backupName, notSaved });
 })();

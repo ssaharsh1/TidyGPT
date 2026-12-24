@@ -148,7 +148,7 @@
     async readChat(item, signal) {
       const raw = await call(`/backend-api/conversation/${encodeURIComponent(item.id)}`, { signal });
       if (!raw?.mapping) throw new TidyError("shape", "Unexpected chat from ChatGPT");
-      return { messages: flatten(raw), raw };
+      return { ...flatten(raw), raw };
     },
   };
 
@@ -161,32 +161,86 @@
 
     const messages = [];
     const visited = new Set();
+    let incomplete = false; // it had images or files, which we don't download
     while (id && nodes[id] && !visited.has(id)) {
       visited.add(id);
-      const message = nodes[id].message;
-      const role = message?.author?.role;
-      if ((role === "user" || role === "assistant") && !message.metadata?.is_visually_hidden_from_conversation) {
-        const text = contentText(message.content);
-        if (text) messages.push({ role, text, at: toMs(message.create_time) });
+      const { message } = nodes[id];
+      const shown = message && visibleText(message);
+      if (shown?.incomplete) incomplete = true;
+      if (shown?.text) {
+        messages.push({ role: message.author.role === "user" ? "user" : "assistant", text: shown.text, at: toMs(message.create_time) });
       }
       id = nodes[id].parent;
     }
-    return messages.reverse();
+    return { messages: messages.reverse(), incomplete };
   }
 
-  function contentText(content) {
-    if (!content) return "";
-    if (Array.isArray(content.parts)) {
-      return content.parts
-        .map((part) => {
-          if (typeof part === "string") return part;
-          if (typeof part?.text === "string") return part.text;
-          return part?.content_type ? `[${part.content_type.replace(/_/g, " ")}]` : "";
-        })
-        .filter(Boolean)
-        .join("\n\n")
-        .trim();
+  /** What the site shows for one message, or null for its behind-the-scenes steps. */
+  function visibleText({ author, recipient, content, metadata }) {
+    if (metadata?.is_visually_hidden_from_conversation) return null;
+    const parts = Array.isArray(content?.parts) ? content.parts : [content?.text];
+
+    // Tools talk to ChatGPT, not to the user, except for the pictures they make.
+    if (author?.role === "tool") {
+      const pictures =
+        parts.filter((part) => /image/.test(part?.content_type)).length +
+        (metadata?.aggregate_result?.messages || []).filter((entry) => entry?.message_type === "image").length;
+      return pictures ? { text: Array(pictures).fill(Tidy.notSaved("Image")).join("\n\n"), incomplete: true } : null;
     }
-    return typeof content.text === "string" ? content.text.trim() : "";
+    if (author?.role !== "user" && author?.role !== "assistant") return null;
+    if (author.role === "assistant" && recipient && recipient !== "all") {
+      return recipient.startsWith("canmore.") ? canvasText(recipient, parts.join("")) : null;
+    }
+
+    const files = [...(metadata?.attachments || [])];
+    const isImage = (file) => /^image\//.test(file?.mime_type);
+    const nameOf = (file) => file?.name;
+    let incomplete = files.length > 0;
+    const texts = parts.map((part) => {
+      if (typeof part === "string") return author.role === "assistant" ? withLinks(part, metadata?.content_references) : part;
+      if (typeof part?.text === "string") return part.text;
+      if (!part?.content_type) return "";
+      incomplete = true;
+      const kind = part.content_type.match(/image|audio|video/)?.[0] || "file";
+      // The picture's name is only in the list of attachments.
+      const at = kind === "image" ? files.findIndex(isImage) : -1;
+      return Tidy.notSaved(kind[0].toUpperCase() + kind.slice(1), at < 0 ? "" : nameOf(files.splice(at, 1)[0]));
+    });
+    texts.push(...files.map((file) => Tidy.notSaved(isImage(file) ? "Image" : "File", nameOf(file))));
+    const text = texts.filter(Boolean).join("\n\n").trim();
+    // Files ChatGPT made are links into a sandbox that's soon gone.
+    return { text, incomplete: incomplete || text.includes("](sandbox:") };
+  }
+
+  // Canvas documents are written through a tool call. The chat holds ChatGPT's
+  // own versions, but not what the user typed into the canvas.
+  function canvasText(recipient, call) {
+    if (!/create|update/.test(recipient)) return null;
+    let text = call;
+    try {
+      const { name, content, updates } = JSON.parse(call);
+      if (typeof content === "string") text = `[Canvas${name ? `: ${name}` : ""}]\n\n${content}`;
+      else if (Array.isArray(updates)) text = `[Canvas edited]\n\n${updates.map((update) => update?.replacement || "").join("\n\n")}`;
+    } catch {} // keep it as it came
+    return { text: text.trim(), incomplete: true };
+  }
+
+  // Sources sit in the text as codes between private-use characters. Each one
+  // comes with the link it stands for; whatever doesn't is only clutter.
+  const CODE = /[ \t]?\ue200(\w*)\ue202?([^\ue200\ue201]*)\ue201/g;
+  function withLinks(text, references) {
+    for (const { matched_text: code, alt } of references || []) {
+      if (typeof code === "string" && code.includes("\ue200") && alt) text = text.split(code).join(alt);
+    }
+    return text
+      .replace(CODE, (found, kind, detail) => {
+        if (kind !== "entity") return "";
+        try {
+          return found.slice(0, found.indexOf("\ue200")) + JSON.parse(detail)[1]; // [type, name, ...]
+        } catch {
+          return "";
+        }
+      })
+      .replace(/[\ue200-\ue206]/g, "");
   }
 })();

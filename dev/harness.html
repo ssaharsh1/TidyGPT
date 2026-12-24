@@ -2,7 +2,9 @@
 <!-- A stand-in for all three sites, for working on the extension without a
      real account. Serve the project folder and open:
        /dev/harness.html?site=chatgpt|claude|gemini
-     Options: lang=de  n=300  dark=1  latency=40  fault=load|rate|act|signedout -->
+     Options: lang=de  n=300  dark=1  latency=40  fault=load|rate|act|signedout
+              images=1  (every third chat has a picture, which backups leave out)
+              notice=new|changed  (the data notice, which is otherwise skipped) -->
 <html lang="en">
 <head>
   <meta charset="utf-8">
@@ -12,6 +14,9 @@
     body { margin: 0; font: 14px system-ui; display: flex; height: 100vh; background: #fff; color: #1a1a1a; }
     body.dark { background: #212121; color: #ececec; }
     nav { width: 260px; padding: 10px; overflow-y: auto; background: rgb(128 128 128 / 0.09); box-sizing: border-box; }
+    aside { position: relative; width: 260px; } aside > div { position: absolute; inset: 0; z-index: 10; background: #f4f4f4; } body.dark aside > div { background: #191919; }
+    aside header { height: 44px; padding: 12px; box-sizing: border-box; } aside nav { height: calc(100% - 44px); }
+    nav .group { display: flex; } nav .group a { flex: 1; min-width: 0; }
     nav a, nav .item { display: flex; justify-content: space-between; align-items: center; padding: 7px 9px; color: inherit; text-decoration: none; border-radius: 8px; }
     nav a span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
     main { flex: 1; display: grid; place-content: center; gap: 12px; }
@@ -35,6 +40,7 @@
       latency: Number(params.get("latency") || 40),
       signedOut: fault === "signedout",
     }));
+    if (params.has("images")) mock.db.chats.forEach((chat, i) => (chat.image = i % 3 === 0));
     const isAct = (url, o) => o.method === "PATCH" || o.method === "DELETE" || /delete_many|GzXR5e/.test(url);
     let limited = 0;
     if (fault === "load") mock.faults.push((url) => (/conversations|MaZiqc/.test(url) ? new Response("{}", { status: 422 }) : undefined));
@@ -70,23 +76,37 @@
             event.preventDefault();
             event.stopPropagation();
             // German labels and no ids: the fallback has to cope without English.
-            const menu = pop('<div role="menuitem">Umbenennen</div><div role="menuitem">Archivieren</div><div role="menuitem">Löschen</div>', "menu");
+            // ChatGPT runs the shortcut key into the label, and a closed menu can
+            // linger, still holding the previous chat's Delete.
+            const key = site === "chatgpt" ? "A" : "";
+            const menu = pop(`<div role="menuitem">Umbenennen</div><div role="menuitem">Archivieren${key}</div><div role="menuitem">Löschen</div>`, "menu");
             const [, archive, remove] = menu.children;
+            const gone = menu.remove.bind(menu);
+            menu.remove = () => { menu.dataset.closed = ""; menu.style.display = "none"; setTimeout(gone, 1500); };
             archive.onclick = () => { menu.remove(); chat.archived = true; setTimeout(drawSidebar, 60); };
             remove.onclick = () => {
               menu.remove();
               const dialog = pop("<button>Abbrechen</button><button>Löschen</button>", site === "claude" ? "alertdialog" : "dialog");
               if (site === "gemini") { const mat = document.createElement("mat-dialog-container"); mat.setAttribute("role", "dialog"); mat.append(...dialog.childNodes); dialog.replaceWith(mat); mat.children[1].onclick = () => done(mat); }
               else dialog.children[1].onclick = () => done(dialog);
-              function done(el) { el.remove(); mock.db.chats.splice(mock.db.chats.indexOf(chat), 1); setTimeout(drawSidebar, 60); }
+              function done(el) { el.remove(); const at = mock.db.chats.indexOf(chat); if (at >= 0) mock.db.chats.splice(at, 1); setTimeout(drawSidebar, 60); }
             };
           };
           button.addEventListener(site === "chatgpt" ? "pointerdown" : "click", openMenu);
-          (site === "chatgpt" ? link : wrap).append(...(site === "chatgpt" ? [button] : [link, button]));
-          if (site === "chatgpt") wrap.append(link);
+          wrap.append(link, button);
+          if (site === "chatgpt") wrap.setAttribute("role", "listitem");
           return wrap;
         })
       );
+    }
+    if (site === "claude") {
+      // Claude draws its sidebar as a layer over an empty frame.
+      const nav = document.querySelector("nav");
+      const frame = document.createElement("aside");
+      frame.innerHTML = '<div data-testid="sidebar"><header>Claude</header></div>';
+      nav.before(frame);
+      frame.firstChild.append(nav);
+      nav.removeAttribute("aria-label");
     }
     drawSidebar();
     // Like ChatGPT, steal typing for the message box. Our screen must resist.
@@ -101,6 +121,7 @@
         set: (values, cb) => { localStorage.setItem(`harness-${name}`, JSON.stringify({ ...read(), ...values })); cb?.(); return Promise.resolve(); },
       };
     };
+    area("local").set({ tidyNotice: params.get("notice") || "seen" });
     (async () => {
       const messages = await (await realFetch("/_locales/en/messages.json")).json();
       const lang = params.get("lang");
@@ -111,7 +132,7 @@
           getMessage: (key, subs = []) => messages[key]?.message.replace(/\$(\d)/g, (_, i) => [subs].flat()[i - 1] ?? "") || "",
         },
         storage: { local: area("local"), sync: area("sync") },
-        runtime: { onMessage: { addListener() {} } },
+        runtime: { id: "harness", onMessage: { addListener() {} } },
       };
       const manifest = await (await realFetch("/manifest.json")).json();
       const entry = manifest.content_scripts.find((c) => c.js.includes(`sites/${site}.js`));

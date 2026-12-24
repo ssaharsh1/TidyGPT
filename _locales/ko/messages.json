@@ -171,7 +171,7 @@
     "message": "먼저 이 컴퓨터에 백업 저장"
   },
   "backupHint": {
-    "message": "모든 메시지를 읽기 쉬운 텍스트로 담은 ZIP 파일입니다. 어디에도 업로드되지 않습니다."
+    "message": "모든 메시지를 읽기 쉬운 텍스트로 담은 ZIP 파일입니다. 이미지와 파일은 포함되지 않습니다. 어디에도 업로드되지 않습니다."
   },
   "backUp_one": {
     "message": "채팅 $1개 백업"
@@ -202,6 +202,15 @@
   },
   "backupMissed_other": {
     "message": "채팅 $1개는 전체를 저장하지 못해 삭제하지 않고 유지합니다."
+  },
+  "keepFiles_one": {
+    "message": "이미지나 파일이 있는 채팅 $1개 유지"
+  },
+  "keepFiles_other": {
+    "message": "이미지나 파일이 있는 채팅 $1개 유지"
+  },
+  "keepFilesHint": {
+    "message": "백업에는 텍스트만 있고 이미지나 파일은 없습니다."
   },
   "backupNone": {
     "message": "백업된 채팅이 없어 아무것도 삭제하지 않았습니다."
@@ -337,5 +346,35 @@
   },
   "pickHelp": {
     "message": "채팅을 클릭하면 선택됩니다. Shift 키를 누른 채 클릭하면 범위를 선택할 수 있습니다. 그런 다음 사이드바에서 ‘$1’을(를) 누르세요."
+  },
+  "noticeTitle": {
+    "message": "TidyGPT가 데이터를 사용하는 방식"
+  },
+  "noticeChanged": {
+    "message": "버전 3에서 달라진 점입니다. 지금까지 TidyGPT는 페이지에 있는 버튼만 사용했습니다."
+  },
+  "noticeReads": {
+    "message": "ChatGPT, Claude, Gemini에서 이 화면을 열면 해당 사이트의 전체 채팅 목록을 제목과 날짜까지 읽습니다."
+  },
+  "noticeSignIn": {
+    "message": "목록을 읽고 확인한 변경을 적용할 때 해당 사이트의 현재 로그인 상태를 사용합니다. 다른 사이트에는 연결하지 않습니다."
+  },
+  "noticeMessages": {
+    "message": "채팅의 메시지는 그 채팅을 백업할 때만 읽습니다. 백업은 이 컴퓨터에 저장됩니다."
+  },
+  "noticeStored": {
+    "message": "TidyGPT 개발자에게는 아무것도 전송되지 않습니다. 이 브라우저에는 설정과 ‘$1’(으)로 표시한 채팅의 ID만 저장됩니다."
+  },
+  "noticeContinue": {
+    "message": "계속"
+  },
+  "privacyPolicy": {
+    "message": "개인정보처리방침"
+  },
+  "staleTitle": {
+    "message": "TidyGPT를 사용하려면 이 페이지를 새로고침하세요"
+  },
+  "staleHelp": {
+    "message": "이 페이지가 열려 있는 동안 TidyGPT가 업데이트되었거나 꺼졌습니다."
   }
 }

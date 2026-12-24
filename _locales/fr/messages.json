@@ -171,7 +171,7 @@
     "message": "Enregistrer d’abord une sauvegarde sur cet ordinateur"
   },
   "backupHint": {
-    "message": "Un ZIP avec tous les messages en texte lisible. Rien n’est envoyé en ligne."
+    "message": "Un ZIP avec tous les messages en texte lisible. Les images et les fichiers ne sont pas inclus. Rien n’est envoyé en ligne."
   },
   "backUp_one": {
     "message": "Sauvegarder $1 chat"
@@ -202,6 +202,15 @@
   },
   "backupMissed_other": {
     "message": "$1 chats n’ont pas pu être sauvegardés en entier. Ils seront donc conservés."
+  },
+  "keepFiles_one": {
+    "message": "Garder $1 chat contenant des images ou des fichiers"
+  },
+  "keepFiles_other": {
+    "message": "Garder $1 chats contenant des images ou des fichiers"
+  },
+  "keepFilesHint": {
+    "message": "La sauvegarde contient le texte, mais pas les images ni les fichiers."
   },
   "backupNone": {
     "message": "Aucun chat n’a pu être sauvegardé. Rien n’a donc été supprimé."
@@ -337,5 +346,35 @@
   },
   "pickHelp": {
     "message": "Cliquez sur un chat pour le sélectionner. Maintenez Maj et cliquez pour sélectionner une série. Choisissez ensuite « $1 » dans la barre latérale."
+  },
+  "noticeTitle": {
+    "message": "Comment TidyGPT utilise vos données"
+  },
+  "noticeChanged": {
+    "message": "C’est nouveau dans la version 3. Jusqu’ici, TidyGPT utilisait seulement les boutons de la page."
+  },
+  "noticeReads": {
+    "message": "Quand vous ouvrez cet écran dans ChatGPT, Claude ou Gemini, il lit toute votre liste de chats sur ce site, avec les titres et les dates."
+  },
+  "noticeSignIn": {
+    "message": "Pour cela et pour les changements que vous confirmez, il utilise votre connexion actuelle à ce site. Il ne contacte aucun autre site."
+  },
+  "noticeMessages": {
+    "message": "Il ne lit les messages d’un chat que si vous le sauvegardez. Les sauvegardes sont enregistrées sur cet ordinateur."
+  },
+  "noticeStored": {
+    "message": "Rien n’est envoyé au développeur de TidyGPT. Ce navigateur conserve seulement vos réglages et les identifiants des chats que vous marquez « $1 »."
+  },
+  "noticeContinue": {
+    "message": "Continuer"
+  },
+  "privacyPolicy": {
+    "message": "Politique de confidentialité"
+  },
+  "staleTitle": {
+    "message": "Actualisez cette page pour utiliser TidyGPT"
+  },
+  "staleHelp": {
+    "message": "TidyGPT a été mis à jour ou désactivé pendant que cette page était ouverte."
   }
 }

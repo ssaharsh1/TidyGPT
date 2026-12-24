@@ -171,7 +171,7 @@
     "message": "Guardar antes una copia en este ordenador"
   },
   "backupHint": {
-    "message": "Un ZIP con todos los mensajes en texto legible. No se sube nada."
+    "message": "Un ZIP con todos los mensajes en texto legible. No incluye imágenes ni archivos. No se sube nada."
   },
   "backUp_one": {
     "message": "Guardar copia de $1 chat"
@@ -202,6 +202,15 @@
   },
   "backupMissed_other": {
     "message": "$1 chats no se pudieron guardar completos, así que se conservarán."
+  },
+  "keepFiles_one": {
+    "message": "Conservar $1 chat con imágenes o archivos"
+  },
+  "keepFiles_other": {
+    "message": "Conservar $1 chats con imágenes o archivos"
+  },
+  "keepFilesHint": {
+    "message": "La copia incluye el texto, pero no las imágenes ni los archivos."
   },
   "backupNone": {
     "message": "No se pudo guardar ningún chat, así que no se ha eliminado nada."
@@ -337,5 +346,35 @@
   },
   "pickHelp": {
     "message": "Haz clic en un chat para seleccionarlo. Mantén pulsada la tecla Mayús y haz clic para seleccionar varios seguidos. Luego elige «$1» en la barra lateral."
+  },
+  "noticeTitle": {
+    "message": "Cómo usa TidyGPT tus datos"
+  },
+  "noticeChanged": {
+    "message": "Esto es nuevo en la versión 3. Hasta ahora, TidyGPT solo usaba los botones de la página."
+  },
+  "noticeReads": {
+    "message": "Cuando abres esta pantalla en ChatGPT, Claude o Gemini, lee toda tu lista de chats de ese sitio, con títulos y fechas."
+  },
+  "noticeSignIn": {
+    "message": "Para ello y para los cambios que confirmes, usa tu sesión actual en ese sitio. No se conecta a ningún otro."
+  },
+  "noticeMessages": {
+    "message": "Solo lee los mensajes de un chat si guardas una copia de él. Las copias se guardan en este ordenador."
+  },
+  "noticeStored": {
+    "message": "No se envía nada al desarrollador de TidyGPT. Este navegador solo guarda tus ajustes y los identificadores de los chats que marques con «$1»."
+  },
+  "noticeContinue": {
+    "message": "Continuar"
+  },
+  "privacyPolicy": {
+    "message": "Política de privacidad"
+  },
+  "staleTitle": {
+    "message": "Actualiza esta página para usar TidyGPT"
+  },
+  "staleHelp": {
+    "message": "TidyGPT se actualizó o se desactivó mientras esta página estaba abierta."
   }
 }

@@ -171,7 +171,7 @@
     "message": "Önce bu bilgisayara bir yedek kaydet"
   },
   "backupHint": {
-    "message": "Tüm mesajları okunabilir metin olarak içeren bir ZIP dosyası. Hiçbir şey internete yüklenmez."
+    "message": "Tüm mesajları okunabilir metin olarak içeren bir ZIP dosyası. Görseller ve dosyalar dahil değildir. Hiçbir şey internete yüklenmez."
   },
   "backUp_one": {
     "message": "$1 sohbeti yedekle"
@@ -202,6 +202,15 @@
   },
   "backupMissed_other": {
     "message": "$1 sohbet eksiksiz kaydedilemediği için korunacak."
+  },
+  "keepFiles_one": {
+    "message": "Görsel veya dosya içeren $1 sohbeti koru"
+  },
+  "keepFiles_other": {
+    "message": "Görsel veya dosya içeren $1 sohbeti koru"
+  },
+  "keepFilesHint": {
+    "message": "Yedekte metin var, ancak görseller veya dosyalar yok."
   },
   "backupNone": {
     "message": "Hiçbir sohbet yedeklenemedi, bu yüzden hiçbir şey silinmedi."
@@ -337,5 +346,35 @@
   },
   "pickHelp": {
     "message": "Seçmek için bir sohbete tıklayın. Bir aralığı seçmek için Shift tuşunu basılı tutup tıklayın. Ardından kenar çubuğunda “$1” seçeneğini kullanın."
+  },
+  "noticeTitle": {
+    "message": "TidyGPT verilerinizi nasıl kullanır"
+  },
+  "noticeChanged": {
+    "message": "Bu, sürüm 3 ile geldi. TidyGPT şimdiye kadar yalnızca sayfadaki düğmeleri kullanıyordu."
+  },
+  "noticeReads": {
+    "message": "Bu ekranı ChatGPT, Claude veya Gemini’de açtığınızda, o sitedeki tüm sohbet listeniz başlıklar ve tarihlerle birlikte okunur."
+  },
+  "noticeSignIn": {
+    "message": "TidyGPT bunun için ve onayladığınız değişiklikler için o sitedeki mevcut oturumunuzu kullanır. Başka hiçbir siteyle iletişim kurmaz."
+  },
+  "noticeMessages": {
+    "message": "Bir sohbetteki mesajlar yalnızca o sohbeti yedeklerseniz okunur. Yedekler bu bilgisayara kaydedilir."
+  },
+  "noticeStored": {
+    "message": "TidyGPT geliştiricisine hiçbir şey gönderilmez. Bu tarayıcı yalnızca ayarlarınızı ve “$1” olarak işaretlediğiniz sohbetlerin kimliklerini saklar."
+  },
+  "noticeContinue": {
+    "message": "Devam"
+  },
+  "privacyPolicy": {
+    "message": "Gizlilik politikası"
+  },
+  "staleTitle": {
+    "message": "TidyGPT’yi kullanmak için bu sayfayı yenileyin"
+  },
+  "staleHelp": {
+    "message": "Bu sayfa açıkken TidyGPT güncellendi veya kapatıldı."
   }
 }

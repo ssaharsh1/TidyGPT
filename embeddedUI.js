@@ -139,6 +139,7 @@ if (window.tidyGPTInitialized) {
       sidebarRoot =
         lib?.closest('aside, nav, [role="navigation"]') ||
         document.querySelector("nav[aria-label]") ||
+        document.querySelector("aside nav") ||
         document.querySelector("aside");
     }
 
@@ -213,8 +214,9 @@ if (window.tidyGPTInitialized) {
     if (sidebarMountObserver) return;
     sidebarMountObserver = new MutationObserver(() => {
       if (!embeddedUIEnabled || !isActivePage()) return;
+      // A floating card doesn't count: it still has to move into the sidebar
+      // when the user opens one.
       if (document.getElementById("tidy-gpt-sidebar-buttons")) return;
-      if (document.getElementById("tidy-gpt-button-container")) return;
       clearTimeout(sidebarMountDebounceTimer);
       sidebarMountDebounceTimer = setTimeout(() => {
         if (!embeddedUIEnabled || !isActivePage()) return;
@@ -236,7 +238,7 @@ if (window.tidyGPTInitialized) {
   }
 
   function ensureTidyGPTSurfaceStyles() {
-    const STYLE_ID = "tidy-gpt-surface-styles-v8";
+    const STYLE_ID = "tidy-gpt-surface-styles-v9";
     if (document.getElementById(STYLE_ID)) return;
     [
       "tidy-gpt-surface-styles",
@@ -245,6 +247,7 @@ if (window.tidyGPTInitialized) {
       "tidy-gpt-surface-styles-v5",
       "tidy-gpt-surface-styles-v6",
       "tidy-gpt-surface-styles-v7",
+      "tidy-gpt-surface-styles-v8",
     ].forEach((id) => document.getElementById(id)?.remove());
     const style = document.createElement("style");
     style.id = STYLE_ID;
@@ -257,6 +260,7 @@ if (window.tidyGPTInitialized) {
       margin: 4px 6px 8px;
       position: relative;
       z-index: 5;
+      container-type: inline-size;
       flex-shrink: 0;
       align-self: flex-start;
       box-sizing: border-box;
@@ -275,14 +279,30 @@ if (window.tidyGPTInitialized) {
       max-width: calc(100% - 16px);
       margin: 6px 8px 10px;
     }
+    /* A collapsed sidebar is only as wide as an icon. */
+    @container (max-width: 90px) {
+      #tidy-gpt-sidebar-buttons #tidy-gpt-trigger-label { display: none; }
+    }
+
+    /* Clear of the top left corner, where every site keeps the button that
+       opens its sidebar, and of the strip a collapsed sidebar leaves. */
     #tidy-gpt-button-container.tidy-gpt-fixed-mount {
       position: fixed !important;
-      top: 12px !important;
-      left: 12px !important;
+      bottom: 16px !important;
+      left: 72px !important;
       z-index: 999999 !important;
       width: 160px;
       font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
       -webkit-font-smoothing: antialiased;
+    }
+    /* On a narrow window the message box fills the bottom edge. */
+    @media (max-width: 900px) {
+      #tidy-gpt-button-container.tidy-gpt-fixed-mount {
+        bottom: auto !important;
+        left: auto !important;
+        top: 64px !important;
+        right: 12px !important;
+      }
     }
 
     #tidy-gpt-sidebar-buttons .tidy-gpt-shell,
@@ -606,6 +626,7 @@ if (window.tidyGPTInitialized) {
     trigger.setAttribute("aria-pressed", selecting ? "true" : "false");
     trigger.setAttribute("aria-expanded", selecting ? "true" : "false");
     label.textContent = selecting ? t("done") : IDLE_LABEL;
+    trigger.setAttribute("aria-label", label.textContent); // the icon can be alone
     iconWrap.innerHTML = selecting ? TIDY_ICON_DONE : TIDY_ICON_SELECT;
   }
 
@@ -755,6 +776,7 @@ if (window.tidyGPTInitialized) {
     trigger.setAttribute("aria-pressed", "false");
     trigger.setAttribute("aria-expanded", "false");
     trigger.setAttribute("data-active", "false");
+    trigger.setAttribute("aria-label", IDLE_LABEL);
 
     const iconWrap = document.createElement("span");
     iconWrap.id = "tidy-gpt-trigger-icon";
@@ -921,6 +943,15 @@ if (window.tidyGPTInitialized) {
     document.body.insertBefore(buttonContainer, document.body.firstChild);
   }
 
+  // Sign-in pages have no sidebar either, but there is nothing to clean up yet.
+  function isSignInPage() {
+    const fields = 'input[type="email"], input[name="email"], [data-testid="login-button"], a[href*="accounts.google.com/ServiceLogin"]';
+    return (
+      !document.querySelector(window.Selectors.CONVERSATION_SELECTOR) &&
+      [...document.querySelectorAll(fields)].some((el) => el.checkVisibility())
+    );
+  }
+
   function addTidyPanel() {
     if (!isActivePage()) return;
 
@@ -950,6 +981,11 @@ if (window.tidyGPTInitialized) {
       }
       mountSidebarPanel(sidebarRoot, anchor);
       restoreSelectionStateIfNeeded();
+      return;
+    }
+
+    if (isSignInPage()) {
+      existingFixedContainer?.remove();
       return;
     }
 
@@ -1135,13 +1171,19 @@ if (window.tidyGPTInitialized) {
       return;
     }
 
-    chrome.storage.sync.get(["tidyGPTEnabled"], (result) => {
-      embeddedUIEnabled = result.tidyGPTEnabled !== false;
+    const mount = () => {
       if (!embeddedUIEnabled) return;
-
       startSidebarMountObserver();
       scheduleMountAttempts([400, 900, 1800, 3000, 5000]);
-    });
+    };
+    // After an update this copy can't read settings, but its card should stay:
+    // clicking it is how people find out that they need to refresh.
+    if (!window.Tidy.isConnected()) mount();
+    else
+      chrome.storage.sync.get(["tidyGPTEnabled"], (result) => {
+        embeddedUIEnabled = result.tidyGPTEnabled !== false;
+        mount();
+      });
 
     // Clear caches periodically to prevent memory leaks. This function runs
     // again on every in-app navigation, so guard against stacking timers.
@@ -1156,6 +1198,7 @@ if (window.tidyGPTInitialized) {
   // Shown exactly once, ever — the full instructions live in the extension
   // popup, so this only exists to orient someone on their very first run.
   function maybeShowFirstRunHint() {
+    if (!window.Tidy.isConnected()) return;
     chrome.storage.sync.get(["tidyHelpSeen"], (result) => {
       if (result.tidyHelpSeen) return;
       chrome.storage.sync.set({ tidyHelpSeen: true });

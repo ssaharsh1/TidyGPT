@@ -171,7 +171,7 @@
     "message": "Zuerst eine Sicherung auf diesem Computer speichern"
   },
   "backupHint": {
-    "message": "Eine ZIP-Datei mit allen Nachrichten als lesbarem Text. Nichts wird hochgeladen."
+    "message": "Eine ZIP-Datei mit allen Nachrichten als lesbarem Text. Bilder und Dateien sind nicht enthalten. Nichts wird hochgeladen."
   },
   "backUp_one": {
     "message": "$1 Chat sichern"
@@ -202,6 +202,15 @@
   },
   "backupMissed_other": {
     "message": "$1 Chats konnten nicht vollständig gesichert werden und bleiben deshalb erhalten."
+  },
+  "keepFiles_one": {
+    "message": "$1 Chat mit Bildern oder Dateien behalten"
+  },
+  "keepFiles_other": {
+    "message": "$1 Chats mit Bildern oder Dateien behalten"
+  },
+  "keepFilesHint": {
+    "message": "Die Sicherung enthält den Text, aber nicht die Bilder oder Dateien."
   },
   "backupNone": {
     "message": "Es konnte kein Chat gesichert werden, deshalb wurde nichts gelöscht."
@@ -337,5 +346,35 @@
   },
   "pickHelp": {
     "message": "Klicke auf einen Chat, um ihn auszuwählen. Halte die Umschalttaste gedrückt und klicke, um einen Bereich auszuwählen. Wähle dann „$1“ in der Seitenleiste."
+  },
+  "noticeTitle": {
+    "message": "So nutzt TidyGPT deine Daten"
+  },
+  "noticeChanged": {
+    "message": "Das ist neu in Version 3. Bisher hat TidyGPT nur die Schaltflächen auf der Seite benutzt."
+  },
+  "noticeReads": {
+    "message": "Wenn du diese Ansicht in ChatGPT, Claude oder Gemini öffnest, liest sie deine gesamte Chatliste auf dieser Website, mit Titeln und Datumsangaben."
+  },
+  "noticeSignIn": {
+    "message": "Dafür und für die Änderungen, die du bestätigst, nutzt TidyGPT deine aktuelle Anmeldung auf dieser Website. Andere Websites werden nicht kontaktiert."
+  },
+  "noticeMessages": {
+    "message": "Die Nachrichten in einem Chat werden nur gelesen, wenn du den Chat sicherst. Sicherungen werden auf diesem Computer gespeichert."
+  },
+  "noticeStored": {
+    "message": "Nichts wird an den Entwickler von TidyGPT gesendet. Dieser Browser speichert nur deine Einstellungen und die IDs der Chats, die du mit „$1“ markierst."
+  },
+  "noticeContinue": {
+    "message": "Weiter"
+  },
+  "privacyPolicy": {
+    "message": "Datenschutzerklärung"
+  },
+  "staleTitle": {
+    "message": "Lade diese Seite neu, um TidyGPT zu nutzen"
+  },
+  "staleHelp": {
+    "message": "TidyGPT wurde aktualisiert oder deaktiviert, während diese Seite geöffnet war."
   }
 }

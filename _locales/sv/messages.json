@@ -171,7 +171,7 @@
     "message": "Spara en säkerhetskopia på den här datorn först"
   },
   "backupHint": {
-    "message": "En ZIP-fil med alla meddelanden som läsbar text. Inget laddas upp."
+    "message": "En ZIP-fil med alla meddelanden som läsbar text. Bilder och filer ingår inte. Inget laddas upp."
   },
   "backUp_one": {
     "message": "Säkerhetskopiera $1 chatt"
@@ -202,6 +202,15 @@
   },
   "backupMissed_other": {
     "message": "$1 chattar kunde inte sparas i sin helhet och behålls därför."
+  },
+  "keepFiles_one": {
+    "message": "Behåll $1 chatt med bilder eller filer"
+  },
+  "keepFiles_other": {
+    "message": "Behåll $1 chattar med bilder eller filer"
+  },
+  "keepFilesHint": {
+    "message": "Säkerhetskopian innehåller texten, men inte bilderna eller filerna."
   },
   "backupNone": {
     "message": "Inga chattar kunde säkerhetskopieras, så inget raderades."
@@ -337,5 +346,35 @@
   },
   "pickHelp": {
     "message": "Klicka på en chatt för att markera den. Håll ned Skift och klicka för att markera flera i rad. Välj sedan ”$1” i sidofältet."
+  },
+  "noticeTitle": {
+    "message": "Så använder TidyGPT dina data"
+  },
+  "noticeChanged": {
+    "message": "Det här är nytt i version 3. Hittills har TidyGPT bara använt knapparna på sidan."
+  },
+  "noticeReads": {
+    "message": "När du öppnar den här vyn i ChatGPT, Claude eller Gemini läser den hela din chattlista på den webbplatsen, med rubriker och datum."
+  },
+  "noticeSignIn": {
+    "message": "För det, och för ändringar du bekräftar, används din nuvarande inloggning på webbplatsen. Ingen annan webbplats kontaktas."
+  },
+  "noticeMessages": {
+    "message": "Meddelandena i en chatt läses bara om du säkerhetskopierar chatten. Säkerhetskopior sparas på den här datorn."
+  },
+  "noticeStored": {
+    "message": "Inget skickas till TidyGPT:s utvecklare. Den här webbläsaren sparar bara dina inställningar och ID för chattar som du markerar med ”$1”."
+  },
+  "noticeContinue": {
+    "message": "Fortsätt"
+  },
+  "privacyPolicy": {
+    "message": "Integritetspolicy"
+  },
+  "staleTitle": {
+    "message": "Uppdatera sidan för att använda TidyGPT"
+  },
+  "staleHelp": {
+    "message": "TidyGPT uppdaterades eller stängdes av medan den här sidan var öppen."
   }
 }

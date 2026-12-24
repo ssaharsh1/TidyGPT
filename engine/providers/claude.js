@@ -103,14 +103,12 @@
         { gate, signal }
       );
       if (!Array.isArray(raw?.chat_messages)) throw new TidyError("shape", "Unexpected chat from Claude");
-      const messages = visibleThread(raw)
-        .map((message) => ({
-          role: message.sender === "human" ? "user" : "assistant",
-          text: messageText(message),
-          at: toMs(message.created_at),
-        }))
-        .filter((message) => message.text);
-      return { messages, raw };
+      const thread = visibleThread(raw).map((message) => ({
+        role: message.sender === "human" ? "user" : "assistant",
+        at: toMs(message.created_at),
+        ...visibleText(message),
+      }));
+      return { messages: thread.filter((message) => message.text), raw, incomplete: thread.some((message) => message.incomplete) };
     },
   };
 
@@ -127,19 +125,46 @@
     return thread.length ? thread.reverse() : raw.chat_messages;
   }
 
-  function messageText(message) {
+  /** Puts each source's link after the words it supports, where Claude shows it. */
+  function withSources({ text, citations }) {
+    const links = new Map(); // place in the text => links there
+    for (const { url, title, end_index: end } of citations || []) {
+      if (!/^https?:/.test(url) || !Number.isInteger(end)) continue;
+      let at = Math.min(end, text.length);
+      while (/[\p{L}\p{N}]/u.test(text[at] || "")) at++; // never split a word
+      const name = (title || new URL(url).hostname).replace(/[[\]\s]+/g, " ").trim();
+      links.set(at, (links.get(at) || new Set()).add(`[${name}](${url.replace(/\(/g, "%28").replace(/\)/g, "%29")})`));
+    }
+    for (const at of [...links.keys()].sort((a, b) => b - a)) {
+      text = `${text.slice(0, at)} (${[...links.get(at)].join(", ")})${text.slice(at)}`;
+    }
+    return text;
+  }
+
+  function visibleText(message) {
     const parts = [];
-    if (Array.isArray(message.content)) {
-      for (const block of message.content) {
-        if (block?.type === "text" && block.text) parts.push(block.text);
-      }
+    let incomplete = false; // it had images or files, which we don't download
+    const leaveOut = (kind, name) => {
+      incomplete = true;
+      parts.push(Tidy.notSaved(kind, name));
+    };
+
+    for (const block of Array.isArray(message.content) ? message.content : []) {
+      if (block?.type === "text" && block.text) parts.push(withSources(block));
+      if (block?.type !== "tool_use") continue;
+      const { title, content, filepaths } = block.input || {};
+      if (block.name === "artifacts" && typeof content === "string") parts.push(`[Artifact${title ? `: ${title}` : ""}]`, content);
+      if (block.name === "present_files") for (const file of [filepaths].flat()) leaveOut("File", String(file || "").split("/").pop());
     }
     if (!parts.length && message.text) parts.push(message.text);
+
+    // Claude keeps the text of a document, and for pasted text that's all of it.
     for (const file of message.attachments || []) {
-      parts.push(`[Attachment: ${file.file_name || "file"}]`);
-      if (file.extracted_content) parts.push(file.extracted_content);
+      if (!file.extracted_content || (file.file_name && !/txt|text|csv|json|markdown|md/.test(file.file_type))) leaveOut("File", file.file_name);
+      if (file.extracted_content) parts.push(file.file_name ? `[Text of ${file.file_name}]` : "[Pasted text]", file.extracted_content);
     }
-    for (const file of message.files || []) parts.push(`[File: ${file.file_name || "file"}]`);
-    return parts.join("\n\n").trim();
+    const files = new Map([...(message.files || []), ...(message.files_v2 || [])].map((file) => [file.file_uuid || file, file]));
+    for (const file of files.values()) leaveOut(file.file_kind === "image" ? "Image" : "File", file.file_name);
+    return { text: parts.join("\n\n").trim(), incomplete };
   }
 })();

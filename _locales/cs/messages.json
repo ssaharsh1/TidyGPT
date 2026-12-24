@@ -171,7 +171,7 @@
     "message": "Nejdřív uložit zálohu do tohoto počítače"
   },
   "backupHint": {
-    "message": "ZIP se všemi zprávami jako čitelným textem. Nic se nikam neodesílá."
+    "message": "ZIP se všemi zprávami jako čitelným textem. Obrázky a soubory v něm nejsou. Nic se nikam neodesílá."
   },
   "backUp_one": {
     "message": "Zálohovat ($1)"
@@ -202,6 +202,15 @@
   },
   "backupMissed_other": {
     "message": "Počet chatů, které se nepodařilo uložit celé: $1. Zůstanou zachovány."
+  },
+  "keepFiles_one": {
+    "message": "Ponechat $1 chat s obrázky nebo soubory"
+  },
+  "keepFiles_other": {
+    "message": "Ponechat chaty s obrázky nebo soubory ($1)"
+  },
+  "keepFilesHint": {
+    "message": "Záloha obsahuje text, ale ne obrázky ani soubory."
   },
   "backupNone": {
     "message": "Nepodařilo se zálohovat žádný chat, takže se nic nesmazalo."
@@ -337,5 +346,35 @@
   },
   "pickHelp": {
     "message": "Kliknutím chat vyberete. Podržením klávesy Shift a kliknutím vyberete celý rozsah. Potom v postranním panelu zvolte „$1“."
+  },
+  "noticeTitle": {
+    "message": "Jak TidyGPT používá vaše data"
+  },
+  "noticeChanged": {
+    "message": "Tohle je novinka ve verzi 3. Dosud TidyGPT používal jen tlačítka na stránce."
+  },
+  "noticeReads": {
+    "message": "Když tuto obrazovku otevřete v ChatGPT, Claude nebo Gemini, načte celý váš seznam chatů na daném webu včetně názvů a časových údajů."
+  },
+  "noticeSignIn": {
+    "message": "Používá k tomu i ke změnám, které potvrdíte, vaše současné přihlášení na daném webu. S žádným jiným webem nekomunikuje."
+  },
+  "noticeMessages": {
+    "message": "Zprávy v chatu čte jen tehdy, když si chat zálohujete. Zálohy se ukládají do tohoto počítače."
+  },
+  "noticeStored": {
+    "message": "Vývojáři TidyGPT se nic neodesílá. Tento prohlížeč uchovává jen vaše nastavení a ID chatů, které označíte „$1“."
+  },
+  "noticeContinue": {
+    "message": "Pokračovat"
+  },
+  "privacyPolicy": {
+    "message": "Zásady ochrany soukromí"
+  },
+  "staleTitle": {
+    "message": "Chcete-li používat TidyGPT, obnovte tuto stránku"
+  },
+  "staleHelp": {
+    "message": "TidyGPT se aktualizoval nebo byl vypnut, když byla tato stránka otevřená."
   }
 }

@@ -4,8 +4,8 @@
 set -e
 cd "$(dirname "$0")/.."
 version=$(node -p 'require("./manifest.json").version')
-out="dist/tidygpt-$version.zip"
-mkdir -p dist
+out="${1:-dist/tidygpt-$version.zip}" # the tests pass their own path
+mkdir -p "$(dirname "$out")"
 rm -f "$out"
 node -e '
   const m = require("./manifest.json");

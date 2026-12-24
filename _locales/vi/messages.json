@@ -6,7 +6,7 @@
     "message": "Xóa & lưu trữ chat hàng loạt — ChatGPT, Claude, Gemini"
   },
   "extDescription": {
-    "message": "Dọn dẹp ChatGPT, Claude và Gemini: lọc theo ngày hoặc từ khóa, sao lưu, rồi xóa hay lưu trữ hàng loạt. Không cần đăng nhập."
+    "message": "Dọn dẹp ChatGPT, Claude và Gemini: lọc theo ngày hoặc từ khóa, sao lưu, rồi xóa hay lưu trữ hàng loạt. Không cần đăng ký."
   },
   "cleanUp": {
     "message": "Dọn dẹp"
@@ -171,7 +171,7 @@
     "message": "Lưu bản sao vào máy tính này trước"
   },
   "backupHint": {
-    "message": "Tệp ZIP chứa mọi tin nhắn dưới dạng văn bản dễ đọc. Không có gì được tải lên mạng."
+    "message": "Tệp ZIP chứa mọi tin nhắn dưới dạng văn bản dễ đọc. Không bao gồm hình ảnh và tệp. Không có gì được tải lên mạng."
   },
   "backUp_one": {
     "message": "Sao lưu $1 đoạn chat"
@@ -202,6 +202,15 @@
   },
   "backupMissed_other": {
     "message": "$1 đoạn chat không lưu được đầy đủ nên sẽ được giữ lại."
+  },
+  "keepFiles_one": {
+    "message": "Giữ lại $1 đoạn chat có hình ảnh hoặc tệp"
+  },
+  "keepFiles_other": {
+    "message": "Giữ lại $1 đoạn chat có hình ảnh hoặc tệp"
+  },
+  "keepFilesHint": {
+    "message": "Bản sao có văn bản, nhưng không có hình ảnh hoặc tệp."
   },
   "backupNone": {
     "message": "Không sao lưu được đoạn chat nào nên chưa xóa gì cả."
@@ -337,5 +346,35 @@
   },
   "pickHelp": {
     "message": "Nhấp vào một đoạn chat để chọn. Giữ Shift và nhấp để chọn cả dãy. Sau đó chọn “$1” ở thanh bên."
+  },
+  "noticeTitle": {
+    "message": "TidyGPT sử dụng dữ liệu của bạn như thế nào"
+  },
+  "noticeChanged": {
+    "message": "Đây là điểm mới trong phiên bản 3. Trước đây, TidyGPT chỉ dùng các nút có sẵn trên trang."
+  },
+  "noticeReads": {
+    "message": "Khi bạn mở màn hình này trong ChatGPT, Claude hoặc Gemini, toàn bộ danh sách đoạn chat của bạn trên trang đó sẽ được đọc, gồm cả tiêu đề và ngày tháng."
+  },
+  "noticeSignIn": {
+    "message": "Để làm việc này và thực hiện các thay đổi bạn xác nhận, TidyGPT dùng phiên đăng nhập hiện tại của bạn trên trang đó. Tiện ích không kết nối với trang nào khác."
+  },
+  "noticeMessages": {
+    "message": "Tin nhắn trong một đoạn chat chỉ được đọc khi bạn sao lưu đoạn chat đó. Bản sao được lưu vào máy tính này."
+  },
+  "noticeStored": {
+    "message": "Không có gì được gửi cho nhà phát triển TidyGPT. Trình duyệt này chỉ lưu cài đặt của bạn và ID của các đoạn chat bạn đánh dấu “$1”."
+  },
+  "noticeContinue": {
+    "message": "Tiếp tục"
+  },
+  "privacyPolicy": {
+    "message": "Chính sách quyền riêng tư"
+  },
+  "staleTitle": {
+    "message": "Hãy tải lại trang này để dùng TidyGPT"
+  },
+  "staleHelp": {
+    "message": "TidyGPT đã được cập nhật hoặc bị tắt trong lúc trang này đang mở."
   }
 }

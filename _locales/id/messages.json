@@ -171,7 +171,7 @@
     "message": "Simpan cadangan ke komputer ini dulu"
   },
   "backupHint": {
-    "message": "File ZIP berisi semua pesan dalam teks yang mudah dibaca. Tidak ada yang diunggah."
+    "message": "File ZIP berisi semua pesan dalam teks yang mudah dibaca. Gambar dan file tidak disertakan. Tidak ada yang diunggah."
   },
   "backUp_one": {
     "message": "Cadangkan $1 chat"
@@ -202,6 +202,15 @@
   },
   "backupMissed_other": {
     "message": "$1 chat tidak bisa disimpan secara utuh, jadi tidak akan dihapus."
+  },
+  "keepFiles_one": {
+    "message": "Simpan $1 chat yang berisi gambar atau file"
+  },
+  "keepFiles_other": {
+    "message": "Simpan $1 chat yang berisi gambar atau file"
+  },
+  "keepFilesHint": {
+    "message": "Cadangan berisi teksnya, tetapi tidak berisi gambar atau file."
   },
   "backupNone": {
     "message": "Tidak ada chat yang bisa dicadangkan, jadi tidak ada yang dihapus."
@@ -337,5 +346,35 @@
   },
   "pickHelp": {
     "message": "Klik chat untuk memilihnya. Tahan Shift lalu klik untuk memilih beberapa sekaligus. Kemudian pilih “$1” di sidebar."
+  },
+  "noticeTitle": {
+    "message": "Cara TidyGPT menggunakan data Anda"
+  },
+  "noticeChanged": {
+    "message": "Ini baru di versi 3. Sebelumnya, TidyGPT hanya memakai tombol yang ada di halaman."
+  },
+  "noticeReads": {
+    "message": "Saat Anda membuka layar ini di ChatGPT, Claude, atau Gemini, seluruh daftar chat Anda di situs itu dibaca, termasuk judul dan tanggalnya."
+  },
+  "noticeSignIn": {
+    "message": "Untuk itu dan untuk perubahan yang Anda konfirmasi, TidyGPT memakai sesi masuk Anda saat ini di situs tersebut. Tidak ada situs lain yang dihubungi."
+  },
+  "noticeMessages": {
+    "message": "Pesan dalam chat hanya dibaca jika Anda mencadangkan chat itu. Cadangan disimpan di komputer ini."
+  },
+  "noticeStored": {
+    "message": "Tidak ada yang dikirim ke pengembang TidyGPT. Browser ini hanya menyimpan setelan Anda dan ID chat yang Anda tandai “$1”."
+  },
+  "noticeContinue": {
+    "message": "Lanjutkan"
+  },
+  "privacyPolicy": {
+    "message": "Kebijakan privasi"
+  },
+  "staleTitle": {
+    "message": "Muat ulang halaman ini untuk memakai TidyGPT"
+  },
+  "staleHelp": {
+    "message": "TidyGPT diperbarui atau dinonaktifkan saat halaman ini terbuka."
   }
 }

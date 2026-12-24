@@ -171,7 +171,7 @@
     "message": "Eerst een back-up op deze computer opslaan"
   },
   "backupHint": {
-    "message": "Een ZIP met alle berichten als leesbare tekst. Er wordt niets geüpload."
+    "message": "Een ZIP met alle berichten als leesbare tekst. Afbeeldingen en bestanden zitten er niet bij. Er wordt niets geüpload."
   },
   "backUp_one": {
     "message": "Back-up maken van $1 chat"
@@ -202,6 +202,15 @@
   },
   "backupMissed_other": {
     "message": "$1 chats konden niet volledig worden opgeslagen en blijven daarom bewaard."
+  },
+  "keepFiles_one": {
+    "message": "$1 chat met afbeeldingen of bestanden bewaren"
+  },
+  "keepFiles_other": {
+    "message": "$1 chats met afbeeldingen of bestanden bewaren"
+  },
+  "keepFilesHint": {
+    "message": "De back-up bevat de tekst, maar niet de afbeeldingen of bestanden."
   },
   "backupNone": {
     "message": "Er kon geen enkele chat worden opgeslagen, dus er is niets verwijderd."
@@ -337,5 +346,35 @@
   },
   "pickHelp": {
     "message": "Klik op een chat om die te selecteren. Houd Shift ingedrukt en klik om een reeks te selecteren. Kies daarna ‘$1’ in de zijbalk."
+  },
+  "noticeTitle": {
+    "message": "Hoe TidyGPT je gegevens gebruikt"
+  },
+  "noticeChanged": {
+    "message": "Dit is nieuw in versie 3. Tot nu toe gebruikte TidyGPT alleen de knoppen op de pagina."
+  },
+  "noticeReads": {
+    "message": "Als je dit scherm opent in ChatGPT, Claude of Gemini, leest het je hele chatlijst op die site, inclusief titels en datums."
+  },
+  "noticeSignIn": {
+    "message": "Daarvoor en voor de wijzigingen die je bevestigt, gebruikt TidyGPT je huidige aanmelding bij die site. Er wordt met geen enkele andere site verbinding gemaakt."
+  },
+  "noticeMessages": {
+    "message": "De berichten in een chat worden alleen gelezen als je een back-up van die chat maakt. Back-ups worden op deze computer opgeslagen."
+  },
+  "noticeStored": {
+    "message": "Er wordt niets naar de ontwikkelaar van TidyGPT gestuurd. Deze browser bewaart alleen je instellingen en de ID’s van chats die je markeert met ‘$1’."
+  },
+  "noticeContinue": {
+    "message": "Doorgaan"
+  },
+  "privacyPolicy": {
+    "message": "Privacybeleid"
+  },
+  "staleTitle": {
+    "message": "Vernieuw deze pagina om TidyGPT te gebruiken"
+  },
+  "staleHelp": {
+    "message": "TidyGPT is bijgewerkt of uitgeschakeld terwijl deze pagina open was."
   }
 }

@@ -162,12 +162,14 @@ footer .count b { font-weight: 600; color: var(--ink); }
 .btn:disabled { opacity: 0.4; cursor: default; pointer-events: none; }
 
 /* --- One-thing-at-a-time views: loading, confirm, progress, result -------- */
-.stage { flex: 1; min-height: 0; display: flex; flex-direction: column; justify-content: center; gap: 10px; padding: 24px clamp(24px, 12%, 96px) 40px; }
+.stage { flex: 1; min-height: 0; overflow-y: auto; display: flex; flex-direction: column; justify-content: safe center; gap: 10px; padding: 24px clamp(24px, 12%, 96px) 40px; }
 .stage.top { justify-content: flex-start; padding-top: 12px; padding-bottom: 24px; }
 .stage h2 { font-size: 24px; font-weight: 650; letter-spacing: -0.022em; line-height: 1.2; font-variant-numeric: tabular-nums; }
 .stage p { color: var(--mid); max-width: 52ch; }
 .stage p.cut { color: var(--cut); font-weight: 550; }
 .stage p.keep { color: var(--keep); }
+.facts { margin: 8px 0 0; padding: 0; border-bottom: 1px solid var(--line); list-style: none; }
+.facts li { padding: 11px 0; border-top: 1px solid var(--line); text-wrap: pretty; }
 .names { flex: 1; min-height: 80px; overflow-y: auto; margin: 8px 0; padding: 6px 0; border-block: 1px solid var(--line); list-style: none; }
 .names li { display: flex; justify-content: space-between; gap: 16px; padding: 5px 0; }
 .names li span:first-child { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
@@ -179,11 +181,13 @@ footer .count b { font-weight: 600; color: var(--ink); }
 .track i { display: block; height: 100%; width: 0; border-radius: 3px; background: var(--ink); transition: width 0.2s ease-out; }
 .track.cut i { background: var(--cut-fill); }
 .track.busy i { width: 30%; animation: slide 1.3s ease-in-out infinite alternate; }
-.actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+.actions { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-top: 12px; }
+.actions .link { margin-inline-start: 8px; }
 @keyframes slide { to { margin-inline-start: 70%; } }
 
 @media (max-width: 560px) {
   dialog { width: 100vw; height: 100dvh; border-radius: 0; border: 0; }
+  .actions .link { margin-inline-start: 0; }
   .row a { opacity: 1; }
   .row time { display: none; }
 }

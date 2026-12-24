@@ -66,7 +66,7 @@ describe("translations", () => {
   test("buttons that do different things never share a label", () => {
     for (const name of locales) {
       const text = catalog[name];
-      for (const group of [["delete", "archive", "unarchive", "keep", "cancel"], ["undo", "cancel", "back"], ["deleting", "archiving", "unarchiving"], ["on", "off"]]) {
+      for (const group of [["delete", "archive", "unarchive", "keep", "cancel"], ["undo", "cancel", "back"], ["noticeContinue", "cancel"], ["deleting", "archiving", "unarchiving"], ["on", "off"]]) {
         assert.equal(new Set(group.map((key) => text[key])).size, group.length, `${name}: ${group.map((key) => text[key])}`);
       }
     }
@@ -78,6 +78,22 @@ describe("translations", () => {
     const counted = [...code.matchAll(/\btn\(\s*["'](\w+)["']/g)].flatMap((m) => [`${m[1]}_one`, `${m[1]}_other`]);
     assert.ok(asked.length > 40 && counted.length > 10);
     assert.deepEqual([...asked, ...counted].filter((key) => !(key in en)), []);
+  });
+
+  test("every text is read up front, so an update can't take it away", () => {
+    const keys = read("ui/i18n.js").match(/const KEYS = `([^`]+)`/)[1].trim().split(/\s+/);
+    assert.deepEqual(keys, Object.keys(en));
+    let connected = true;
+    const getMessage = (key, subs = []) => {
+      if (!connected) throw new Error("Extension context invalidated.");
+      return (en[key] ?? "").replace(/\$(\d)/g, (_, i) => [].concat(subs)[i - 1] ?? "");
+    };
+    const context = vm.createContext({ Intl, chrome: { i18n: { getMessage } } });
+    vm.runInContext(read("ui/i18n.js"), context);
+    connected = false;
+    assert.equal(context.Tidy.text.tn("doneDelete", 1234), "1,234 chats deleted");
+    assert.equal(context.Tidy.text.t("refresh", "Claude"), "Refresh Claude");
+    assert.equal(context.Tidy.isConnected(), false);
   });
 
   test("counts and dates follow the language", () => {

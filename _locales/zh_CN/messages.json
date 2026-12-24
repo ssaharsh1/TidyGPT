@@ -171,7 +171,7 @@
     "message": "先在这台电脑上保存备份"
   },
   "backupHint": {
-    "message": "一个 ZIP 文件，以可读文本保存所有消息。不会上传任何内容。"
+    "message": "一个 ZIP 文件，以可读文本保存所有消息。不包括图片和文件。不会上传任何内容。"
   },
   "backUp_one": {
     "message": "备份 $1 个聊天"
@@ -202,6 +202,15 @@
   },
   "backupMissed_other": {
     "message": "有 $1 个聊天未能完整保存，因此会保留。"
+  },
+  "keepFiles_one": {
+    "message": "保留 $1 个包含图片或文件的聊天"
+  },
+  "keepFiles_other": {
+    "message": "保留 $1 个包含图片或文件的聊天"
+  },
+  "keepFilesHint": {
+    "message": "备份中有文字，但没有图片或文件。"
   },
   "backupNone": {
     "message": "没有聊天备份成功，因此未删除任何内容。"
@@ -337,5 +346,35 @@
   },
   "pickHelp": {
     "message": "点击聊天即可选中。按住 Shift 再点击可选择一个范围。然后在侧边栏中点击“$1”。"
+  },
+  "noticeTitle": {
+    "message": "TidyGPT 如何使用你的数据"
+  },
+  "noticeChanged": {
+    "message": "这是版本 3 的新变化。此前，TidyGPT 只使用页面上的按钮。"
+  },
+  "noticeReads": {
+    "message": "当你在 ChatGPT、Claude 或 Gemini 中打开此界面时，它会读取你在该网站的全部聊天列表，包括标题和日期。"
+  },
+  "noticeSignIn": {
+    "message": "读取列表和执行你确认的更改时，它会使用你在该网站的当前登录状态。它不会连接任何其他网站。"
+  },
+  "noticeMessages": {
+    "message": "只有在你备份某个聊天时，它才会读取其中的消息。备份保存在这台电脑上。"
+  },
+  "noticeStored": {
+    "message": "不会向 TidyGPT 的开发者发送任何内容。此浏览器只保存你的设置，以及你标记为“$1”的聊天 ID。"
+  },
+  "noticeContinue": {
+    "message": "继续"
+  },
+  "privacyPolicy": {
+    "message": "隐私政策"
+  },
+  "staleTitle": {
+    "message": "请刷新此页面以使用 TidyGPT"
+  },
+  "staleHelp": {
+    "message": "此页面打开期间，TidyGPT 已更新或被关闭。"
   }
 }

@@ -42,8 +42,8 @@
   // --- What we remember between visits ------------------------------------
   const store = {
     async load(site) {
-      const { tidyKept = {}, tidyPrefs = {} } = await chrome.storage.local.get(["tidyKept", "tidyPrefs"]);
-      return { kept: new Set(tidyKept[site] || []), prefs: { keepSpecial: true, backupFirst: false, ...tidyPrefs } };
+      const { tidyKept = {}, tidyPrefs = {}, tidyNotice } = await chrome.storage.local.get(["tidyKept", "tidyPrefs", "tidyNotice"]);
+      return { kept: new Set(tidyKept[site] || []), prefs: { keepSpecial: true, backupFirst: false, ...tidyPrefs }, notice: tidyNotice };
     },
     // Read, change, write, so two open tabs don't erase each other's picks.
     async setKept(site, id, on) {
@@ -53,13 +53,16 @@
       else ids.delete(id);
       await chrome.storage.local.set({ tidyKept: { ...tidyKept, [site]: [...ids] } });
     },
-    savePrefs: (prefs) => chrome.storage.local.set({ tidyPrefs: prefs }),
+    savePrefs: (prefs) => Tidy.isConnected() && chrome.storage.local.set({ tidyPrefs: prefs }),
+    noticeSeen: () => chrome.storage.local.set({ tidyNotice: "seen" }),
   };
 
   const DONE_KEY = { delete: "doneDelete", archive: "doneArchive", unarchive: "doneUnarchive" };
   const CONFIRM_KEY = { delete: "confirmDelete", archive: "confirmArchive", unarchive: "confirmUnarchive" };
   const WARN_KEY = { delete: "warnDelete", archive: "warnArchive", unarchive: "warnUnarchive" };
   const DOING_KEY = { delete: "deleting", archive: "archiving", unarchive: "unarchiving" };
+
+  const PRIVACY_URL = "https://github.com/ssaharsh1/TidyGPT/blob/main/PRIVACY.md";
 
   let open = null; // the one screen that can exist at a time
 
@@ -105,10 +108,60 @@
     async start() {
       document.documentElement.append(this.host);
       this.dialog.showModal();
-      const { kept, prefs } = await store.load(this.provider.id);
+      if (!Tidy.isConnected()) return this.showDisconnected();
+      const { kept, prefs, notice } = await store.load(this.provider.id);
       this.kept = kept;
       this.prefs = prefs;
-      this.load();
+      if (notice === "seen") this.load();
+      else this.showNotice(notice === "changed");
+    }
+
+    /** Chrome updated TidyGPT or turned it off, and only a refresh brings it back. */
+    showDisconnected() {
+      this.stage([
+        h("h2", { tabindex: "-1", "data-focus": true }, t("staleTitle")),
+        h("p", {}, t("staleHelp")),
+        h(
+          "div",
+          { class: "actions" },
+          h("button", { type: "button", class: "btn solid", onclick: () => location.reload() }, t("refresh", this.provider.name)),
+          h("button", { type: "button", class: "btn", onclick: () => this.close() }, t("cancel"))
+        ),
+      ]);
+    }
+
+    /** Says what we do with their data. Nothing is read until they continue. */
+    showNotice(changed) {
+      this.stage(
+        [
+          h("h2", { tabindex: "-1", "data-focus": true }, t("noticeTitle")),
+          changed ? h("p", {}, t("noticeChanged")) : null,
+          h(
+            "ul",
+            { class: "facts" },
+            [t("noticeReads"), t("noticeSignIn"), t("noticeMessages"), t("noticeStored", t("keep"))].map((fact) => h("li", {}, fact))
+          ),
+          h(
+            "div",
+            { class: "actions" },
+            h(
+              "button",
+              {
+                type: "button",
+                class: "btn solid",
+                onclick: () => {
+                  if (!Tidy.isConnected()) return this.showDisconnected();
+                  store.noticeSeen();
+                  this.load();
+                },
+              },
+              t("noticeContinue")
+            ),
+            h("button", { type: "button", class: "btn", onclick: () => this.close() }, t("cancel")),
+            h("a", { class: "link", href: PRIVACY_URL, target: "_blank", rel: "noopener" }, t("privacyPolicy"))
+          ),
+        ]
+      );
     }
 
     close() {
@@ -584,6 +637,8 @@
       this.setMany(items, on);
     }
     toggleKept(item) {
+      // We couldn't remember it, and a Keep that's forgotten is worse than none.
+      if (!Tidy.isConnected()) return this.showDisconnected();
       const on = !this.kept.has(item.id);
       if (on) {
         this.kept.add(item.id);
@@ -696,8 +751,8 @@
       }
       if (outcome.stopped) return this.confirm("delete", items);
 
-      const { saved, missed, blob, fatal } = outcome;
-      const name = `${this.provider.name}-backup-${Tidy.day(Date.now())}.zip`;
+      const { saved, missed, leftOut, blob, fatal } = outcome;
+      const name = Tidy.backupName(this.provider.name, Date.now());
       if (blob) Tidy.download(blob, name);
 
       const back = h("button", { type: "button", class: "btn", onclick: () => this.showList() }, t("cancel"));
@@ -709,17 +764,28 @@
         ]);
         return;
       }
+
+      // Images and files exist only on the site, so chats that have them stay
+      // unless the user says otherwise.
+      const keepBox = h("input", { type: "checkbox", checked: true, onchange: () => label() });
+      const leaving = () => (leftOut.length && keepBox.checked ? saved.filter((item) => !leftOut.includes(item)) : saved);
+      const go = h("button", { type: "button", class: "btn cut", onclick: () => this.run("delete", leaving()) });
+      const label = () => {
+        const count = leaving().length;
+        go.textContent = count ? t("deleteN", n(count)) : t("delete");
+        go.disabled = !count;
+      };
+      label();
+
       this.stage([
         h("h2", { tabindex: "-1", "data-focus": true }, tn("backupDone", saved.length)),
         h("p", {}, t("backupCheck", name)),
         missed.length ? h("p", { class: "keep" }, tn("backupMissed", missed.length)) : null,
+        leftOut.length
+          ? h("label", { class: "check offer" }, keepBox, h("span", {}, tn("keepFiles", leftOut.length), h("small", {}, t("keepFilesHint"))))
+          : null,
         h("p", { class: "cut" }, t("warnDelete")),
-        h(
-          "div",
-          { class: "actions" },
-          h("button", { type: "button", class: "btn cut", onclick: () => this.run("delete", saved) }, t("deleteN", n(saved.length))),
-          back
-        ),
+        h("div", { class: "actions" }, go, back),
       ]);
     }
 
