@@ -344,6 +344,12 @@
   "review": {
     "message": "เขียนรีวิว"
   },
+  "reviewAsk": {
+    "message": "TidyGPT มีประโยชน์ไหม รีวิวช่วยให้คนอื่นค้นพบได้ง่ายขึ้น"
+  },
+  "reviewNo": {
+    "message": "ไม่เป็นไร"
+  },
   "done": {
     "message": "เสร็จสิ้น"
   },

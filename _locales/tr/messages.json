@@ -344,6 +344,12 @@
   "review": {
     "message": "Yorum yazın"
   },
+  "reviewAsk": {
+    "message": "TidyGPT işinize yaradı mı? Bir yorum, başkalarının da onu bulmasına yardımcı olur."
+  },
+  "reviewNo": {
+    "message": "Hayır, teşekkürler"
+  },
   "done": {
     "message": "Bitti"
   },

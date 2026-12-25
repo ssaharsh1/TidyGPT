@@ -344,6 +344,12 @@
   "review": {
     "message": "Schrijf een review"
   },
+  "reviewAsk": {
+    "message": "Heeft TidyGPT geholpen? Met een review kunnen anderen het makkelijker vinden."
+  },
+  "reviewNo": {
+    "message": "Nee, bedankt"
+  },
   "done": {
     "message": "Klaar"
   },

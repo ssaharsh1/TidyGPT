@@ -344,6 +344,12 @@
   "review": {
     "message": "Skriv en recension"
   },
+  "reviewAsk": {
+    "message": "Var TidyGPT till hjälp? En recension hjälper andra att hitta det."
+  },
+  "reviewNo": {
+    "message": "Nej tack"
+  },
   "done": {
     "message": "Klart"
   },

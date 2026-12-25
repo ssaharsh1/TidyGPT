@@ -5,11 +5,11 @@ Publish this listing together with the version 3 package, not before. It describ
 ## Before you upload
 
 1. Put `PRIVACY.md` on the `main` branch, so the privacy policy link works.
-2. Run `sh dev/package.sh`. It makes `dist/tidygpt-3.1.0.zip`, the file to upload.
+2. Run `sh dev/package.sh`. It makes `dist/tidygpt-3.2.0.zip`, the file to upload.
 
 ## Package tab
 
-Upload `dist/tidygpt-3.1.0.zip`. The title and summary come from this file, in all 24 languages, so you can't edit them in the dashboard.
+Upload `dist/tidygpt-3.2.0.zip`. The title and summary come from this file, in all 24 languages, so you can't edit them in the dashboard.
 
 - **Title:** Bulk Delete & Archive Chats — ChatGPT, Claude, Gemini
 - **Summary:** Clean up ChatGPT, Claude and Gemini. Select all, filter by age or keyword, back up, then delete or archive in bulk. No sign-up.

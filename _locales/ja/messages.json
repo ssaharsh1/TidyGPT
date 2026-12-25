@@ -344,6 +344,12 @@
   "review": {
     "message": "レビューを書く"
   },
+  "reviewAsk": {
+    "message": "TidyGPTは役に立ちましたか？レビューがあると、ほかの人にも見つけてもらいやすくなります。"
+  },
+  "reviewNo": {
+    "message": "いいえ、結構です"
+  },
   "done": {
     "message": "完了"
   },

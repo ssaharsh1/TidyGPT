@@ -344,6 +344,12 @@
   "review": {
     "message": "Leave a review"
   },
+  "reviewAsk": {
+    "message": "Did TidyGPT help? A review helps other people find it."
+  },
+  "reviewNo": {
+    "message": "No thanks"
+  },
   "done": {
     "message": "Done"
   },

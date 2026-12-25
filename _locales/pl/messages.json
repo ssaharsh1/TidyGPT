@@ -344,6 +344,12 @@
   "review": {
     "message": "Napisz opinię"
   },
+  "reviewAsk": {
+    "message": "Czy TidyGPT pomógł? Dzięki opinii łatwiej znajdą go inni."
+  },
+  "reviewNo": {
+    "message": "Nie, dziękuję"
+  },
   "done": {
     "message": "Gotowe"
   },

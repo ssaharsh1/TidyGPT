@@ -344,6 +344,12 @@
   "review": {
     "message": "Залишити відгук"
   },
+  "reviewAsk": {
+    "message": "TidyGPT допоміг? Відгук допоможе іншим людям знайти його."
+  },
+  "reviewNo": {
+    "message": "Ні, дякую"
+  },
   "done": {
     "message": "Готово"
   },

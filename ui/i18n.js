@@ -21,8 +21,8 @@
     doneArchive_one doneArchive_other doneUnarchive_one doneUnarchive_other leftSkipped_one
     leftSkipped_other leftUnknown_one leftUnknown_other leftFailed_one leftFailed_other tryAgain retryLeft
     undo refresh keepCleaning why_auth why_blocked why_rate why_network why_server why_shape loadFailed
-    useSidebar actionTitle popupIntro popupReady popupSwitch on off deleteAndArchive review done pickTitle
-    pickHelp noticeTitle noticeChanged noticeReads noticeSignIn noticeMessages noticeStored noticeContinue
+    useSidebar actionTitle popupIntro popupReady popupSwitch on off deleteAndArchive review reviewAsk reviewNo done
+    pickTitle pickHelp noticeTitle noticeChanged noticeReads noticeSignIn noticeMessages noticeStored noticeContinue
     privacyPolicy staleTitle staleHelp
   `;
   const texts = {};

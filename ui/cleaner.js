@@ -56,6 +56,14 @@
     },
     savePrefs: (prefs) => Tidy.isConnected() && chrome.storage.local.set({ tidyPrefs: prefs }),
     noticeSeen: () => chrome.storage.local.set({ tidyNotice: "seen" }),
+    /** True once ever: people are asked for a review one time and then left alone. */
+    async claimReview() {
+      if (!Tidy.isConnected()) return false; // we couldn't remember having asked
+      const { tidyReview } = await chrome.storage.local.get("tidyReview");
+      if (tidyReview) return false;
+      await chrome.storage.local.set({ tidyReview: "asked" });
+      return true;
+    },
   };
 
   const DONE_KEY = { delete: "doneDelete", archive: "doneArchive", unarchive: "doneUnarchive" };
@@ -64,6 +72,7 @@
   const DOING_KEY = { delete: "deleting", archive: "archiving", unarchive: "unarchiving" };
 
   const PRIVACY_URL = "https://github.com/ssaharsh1/TidyGPT/blob/main/PRIVACY.md";
+  const REVIEW_URL = "https://chromewebstore.google.com/detail/lilgfojfdidielkepebfpebdafogiema/reviews";
 
   let open = null; // the one screen that can exist at a time
 
@@ -904,11 +913,14 @@
           this.dialog.showModal();
         }
       }
-      this.finish(action, items, outcome, view);
+      // Only a cleanup that did everything it was asked to. An undo isn't one.
+      const wentWell = view === this.view && !outcome.fatal && outcome.counts.done === items.length;
+      const askReview = wentWell && action !== "unarchive" && (await store.claimReview().catch(() => false));
+      this.finish(action, items, outcome, view, askReview);
     }
 
     // --- Result ----------------------------------------------------------------------
-    finish(action, items, { results, fatal, counts }, view) {
+    finish(action, items, { results, fatal, counts }, view, askReview) {
       const { provider } = this;
       if (fatal) provider.reset(); // pick up a fresh sign-in on the next try
       const done = items.filter((item) => results.get(item.id).status === "done");
@@ -968,7 +980,23 @@
             t("keepCleaning")
           )
         ),
+        askReview ? this.reviewRequest() : null,
       ]);
+    }
+
+    reviewRequest() {
+      const answered = () => {
+        row.remove();
+        this.dialog.querySelector("h2").focus({ preventScroll: true });
+      };
+      const row = h(
+        "div",
+        { class: "review" },
+        h("p", {}, t("reviewAsk")),
+        h("a", { class: "link", href: REVIEW_URL, target: "_blank", rel: "noopener", onclick: answered }, t("review")),
+        h("button", { type: "button", class: "link", onclick: answered }, t("reviewNo"))
+      );
+      return row;
     }
   }
 

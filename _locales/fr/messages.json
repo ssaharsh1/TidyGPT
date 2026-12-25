@@ -344,6 +344,12 @@
   "review": {
     "message": "Laisser un avis"
   },
+  "reviewAsk": {
+    "message": "TidyGPT vous a été utile ? Un avis aide d’autres personnes à le découvrir."
+  },
+  "reviewNo": {
+    "message": "Non merci"
+  },
   "done": {
     "message": "Terminé"
   },
