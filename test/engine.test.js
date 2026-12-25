@@ -368,6 +368,16 @@ test("filters by words in any order, ignoring accents and case", () => {
   assert.deepEqual(Tidy.filterItems(items, { before: 9 }).map((i) => i.updatedAt), [5], "undated chats are never called old");
 });
 
+test("a date range includes its first moment and stops short of its last", () => {
+  const { Tidy } = open("chatgpt");
+  const items = [1, 3, 5, 9, null].map((updatedAt) => ({ title: "", updatedAt }));
+  const shown = (range) => Array.from(Tidy.filterItems(items, range), (i) => i.updatedAt);
+  assert.deepEqual(shown({ after: 3, before: 9 }), [3, 5]);
+  assert.deepEqual(shown({ after: 5 }), [5, 9], "undated chats are never called recent");
+  assert.deepEqual(shown({ after: 6, before: 9 }), []);
+  assert.deepEqual(shown({}), [1, 3, 5, 9, null]);
+});
+
 test("kept, starred and project chats are off limits", () => {
   const { Tidy } = open("chatgpt");
   const rules = { kept: new Set(["a"]), keepSpecial: true };

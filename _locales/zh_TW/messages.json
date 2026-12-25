@@ -35,7 +35,10 @@
   "waiting": {
     "message": "$1 要求稍作停頓，$2 秒後繼續。"
   },
-  "cutoffLabel": {
+  "cutoffStart": {
+    "message": "顯示最後使用時間不早於以下日期的聊天"
+  },
+  "cutoffEnd": {
     "message": "顯示最後使用時間早於以下日期的聊天"
   },
   "cutoffAll": {
@@ -43,6 +46,9 @@
   },
   "cutoffBefore": {
     "message": "最後使用早於 $1"
+  },
+  "cutoffRange": {
+    "message": "最後使用：$1"
   },
   "shown_one": {
     "message": "$1 個聊天"
@@ -138,7 +144,7 @@
     "message": "沒有已封存的聊天。"
   },
   "noMatches": {
-    "message": "沒有符合的聊天。請試試較晚的日期或其他關鍵字。"
+    "message": "沒有符合的聊天。請擴大日期範圍或換個關鍵字。"
   },
   "confirmDelete_one": {
     "message": "要刪除 $1 個聊天嗎？"

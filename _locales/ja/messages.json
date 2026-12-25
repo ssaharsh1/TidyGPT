@@ -35,7 +35,10 @@
   "waiting": {
     "message": "$1から一時停止を求められました。$2秒後に再開します。"
   },
-  "cutoffLabel": {
+  "cutoffStart": {
+    "message": "最終利用日がこれ以降のチャットを表示"
+  },
+  "cutoffEnd": {
     "message": "最終利用日がこれより前のチャットを表示"
   },
   "cutoffAll": {
@@ -43,6 +46,9 @@
   },
   "cutoffBefore": {
     "message": "最終利用が$1より前"
+  },
+  "cutoffRange": {
+    "message": "最終利用：$1"
   },
   "shown_one": {
     "message": "$1件のチャット"
@@ -138,7 +144,7 @@
     "message": "アーカイブ済みのチャットはありません。"
   },
   "noMatches": {
-    "message": "一致するチャットがありません。もっと新しい日付か、別の言葉をお試しください。"
+    "message": "一致するチャットがありません。期間を広げるか、別の言葉をお試しください。"
   },
   "confirmDelete_one": {
     "message": "$1件のチャットを削除しますか？"

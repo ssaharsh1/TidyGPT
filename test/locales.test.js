@@ -103,6 +103,13 @@ describe("translations", () => {
     assert.equal(textFor("he").direction, "rtl");
     assert.equal(textFor("ar").direction, "rtl");
     assert.equal(textFor("pt_BR").monthYear(Date.UTC(2025, 2, 15)), "Março de 2025");
+    const month = (index) => new Date(2026, index, 1).getTime();
+    assert.equal(textFor("en").monthRange(month(0), month(2)).replace(/\s/g, " "), "Jan – Mar 2026");
+    for (const name of locales) {
+      const text = textFor(name);
+      assert.equal(text.monthRange(month(4), month(4)), text.shortMonth(month(4)), `${name}: one month isn't written as a range`);
+      assert.match(text.t("cutoffRange", text.monthRange(new Date(2024, 10, 1).getTime(), month(2))), /2024|٢٠٢٤|2567/, name); // Thai counts years from the Buddha
+    }
     // Languages with more plural forms than we write must not slip into English.
     for (const name of others) {
       const text = textFor(name);

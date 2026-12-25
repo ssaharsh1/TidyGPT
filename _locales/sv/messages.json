@@ -35,7 +35,10 @@
   "waiting": {
     "message": "$1 bad om en kort paus. Fortsätter om $2 s."
   },
-  "cutoffLabel": {
+  "cutoffStart": {
+    "message": "Visa chattar som senast användes från och med"
+  },
+  "cutoffEnd": {
     "message": "Visa chattar som senast användes före"
   },
   "cutoffAll": {
@@ -43,6 +46,9 @@
   },
   "cutoffBefore": {
     "message": "Senast använda före $1"
+  },
+  "cutoffRange": {
+    "message": "Senast använda: $1"
   },
   "shown_one": {
     "message": "$1 chatt"
@@ -138,7 +144,7 @@
     "message": "Inga arkiverade chattar."
   },
   "noMatches": {
-    "message": "Inga chattar matchar. Prova ett senare datum eller ett annat ord."
+    "message": "Inga chattar matchar. Prova en längre tidsperiod eller ett annat ord."
   },
   "confirmDelete_one": {
     "message": "Radera $1 chatt?"

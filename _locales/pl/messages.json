@@ -35,7 +35,10 @@
   "waiting": {
     "message": "$1 prosi o krótką przerwę. Wznowienie za $2 s."
   },
-  "cutoffLabel": {
+  "cutoffStart": {
+    "message": "Pokaż czaty ostatnio używane od"
+  },
+  "cutoffEnd": {
     "message": "Pokaż czaty ostatnio używane przed"
   },
   "cutoffAll": {
@@ -43,6 +46,9 @@
   },
   "cutoffBefore": {
     "message": "Ostatnio używane przed: $1"
+  },
+  "cutoffRange": {
+    "message": "Ostatnio używane: $1"
   },
   "shown_one": {
     "message": "Czaty: $1"
@@ -138,7 +144,7 @@
     "message": "Brak zarchiwizowanych czatów."
   },
   "noMatches": {
-    "message": "Brak pasujących czatów. Spróbuj późniejszej daty lub innego słowa."
+    "message": "Brak pasujących czatów. Spróbuj szerszego zakresu dat lub innego słowa."
   },
   "confirmDelete_one": {
     "message": "Usunąć zaznaczone czaty ($1)?"

@@ -31,7 +31,7 @@ The site's own list is out of date. Choose **Refresh** on the results screen.
 
 - Chats inside ChatGPT projects aren't listed yet.
 - On ChatGPT, archived chats are under the **Archived** tab.
-- Check the age cutoff and the search box.
+- Check both timeline handles and the search box. Chats without a date only show when the timeline is set to all chats.
 
 ## Reporting a problem
 

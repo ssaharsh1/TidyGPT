@@ -85,7 +85,9 @@ h1 { font-size: 18px; font-weight: 650; letter-spacing: -0.015em; }
 
 /* --- Timeline: the history itself is the control ------------------------ */
 .timeline { padding: 0 22px 16px; }
-.plot { position: relative; height: 76px; }
+.plot { position: relative; height: 76px; cursor: ew-resize; touch-action: pan-y; user-select: none; }
+/* The handles hang a little below the bars; this makes that part count too. */
+.plot::after { content: ""; position: absolute; inset: 0 0 -9px; }
 .bars { position: absolute; inset: 0 9px 0; display: flex; align-items: flex-end; gap: 2px; border-bottom: 1px solid var(--line); }
 .bar { flex: 1 1 0; min-width: 0; display: flex; flex-direction: column; justify-content: flex-end; border-radius: 2px 2px 0 0; overflow: hidden; background: var(--bar); transition: background 0.15s; }
 .bar.out { background: var(--bar-out); }
@@ -95,7 +97,7 @@ h1 { font-size: 18px; font-weight: 650; letter-spacing: -0.015em; }
 .bar .staying { background: var(--keep-fill); }
 .bar.out i { opacity: 0.4; }
 .plot input {
-  appearance: none; position: absolute; inset: 0; width: 100%; height: calc(100% + 9px); background: none; cursor: ew-resize; outline: none;
+  appearance: none; position: absolute; inset: 0; width: 100%; height: calc(100% + 9px); background: none; pointer-events: none; outline: none;
 }
 .plot input::-webkit-slider-runnable-track { height: 100%; background: none; }
 .plot input::-webkit-slider-thumb {
@@ -104,7 +106,7 @@ h1 { font-size: 18px; font-weight: 650; letter-spacing: -0.015em; }
     radial-gradient(circle at 50% calc(100% - 9px), var(--surface) 0 3px, var(--ink) 3.5px 8px, transparent 8.5px),
     linear-gradient(var(--ink), var(--ink)) 50% 0 / 2px calc(100% - 9px) no-repeat;
 }
-.plot input:focus-visible::-webkit-slider-thumb { outline: 2px solid var(--ink); outline-offset: 1px; border-radius: 6px; }
+.plot:not(.pressed) input:focus-visible::-webkit-slider-thumb { outline: 2px solid var(--ink); outline-offset: 1px; border-radius: 6px; }
 .scale { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; margin-top: 14px; font-size: 13px; color: var(--mid); }
 .scale span { flex: none; }
 .scale strong { font-weight: 600; color: var(--ink); font-size: 14px; }

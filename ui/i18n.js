@@ -9,20 +9,21 @@
   // ask Chrome for text, and that must not break a deletion that's under way.
   const KEYS = `
     lang extName extDescription cleanUp title close viewActive viewArchived loading loadingCount_one
-    loadingCount_other waiting cutoffLabel cutoffAll cutoffBefore shown_one shown_other search keepSpecial
-    selectAll_one selectAll_other clearSelection selectMonth undated untitled open keep kept keepHint
-    unkeepHint starred project selected_one selected_other selectedNone hiddenByFilter showSelected showAll
-    delete archive unarchive deleteN archiveN unarchiveN emptyActive emptyArchived noMatches confirmDelete_one
-    confirmDelete_other confirmArchive_one confirmArchive_other confirmUnarchive_one confirmUnarchive_other
-    warnDelete warnArchive warnUnarchive backupFirst backupHint backUp_one backUp_other back cancel backingUp
-    backupDone_one backupDone_other backupCheck backupMissed_one backupMissed_other keepFiles_one
-    keepFiles_other keepFilesHint backupNone deleting archiving unarchiving progress verifying clicking stop
-    stopping doneDelete_one doneDelete_other doneArchive_one doneArchive_other doneUnarchive_one
-    doneUnarchive_other leftSkipped_one leftSkipped_other leftUnknown_one leftUnknown_other leftFailed_one
-    leftFailed_other tryAgain retryLeft undo refresh keepCleaning why_auth why_blocked why_rate why_network
-    why_server why_shape loadFailed useSidebar actionTitle popupIntro popupReady popupSwitch on off
-    deleteAndArchive review done pickTitle pickHelp noticeTitle noticeChanged noticeReads noticeSignIn
-    noticeMessages noticeStored noticeContinue privacyPolicy staleTitle staleHelp
+    loadingCount_other waiting cutoffStart cutoffEnd cutoffAll cutoffBefore cutoffRange shown_one
+    shown_other search keepSpecial selectAll_one selectAll_other clearSelection selectMonth undated untitled
+    open keep kept keepHint unkeepHint starred project selected_one selected_other selectedNone
+    hiddenByFilter showSelected showAll delete archive unarchive deleteN archiveN unarchiveN emptyActive
+    emptyArchived noMatches confirmDelete_one confirmDelete_other confirmArchive_one confirmArchive_other
+    confirmUnarchive_one confirmUnarchive_other warnDelete warnArchive warnUnarchive backupFirst backupHint
+    backUp_one backUp_other back cancel backingUp backupDone_one backupDone_other backupCheck
+    backupMissed_one backupMissed_other keepFiles_one keepFiles_other keepFilesHint backupNone deleting
+    archiving unarchiving progress verifying clicking stop stopping doneDelete_one doneDelete_other
+    doneArchive_one doneArchive_other doneUnarchive_one doneUnarchive_other leftSkipped_one
+    leftSkipped_other leftUnknown_one leftUnknown_other leftFailed_one leftFailed_other tryAgain retryLeft
+    undo refresh keepCleaning why_auth why_blocked why_rate why_network why_server why_shape loadFailed
+    useSidebar actionTitle popupIntro popupReady popupSwitch on off deleteAndArchive review done pickTitle
+    pickHelp noticeTitle noticeChanged noticeReads noticeSignIn noticeMessages noticeStored noticeContinue
+    privacyPolicy staleTitle staleHelp
   `;
   const texts = {};
   for (const key of KEYS.trim().split(/\s+/)) texts[key] = chrome.i18n.getMessage(key, ["$1", "$2", "$3"]);
@@ -58,6 +59,8 @@
     n: (value) => number.format(value),
     monthYear: (ms) => capitalize(monthYear.format(ms)),
     shortMonth: (ms) => shortMonth.format(ms),
+    /** "Jan – Mar 2026", or just "Jan 2026" when both are in the same month. */
+    monthRange: (from, to) => shortMonth.formatRange(from, to),
     dayMonth: (ms) => dayMonth.format(ms),
   };
 })();

@@ -35,7 +35,10 @@
   "waiting": {
     "message": "$1 žádá o krátkou pauzu. Pokračování za $2 s."
   },
-  "cutoffLabel": {
+  "cutoffStart": {
+    "message": "Zobrazit chaty naposledy použité od"
+  },
+  "cutoffEnd": {
     "message": "Zobrazit chaty naposledy použité před"
   },
   "cutoffAll": {
@@ -43,6 +46,9 @@
   },
   "cutoffBefore": {
     "message": "Naposledy použité před: $1"
+  },
+  "cutoffRange": {
+    "message": "Naposledy použité: $1"
   },
   "shown_one": {
     "message": "Chaty: $1"
@@ -138,7 +144,7 @@
     "message": "Žádné archivované chaty."
   },
   "noMatches": {
-    "message": "Žádný chat neodpovídá. Zkuste pozdější datum nebo jiné slovo."
+    "message": "Žádný chat neodpovídá. Zkuste širší časové rozmezí nebo jiné slovo."
   },
   "confirmDelete_one": {
     "message": "Smazat vybrané chaty ($1)?"

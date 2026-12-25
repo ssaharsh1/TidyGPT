@@ -5,7 +5,7 @@ A Chrome extension for cleaning up years of **ChatGPT**, **Claude** and **Gemini
 ## What it does
 
 - **Loads your whole history**, not just the chats your sidebar has scrolled to
-- **Timeline cutoff**: drag to a month and see only what's older
+- **Timeline**: drag the right handle to a month to see only what's older, and the left one to set where it starts
 - **Search** titles, **select all**, select by month, or Shift-click a range
 - **Protects what matters**: mark any chat **Keep**; starred and project chats are kept by default
 - **Backs up first** if you ask: a ZIP of readable Markdown plus the raw data, saved to your computer

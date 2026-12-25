@@ -35,7 +35,10 @@
   "waiting": {
     "message": "$1 ha chiesto una breve pausa. Si riprende tra $2 s."
   },
-  "cutoffLabel": {
+  "cutoffStart": {
+    "message": "Mostra le chat usate l’ultima volta a partire da"
+  },
+  "cutoffEnd": {
     "message": "Mostra le chat usate l’ultima volta prima di"
   },
   "cutoffAll": {
@@ -43,6 +46,9 @@
   },
   "cutoffBefore": {
     "message": "Ultimo utilizzo prima di $1"
+  },
+  "cutoffRange": {
+    "message": "Ultimo utilizzo: $1"
   },
   "shown_one": {
     "message": "$1 chat"
@@ -138,7 +144,7 @@
     "message": "Nessuna chat archiviata."
   },
   "noMatches": {
-    "message": "Nessuna chat corrisponde. Prova con una data più recente o un’altra parola."
+    "message": "Nessuna chat corrisponde. Prova con un intervallo di date più ampio o un’altra parola."
   },
   "confirmDelete_one": {
     "message": "Eliminare $1 chat?"
