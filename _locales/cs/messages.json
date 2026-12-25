@@ -344,6 +344,12 @@
   "review": {
     "message": "Napsat recenzi"
   },
+  "reviewAsk": {
+    "message": "Pomohl vám TidyGPT? Díky recenzi ho snáz najdou i ostatní."
+  },
+  "reviewNo": {
+    "message": "Ne, děkuji"
+  },
   "done": {
     "message": "Hotovo"
   },

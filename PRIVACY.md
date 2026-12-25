@@ -1,6 +1,6 @@
 # TidyGPT privacy policy
 
-Last updated: December 23, 2026
+Last updated: December 25, 2026
 
 This policy covers the Chrome extension "Bulk Delete & Archive Chats — ChatGPT, Claude, Gemini", also called TidyGPT.
 
@@ -31,6 +31,7 @@ It keeps a few settings in Chrome's extension storage:
 | Whether TidyGPT is switched on, and whether you've seen the help tip | Chrome's synced storage. If you use Chrome sync, Google copies it to your other devices |
 | Your cleanup choices: whether to keep starred and project chats, and whether to back up first | This device only |
 | Whether you've seen the notice about how TidyGPT uses your data | This device only |
+| Whether you've been asked for a review, so you aren't asked again | This device only |
 | The ids of chats you marked **Keep**, without their titles or contents | This device only |
 
 Removing the extension deletes what's stored on this device. The two synced settings say nothing about your chats. Clicking **Kept** on a chat stops protecting it and removes its id.

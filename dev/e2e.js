@@ -104,6 +104,7 @@ const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
     "--headless=new", "--remote-debugging-port=0", `--user-data-dir=${path.join(tmp, "profile")}`,
     "--enable-unsafe-extension-debugging", // lets us load and update the extension
     `--host-resolver-rules=MAP * 127.0.0.1:${server.address().port}`, "--ignore-certificate-errors",
+    "--disable-background-timer-throttling", "--disable-renderer-backgrounding", "--disable-backgrounding-occluded-windows", // or it takes a minute
     "--no-first-run", "--no-default-browser-check", "--disable-background-networking", "--window-size=1200,850", `--lang=${TAG}`,
     // On a Mac only this works. Chromium also opens the value as a (dead) page.
     ...(process.platform === "darwin" ? ["-AppleLanguages", `(${TAG})`] : ["about:blank"]),
@@ -180,7 +181,8 @@ const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
       const press = async (key, code) => {
         for (const type of ["keyDown", "keyUp"]) await send("Input.dispatchKeyEvent", { type, key, code: key, windowsVirtualKeyCode: code }, sessionId);
       };
-      return { evaluate, until, shot, drag, press, close: () => send("Target.closeTarget", { targetId }) };
+      const front = () => send("Page.bringToFront", {}, sessionId);
+      return { evaluate, until, shot, drag, press, front, close: () => send("Target.closeTarget", { targetId }) };
     }
 
     const ROOT_JS = `document.getElementById("tidy-cleaner").shadowRoot`;
@@ -206,6 +208,9 @@ const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
     const popupPage = await openPage(`chrome-extension://${ours}/popup.html`);
     // Wait for the extension to notice it was updated.
     for (let tries = 0; tries < 50 && !(await popupPage.evaluate(`chrome.storage.local.get("tidyNotice").then((s) => s.tidyNotice)`)); tries++) await sleep(60);
+    // Chrome lets the worker sleep after a while, so look now. It runs built-in
+    // extensions too, so look for ours by id.
+    check("extension worker is running", (await send("Target.getTargets")).targetInfos.some((t) => t.type === "service_worker" && t.url.startsWith(`chrome-extension://${ours}/`)));
     await popupPage.close();
     // The page that was open all along still runs the old copy.
     await newcomer.evaluate(`document.getElementById("tidy-gpt-trigger").click()`);
@@ -223,6 +228,61 @@ const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
     await updated.evaluate(`${buttonJs(say("noticeContinue"))}.click()`);
     await updated.until(`${ROOT_JS}.querySelector(".row")`);
     check("Continue loads the chats", calls.length > 0);
+
+    // A review is asked for once, after a cleanup that went well, and never else.
+    const { db: chats, faults } = mocks["chatgpt.com"];
+    const memory = await openPage(`chrome-extension://${ours}/popup.html`);
+    const asked = () => memory.evaluate(`chrome.storage.local.get("tidyReview").then((s) => s.tidyReview || "never")`);
+    const forget = () => memory.evaluate(`chrome.storage.local.remove("tidyReview")`);
+    const request = `${ROOT_JS}.querySelector(".review")`;
+    const heading = `${ROOT_JS}.querySelector("h2").innerText`;
+    const reviewPages = async () => (await send("Target.getTargets")).targetInfos.filter((t) => /^https:\/\/chromewebstore\.google\.com\/detail\/lilgfojfdidielkepebfpebdafogiema\/reviews$/.test(t.url));
+    const archiveOldest = async (count) => {
+      const go = buttonJs(say("archiveN", number.format(count)));
+      await updated.until(`${ROOT_JS}.querySelector(".row")`);
+      // A chat that failed stays selected, so set every box rather than flip some.
+      await updated.evaluate(`[...${ROOT_JS}.querySelectorAll(".row input:not(:disabled)")].forEach((box, i, all) => { if (box.checked !== i >= all.length - ${count}) box.click(); })`);
+      await updated.evaluate(`${go}.click()`);
+      await updated.until(`${ROOT_JS}.querySelector(".names") && ${go}`);
+      await updated.evaluate(`${go}.click()`);
+      await updated.until(refresh("ChatGPT"), 30000);
+      return updated.evaluate(heading);
+    };
+    await updated.front(); // a page in the background can't open tabs
+    let refused = null; // the first chat it's asked to change, every time
+    faults.push((url, { method }) => (method === "PATCH" && url.pathname === (refused ??= url.pathname) ? new Response("{}", { status: 422 }) : undefined));
+    const partly = await archiveOldest(2);
+    faults.length = 0;
+    check("no review request when a chat was left behind", partly === sayCount("doneArchive", 1) && !(await updated.evaluate(`!!${request}`)) && (await asked()) === "never", `${partly}, ${await asked()}`);
+    await updated.evaluate(`${buttonJs(say("keepCleaning"))}.click()`);
+    await archiveOldest(1);
+    const plea = await updated.evaluate(`${request}?.innerText`);
+    check("the first cleanup that goes well asks for a review", !!plea && ["reviewAsk", "review", "reviewNo"].every((key) => plea.includes(say(key))) && (await asked()) === "asked", String(plea));
+    if (process.env.SHOTS) await updated.shot(path.join(process.env.SHOTS, "review.png"));
+    const spot = await updated.evaluate(`(() => { const box = ${request}.querySelector("a").getBoundingClientRect(); return { x: box.left + box.width / 2, y: box.top + box.height / 2 }; })()`);
+    await updated.drag(spot.x, spot.x, spot.y);
+    let opened = [];
+    for (let tries = 0; tries < 50 && !(opened = await reviewPages()).length; tries++) await sleep(60);
+    check("its link opens the store's review page and the request goes away", opened.length === 1 && (await updated.evaluate(`!${request} && ${ROOT_JS}.activeElement.tagName`)) === "H2", `${opened.length} opened`);
+    for (const { targetId } of opened) await send("Target.closeTarget", { targetId });
+    await forget();
+    await updated.evaluate(`${buttonJs(say("undo"))}.click()`);
+    await updated.until(`${heading} === ${JSON.stringify(sayCount("doneUnarchive", 1))}`, 20000);
+    check("an undo doesn't ask", !(await updated.evaluate(`!!${request}`)) && (await asked()) === "never");
+    await updated.evaluate(`${buttonJs(say("keepCleaning"))}.click()`);
+    await archiveOldest(1);
+    await updated.evaluate(`${buttonJs(say("reviewNo"))}.click()`);
+    check("saying no puts it away", await updated.evaluate(`!${request} && !!${refresh("ChatGPT")}`));
+    await updated.evaluate(`${buttonJs(say("keepCleaning"))}.click()`);
+    await archiveOldest(1);
+    check("it isn't asked a second time", !(await updated.evaluate(`!!${request}`)));
+    await forget();
+    await memory.evaluate(`document.getElementById("review-button").click()`);
+    for (let tries = 0; tries < 50 && !(opened = await reviewPages()).length; tries++) await sleep(60);
+    check("someone who used the popup's review link won't be asked", (await asked()) === "asked" && opened.length === 1, `${await asked()}, ${opened.length} opened`);
+    for (const { targetId } of opened) await send("Target.closeTarget", { targetId });
+    await memory.close();
+    for (const chat of chats.chats) chat.archived = false; // as it was, for the tests below
     await updated.close();
     // Every page from here on goes straight to the list, on all three sites.
 
@@ -275,6 +335,8 @@ const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
     const monthAt = (place) => new Date(oldest.getFullYear(), oldest.getMonth() + place, 1);
     const between = (from, to) => mocks["chatgpt.com"].db.chats.filter((c) => c.at >= monthAt(from) && c.at < monthAt(to));
     const short = new Intl.DateTimeFormat(TAG, { month: "short", year: "numeric" });
+    // Node and Chromium write some ranges differently (Chinese), so ask Chromium.
+    const shortRange = (from, to) => range.evaluate(`new Intl.DateTimeFormat(${JSON.stringify(TAG)}, { month: "short", year: "numeric" }).formatRange(${+from}, ${+to})`);
     // Node and Chromium differ in which space they put around the dash.
     const same = (a, b) => a.replace(/\s/g, " ") === b.replace(/\s/g, " ");
 
@@ -290,7 +352,7 @@ const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
     await range.drag(whole.xs[0], whole.xs[low], whole.knob);
     now = await timeline();
     check("both handles can be dragged, to a start and an end", now.from === low && now.to === high && now.focus === "start" && now.lit[0] === low && now.lit.at(-1) === high - 1 && now.lit.length === high - low, JSON.stringify(now));
-    check("only chats from those months are shown", now.shown === sayCount("shown", between(low, high).length) && same(now.label, say("cutoffRange", short.formatRange(monthAt(low), monthAt(high - 1)))), `${now.label}, ${now.shown}`);
+    check("only chats from those months are shown", now.shown === sayCount("shown", between(low, high).length) && same(now.label, say("cutoffRange", await shortRange(monthAt(low), monthAt(high - 1)))), `${now.label}, ${now.shown}`);
     const stillPicked = between(low, mid).filter((c) => !c.starred).length;
     check("narrowing lets go of selected chats outside it", now.picked === sayCount("selected", stillPicked), `${now.picked}, meant ${stillPicked}`);
     if (process.env.SHOTS) await range.shot(path.join(process.env.SHOTS, "range.png"));
@@ -369,12 +431,8 @@ const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
     check("the chat with a picture is still there", claude.chats.includes(withPicture) && !plain.some((c) => claude.chats.includes(c)));
     await saver.close();
 
-    const { targetInfos } = await send("Target.getTargets");
-    // Chromium runs built-in extensions too, so look for ours by id.
-    const id = targetInfos.some((t) => t.url.startsWith(`chrome-extension://${ours}/`)) && ours;
-    check("extension worker is running", !!id);
-    if (id) {
-      const popup = await openPage(`chrome-extension://${id}/popup.html`);
+    {
+      const popup = await openPage(`chrome-extension://${ours}/popup.html`);
       check("popup shows its version", (await popup.until(`document.getElementById("tidy-version").innerText`)) === `v${require("../manifest.json").version}`);
       check("popup is in the right language", (await popup.evaluate(`document.getElementById("review-button").textContent + document.documentElement.lang`)) === say("review") + TAG);
       if (process.env.SHOTS) await popup.shot(path.join(process.env.SHOTS, "popup.png"));
@@ -399,6 +457,9 @@ const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
     // Chrome can update TidyGPT at any moment, even halfway through a deletion.
     const { db } = mocks["chatgpt.com"];
     const had = db.chats.length;
+    const reset = await openPage(`chrome-extension://${ours}/popup.html`);
+    await reset.evaluate(`chrome.storage.local.remove("tidyReview")`);
+    await reset.close();
     const busy = await openScreen();
     await busy.until(`${ROOT_JS}.querySelector(".row")`);
     await busy.evaluate(`[...${ROOT_JS}.querySelectorAll(".row input:not(:disabled)")].slice(0, 30).forEach((box) => box.click())`);
@@ -415,6 +476,7 @@ const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
     const ending = await busy.until(`${refresh("ChatGPT")} && ${ROOT_JS}.querySelector("h2").innerText`, 30000);
     delay = 0;
     check("an update halfway through a deletion doesn't break it", midway > 0 && midway < 30 && ending === sayCount("doneDelete", 30) && db.chats.length === had - 30, `${midway} done at the update; ${ending}; ${had} -> ${db.chats.length}`);
+    check("no review request once we can't remember asking", !(await busy.evaluate(`!!${request}`)));
     await busy.close();
 
     check("no errors in the console", problems.length === 0, problems.join("\n"));

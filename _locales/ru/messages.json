@@ -344,6 +344,12 @@
   "review": {
     "message": "Оставить отзыв"
   },
+  "reviewAsk": {
+    "message": "TidyGPT помог? Отзыв поможет другим людям найти его."
+  },
+  "reviewNo": {
+    "message": "Нет, спасибо"
+  },
   "done": {
     "message": "Готово"
   },

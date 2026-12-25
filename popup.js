@@ -60,8 +60,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
   reviewButton.addEventListener('click', (e) => {
     e.preventDefault();
-    chrome.tabs.create({
-      url: 'https://chromewebstore.google.com/detail/bulk-archive-chats-in-cha/lilgfojfdidielkepebfpebdafogiema',
-    });
+    chrome.storage.local.set({ tidyReview: 'asked' }); // no need to ask them later
+    chrome.tabs.create({ url: 'https://chromewebstore.google.com/detail/lilgfojfdidielkepebfpebdafogiema/reviews' });
   });
 });

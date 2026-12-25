@@ -8,7 +8,7 @@ TidyGPT helps people clean up their own chat history on ChatGPT, Claude and Gemi
 
 ## Permission justification: storage
 
-Remembers the user's settings (whether TidyGPT is on, whether starred and project chats are kept, and whether to back up first), whether they have seen the help tip and the data notice, and the IDs of chats they marked "Keep" so those chats stay protected. No chat titles or messages are stored.
+Remembers the user's settings (whether TidyGPT is on, whether starred and project chats are kept, and whether to back up first), whether they have seen the help tip and the data notice, whether they have been asked for a review, and the IDs of chats they marked "Keep" so those chats stay protected. No chat titles or messages are stored.
 
 ## Permission justification: host permissions
 

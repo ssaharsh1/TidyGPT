@@ -344,6 +344,12 @@
   "review": {
     "message": "Avaliar a extensão"
   },
+  "reviewAsk": {
+    "message": "O TidyGPT ajudou? Uma avaliação ajuda outras pessoas a encontrá-lo."
+  },
+  "reviewNo": {
+    "message": "Dispensar"
+  },
   "done": {
     "message": "Pronto"
   },

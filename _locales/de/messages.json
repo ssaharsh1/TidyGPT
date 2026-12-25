@@ -344,6 +344,12 @@
   "review": {
     "message": "Bewertung schreiben"
   },
+  "reviewAsk": {
+    "message": "Hat TidyGPT dir geholfen? Mit einer Bewertung finden es auch andere."
+  },
+  "reviewNo": {
+    "message": "Nein, danke"
+  },
   "done": {
     "message": "Fertig"
   },

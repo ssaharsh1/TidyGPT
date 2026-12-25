@@ -344,6 +344,12 @@
   "review": {
     "message": "Viết đánh giá"
   },
+  "reviewAsk": {
+    "message": "TidyGPT có hữu ích không? Một bài đánh giá sẽ giúp người khác tìm thấy tiện ích này."
+  },
+  "reviewNo": {
+    "message": "Không, cảm ơn"
+  },
   "done": {
     "message": "Xong"
   },

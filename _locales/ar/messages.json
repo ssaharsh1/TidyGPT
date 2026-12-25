@@ -344,6 +344,12 @@
   "review": {
     "message": "كتابة تقييم"
   },
+  "reviewAsk": {
+    "message": "هل أفادك TidyGPT؟ تقييمك يساعد الآخرين على العثور عليه."
+  },
+  "reviewNo": {
+    "message": "لا، شكرًا"
+  },
   "done": {
     "message": "تم"
   },

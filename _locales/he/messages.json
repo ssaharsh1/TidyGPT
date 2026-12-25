@@ -344,6 +344,12 @@
   "review": {
     "message": "כתיבת ביקורת"
   },
+  "reviewAsk": {
+    "message": "TidyGPT עזר לך? ביקורת עוזרת לאנשים נוספים למצוא אותו."
+  },
+  "reviewNo": {
+    "message": "לא, תודה"
+  },
   "done": {
     "message": "סיום"
   },

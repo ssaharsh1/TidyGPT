@@ -344,6 +344,12 @@
   "review": {
     "message": "Tulis ulasan"
   },
+  "reviewAsk": {
+    "message": "Apakah TidyGPT membantu? Ulasan membantu orang lain menemukannya."
+  },
+  "reviewNo": {
+    "message": "Tidak, terima kasih"
+  },
   "done": {
     "message": "Selesai"
   },

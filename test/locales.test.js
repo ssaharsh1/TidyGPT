@@ -66,7 +66,7 @@ describe("translations", () => {
   test("buttons that do different things never share a label", () => {
     for (const name of locales) {
       const text = catalog[name];
-      for (const group of [["delete", "archive", "unarchive", "keep", "cancel"], ["undo", "cancel", "back"], ["noticeContinue", "cancel"], ["deleting", "archiving", "unarchiving"], ["on", "off"]]) {
+      for (const group of [["delete", "archive", "unarchive", "keep", "cancel"], ["undo", "cancel", "back"], ["noticeContinue", "cancel"], ["deleting", "archiving", "unarchiving"], ["on", "off"], ["review", "reviewNo"]]) {
         assert.equal(new Set(group.map((key) => text[key])).size, group.length, `${name}: ${group.map((key) => text[key])}`);
       }
     }

@@ -185,6 +185,11 @@ footer .count b { font-weight: 600; color: var(--ink); }
 .track.busy i { width: 30%; animation: slide 1.3s ease-in-out infinite alternate; }
 .actions { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-top: 12px; }
 .actions .link { margin-inline-start: 8px; }
+/* Asked once, after a cleanup that went well. Quieter than the real buttons. */
+.review { display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 18px; margin-top: 22px; padding-top: 14px; border-top: 1px solid var(--line); }
+.review p { flex: 1 0 100%; max-width: none; } /* or a short link fits beside it */
+.review .link { padding: 4px 0; }
+.review button.link { color: var(--mid); }
 @keyframes slide { to { margin-inline-start: 70%; } }
 
 @media (max-width: 560px) {

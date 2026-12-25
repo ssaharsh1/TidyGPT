@@ -344,6 +344,12 @@
   "review": {
     "message": "写评价"
   },
+  "reviewAsk": {
+    "message": "TidyGPT 帮到你了吗？写一条评价，能让更多人发现它。"
+  },
+  "reviewNo": {
+    "message": "不用了"
+  },
   "done": {
     "message": "完成"
   },
