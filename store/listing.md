@@ -5,11 +5,11 @@ Publish this listing together with the version 3 package, not before. It describ
 ## Before you upload
 
 1. Put `PRIVACY.md` on the `main` branch, so the privacy policy link works.
-2. Run `sh dev/package.sh`. It makes `dist/tidygpt-3.0.0.zip`, the file to upload.
+2. Run `sh dev/package.sh`. It makes `dist/tidygpt-3.1.0.zip`, the file to upload.
 
 ## Package tab
 
-Upload `dist/tidygpt-3.0.0.zip`. The title and summary come from this file, in all 24 languages, so you can't edit them in the dashboard.
+Upload `dist/tidygpt-3.1.0.zip`. The title and summary come from this file, in all 24 languages, so you can't edit them in the dashboard.
 
 - **Title:** Bulk Delete & Archive Chats — ChatGPT, Claude, Gemini
 - **Summary:** Clean up ChatGPT, Claude and Gemini. Select all, filter by age or keyword, back up, then delete or archive in bulk. No sign-up.
@@ -35,7 +35,7 @@ The screenshots are in `store/images/en` and the promo tiles in `store/images`. 
 
 The store only takes a YouTube link. Upload `store/video/tidygpt.mp4` to YouTube, with the title, description and thumbnail from `store/launch.md`, then paste its link into **Promo video**. It's optional, and one video covers every language.
 
-Git ignores the video because of its size. `node dev/video/make.js` makes it again in about a minute, and `--silent` leaves out the sound. The soundtrack is made by `dev/video/sound.py`, so there's no music to license.
+Git ignores the video because of its size. `node dev/video/make.js` makes it again in about two minutes, and `--silent` leaves out the sound. The soundtrack is made by `dev/video/sound.py`, so there's no music to license.
 
 ### The other 23 languages
 
@@ -58,7 +58,7 @@ The title and summary are already translated, and the promo tiles have no words,
 | `hi` | Hindi | `pt_BR` | Portuguese (Brazil) | `zh_CN` | Chinese (Simplified) |
 | | | `pt_PT` | Portuguese (Portugal) | `zh_TW` | Chinese (Traditional) |
 
-Git ignores the translated screenshots because they add up to 14 MB. `node dev/store-images.js` makes them again. Their headlines and invented chat titles are in `dev/store-text.json`.
+Git ignores the translated screenshots because they add up to about 50 MB. `node dev/store-images.js` makes them again. Their headlines and invented chat titles are in `dev/store-text.json`.
 
 If you change the English description, change the others too. `node --test` reports any language whose lines, names, numbers or button labels no longer match.
 

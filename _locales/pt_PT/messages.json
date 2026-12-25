@@ -35,7 +35,10 @@
   "waiting": {
     "message": "O $1 pediu uma pequena pausa. Continua dentro de $2 s."
   },
-  "cutoffLabel": {
+  "cutoffStart": {
+    "message": "Mostrar conversas usadas pela última vez a partir de"
+  },
+  "cutoffEnd": {
     "message": "Mostrar conversas usadas pela última vez antes de"
   },
   "cutoffAll": {
@@ -43,6 +46,9 @@
   },
   "cutoffBefore": {
     "message": "Última utilização antes de $1"
+  },
+  "cutoffRange": {
+    "message": "Última utilização: $1"
   },
   "shown_one": {
     "message": "$1 conversa"
@@ -138,7 +144,7 @@
     "message": "Não há conversas arquivadas."
   },
   "noMatches": {
-    "message": "Nenhuma conversa corresponde. Experimente uma data mais recente ou outra palavra."
+    "message": "Nenhuma conversa corresponde. Experimente um período mais alargado ou outra palavra."
   },
   "confirmDelete_one": {
     "message": "Eliminar $1 conversa?"

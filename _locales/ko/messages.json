@@ -35,7 +35,10 @@
   "waiting": {
     "message": "$1에서 잠시 쉬어 달라고 요청했습니다. $2초 후 계속합니다."
   },
-  "cutoffLabel": {
+  "cutoffStart": {
+    "message": "이 날짜 이후에 마지막으로 사용한 채팅 표시"
+  },
+  "cutoffEnd": {
     "message": "이 날짜 전에 마지막으로 사용한 채팅 표시"
   },
   "cutoffAll": {
@@ -43,6 +46,9 @@
   },
   "cutoffBefore": {
     "message": "마지막 사용: $1 이전"
+  },
+  "cutoffRange": {
+    "message": "마지막 사용: $1"
   },
   "shown_one": {
     "message": "채팅 $1개"
@@ -138,7 +144,7 @@
     "message": "보관된 채팅이 없습니다."
   },
   "noMatches": {
-    "message": "일치하는 채팅이 없습니다. 더 최근 날짜나 다른 단어로 찾아보세요."
+    "message": "일치하는 채팅이 없습니다. 기간을 넓히거나 다른 단어로 찾아보세요."
   },
   "confirmDelete_one": {
     "message": "채팅 $1개를 삭제할까요?"

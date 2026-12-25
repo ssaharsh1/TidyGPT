@@ -16,11 +16,17 @@
     return words.every((word) => title.includes(word));
   }
 
-  /** @param {number|null} before  only chats last used before this moment */
-  function filterItems(items, { query = "", before = null } = {}) {
+  /**
+   * @param {number|null} after   only chats last used at this moment or later
+   * @param {number|null} before  only chats last used before this moment
+   */
+  function filterItems(items, { query = "", after = null, before = null } = {}) {
     return items.filter((item) => {
-      // No date means we can't say it's old, so an age filter leaves it out.
-      if (before !== null && !(item.updatedAt !== null && item.updatedAt < before)) return false;
+      const { updatedAt } = item;
+      // No date means we can't say when it was, so a date filter leaves it out.
+      if ((after !== null || before !== null) && updatedAt === null) return false;
+      if (after !== null && updatedAt < after) return false;
+      if (before !== null && updatedAt >= before) return false;
       return !query.trim() || matchesQuery(item, query);
     });
   }

@@ -2,8 +2,8 @@
 
     python3 dev/video/sound.py events.json out.wav
 
-make.js writes events.json: how long each scene is, and every click, drag and
-wipe on screen, so each sound lands on the frame it belongs to.
+make.js writes events.json: how long each scene is, and every click and drag
+on screen, so each sound lands on the frame it belongs to.
 """
 import json
 import sys
@@ -12,13 +12,12 @@ import wave
 import numpy as np
 
 RATE = 48000
-BEAT = 0.5  # 120 a minute; every scene is a whole number of beats
+BEAT = 0.5  # 120 a minute, felt as a slow pulse
 rng = np.random.default_rng(4)
 
 with open(sys.argv[1]) as f:
     plan = json.load(f)
 LENGTH = plan["length"]
-starts = np.concatenate([[0], np.cumsum(plan["scenes"])])
 size = int((LENGTH + 0.5) * RATE)
 music, effects, room = (np.zeros((size, 2)) for _ in range(3))
 
@@ -46,26 +45,17 @@ def smooth(x, cutoff):
     return np.fft.irfft(np.fft.rfft(x) / (1 + (f / cutoff) ** 4), len(x))
 
 
-def pluck(note, seconds=0.7, bright=1.0):
+def soft(note, seconds=1.6, bright=0.45):
+    """A muted electric-piano note."""
     t = span(seconds)
-    tone = sum(np.sin(2 * np.pi * hz(note) * k * t) * np.exp(-t * (5 + 5 * k)) * bright ** (k - 1) / k for k in (1, 2, 3, 4))
-    return tone * np.minimum(1, t / 0.003)
-
-
-def bell(note, seconds=1.8):
-    t = span(seconds)
-    return (np.sin(2 * np.pi * hz(note) * t + 1.4 * np.exp(-t * 7) * np.sin(2 * np.pi * hz(note) * 3 * t)) * np.exp(-t * 3)) * np.minimum(1, t / 0.002)
+    tone = sum(bright ** (k - 1) * np.sin(2 * np.pi * hz(note) * k * t) * np.exp(-t * (2.2 + 2.4 * k)) for k in (1, 2, 3))
+    return tone * np.minimum(1, t / 0.008) * np.clip((seconds - t) / 0.2, 0, 1)
 
 
 def pad(notes, seconds):
-    t = span(seconds + 0.5)
-    tone = sum(np.sin(2 * np.pi * hz(n) * d * t + p) + 0.35 * np.sin(4 * np.pi * hz(n) * d * t) for n in notes for d, p in ((0.997, 0), (1.003, 2)))
-    return tone * np.minimum(1, t / 0.25) * np.clip((seconds + 0.5 - t) / 0.5, 0, 1) / len(notes)
-
-
-def kick():
-    t = span(0.32)
-    return np.sin(2 * np.pi * (48 * t + 95 / 28 * (1 - np.exp(-28 * t)))) * np.exp(-t * 11)
+    t = span(seconds + 1.2)
+    tone = sum(v * (np.sin(2 * np.pi * hz(n) * d * t + p) + 0.3 * np.sin(4 * np.pi * hz(n) * d * t)) for n in notes for d, p, v in ((1, 0, 1), (0.9991, 2, 0.25), (1.0012, 4, 0.25)))
+    return tone * np.minimum(1, t / 0.9) * np.clip((seconds + 1.2 - t) / 1.2, 0, 1) / len(notes)
 
 
 def noise(seconds, low, high):
@@ -73,69 +63,43 @@ def noise(seconds, low, high):
     return smooth(x, high) - smooth(x, low)
 
 
-def tick(pitch=1800, seconds=0.05):
-    t = span(seconds)
-    return np.sin(2 * np.pi * pitch * t) * np.exp(-t * 110)
-
-
-# --- Music: held back while it's one chat at a time, then moving -------------
-CHORDS = [[38, 50, 57, 62], [34, 53, 58, 62], [41, 53, 57, 60], [43, 55, 58, 62], [34, 53, 58, 62], [36, 55, 60, 64], [38, 53, 57, 62], [41, 53, 57, 60]]
-parts = [(start, chord) for start, chord in zip(starts, CHORDS)]
-parts.insert(6, (starts[5] + 5 * BEAT, [41, 53, 57, 60]))  # the last chat goes: from C home to F
-parts = [(start, parts[i + 1][0] if i + 1 < len(parts) else LENGTH, chord) for i, (start, chord) in enumerate(parts)]
-
-
-def chord_at(at):
-    return next(chord for start, end, chord in reversed(parts) if at >= start - 0.01)
-
-
-for index, (start, end, chord) in enumerate(parts):
-    put(music, start, pad(chord[1:], end - start), 0.075 if index else 0.05, wet=0.4)
-    last = index == len(parts) - 1
+# --- Music: a warm chord under each step, and a quiet pulse. No drums. --------
+CHORDS = [
+    (0, [41, 57, 60, 64, 67]),  # the headline
+    (4, [45, 57, 60, 64, 67]),  # it opens
+    (8, [41, 57, 60, 64, 65]),  # the drag
+    (12.5, [36, 55, 60, 62, 64]),  # keeping some
+    (17, [43, 55, 59, 62, 64]),  # the backup
+    (22.5, [45, 57, 60, 64, 67]),  # deleting
+    (25, [41, 57, 60, 64, 67]),  # done
+    (27.5, [43, 55, 59, 62, 64]),  # three sites
+    (31, [36, 55, 60, 64, 67]),  # the name
+]
+for index, (start, chord) in enumerate(CHORDS):
+    last = index == len(CHORDS) - 1
+    end = LENGTH if last else CHORDS[index + 1][0]
+    put(music, start, pad([n + (12 if n < 60 else 0) for n in chord[1:]], end - start), 0.1, wet=0.6)
+    put(music, start, pad([chord[0]], end - start), 0.035)
+    if last:
+        for i, note in enumerate(chord[1:]):
+            put(music, start + i * 0.09, soft(note + 12, 3), 0.07, (i - 1.5) / 4, wet=0.8)
+        continue
     for beat in range(int(round((end - start) / BEAT))):
-        at = start + beat * BEAT
-        if index == 0:
-            if beat % 2 == 0:
-                put(music, at, pluck(chord[0] + 12, 0.5, 0.6), 0.16)
+        if start + beat * BEAT < 2:
             continue
-        if last and beat >= 6:
-            continue
-        put(music, at, kick(), 0.24)
-        put(music, at + BEAT / 2, noise(0.05, 6000, 14000) * np.exp(-span(0.05) * 70), 0.12, 0.25)
-        t = span(0.42)
-        put(music, at, smooth(np.sign(np.sin(2 * np.pi * hz(chord[0] + 12) * t)), 420) * np.exp(-t * 5) * np.minimum(1, t / 0.004), 0.07)
-        for step in range(2):
-            note = chord[1 + (beat * 2 + step) % 3] + (12 if (beat + step) % 4 else 24)
-            put(music, at + step * BEAT / 2, pluck(note, 0.6, 0.7), 0.14, -0.4 if step else 0.4, wet=0.5)
+        note = chord[1 + (0, 2, 1, 3)[beat % 4]] + (24 if beat % 8 in (3, 6) else 12)
+        put(music, start + beat * BEAT, soft(note), 0.11, 0.3 if beat % 2 else -0.3, wet=0.7)
 
 # --- What happens on screen ---------------------------------------------------
-fallen = 0
 for event in plan["events"]:
     at, kind, value = event["t"], event["kind"], event.get("value") or 0
     if kind == "click":
-        put(effects, at, noise(0.018, 1500, 9000) * np.exp(-span(0.018) * 220), 0.42)
-        put(effects, at + 0.002, tick(1250, 0.04), 0.22)
+        put(effects, at, noise(0.014, 1200, 6000) * np.exp(-span(0.014) * 300), 0.3)
     elif kind == "tick":
-        put(effects, at, tick(700 + 900 * value), 0.13, value - 0.6)
-    elif kind == "keep":
-        put(effects, at, bell([70, 74, 77][int(value)], 1.0), 0.17, wet=0.6)
-    elif kind == "select":
-        for i, note in enumerate([n + 12 for n in chord_at(at)[1:]] + [chord_at(at)[1] + 24]):
-            put(effects, at + i * 0.035, pluck(note, 0.5), 0.15, wet=0.4)
-    elif kind == "gone":
-        t = span(0.35)
-        put(effects, at, np.sin(2 * np.pi * (150 * t - 130 * t * t)) * np.exp(-t * 12), 0.36, wet=0.2)
-    elif kind == "falling":
-        while fallen < value * 60:  # one note for every sixtieth of the pile
-            down = fallen // 3  # C, A, G, E, D, and round again an octave lower
-            put(effects, at, pluck(96 - 12 * (down // 5) - (0, 3, 5, 8, 10)[down % 5], 0.22, 0.5), 0.12, 0.7 * np.sin(fallen), wet=0.3)
-            fallen += 1
+        put(effects, at, noise(0.008, 1500, 5000) * np.exp(-span(0.008) * 500), 0.12, value - 0.6)
     elif kind == "done":
-        for i, note in enumerate((65, 69, 72, 77)):
-            put(effects, at + i * 0.045, bell(note), 0.13, (i - 1.5) / 3, wet=0.8)
-    elif kind == "wipe":
-        t = span(0.55)
-        put(effects, at, noise(0.55, 300, 3200) * np.sin(np.pi * np.clip(t / 0.5, 0, 1)) ** 2, 0.17, wet=0.2)
+        for i, note in enumerate((72, 79)):
+            put(effects, at + i * 0.11, soft(note, 1.8), 0.13, wet=0.8)
 
 # --- A small room, then an even level -----------------------------------------
 t = span(1.3)
@@ -148,8 +112,8 @@ mix = music + effects + 0.55 * room
 f = np.fft.rfftfreq(size, 1 / RATE)  # nothing below what speakers can play
 mix = np.fft.irfft(np.fft.rfft(mix, axis=0) * (f / 38)[:, None] ** 4 / (1 + (f / 38)[:, None] ** 4), size, axis=0)
 mix *= np.minimum(1, np.clip((LENGTH - np.arange(size) / RATE) / 1.6, 0, 1))[:, None]
-mix = np.tanh(mix / np.max(np.abs(mix)) * 1.35)
-mix = (mix / np.max(np.abs(mix)) * 0.84)[: int(LENGTH * RATE)]
+mix = mix[: int(LENGTH * RATE)]
+mix = np.tanh(mix / np.sqrt(np.mean(mix**2)) * 0.105)  # a comfortable level under a demo
 with wave.open(sys.argv[2], "wb") as out:
     out.setnchannels(2)
     out.setsampwidth(2)

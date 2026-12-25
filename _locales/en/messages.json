@@ -35,7 +35,10 @@
   "waiting": {
     "message": "$1 asked for a short break. Continuing in $2 s."
   },
-  "cutoffLabel": {
+  "cutoffStart": {
+    "message": "Show chats last used since"
+  },
+  "cutoffEnd": {
     "message": "Show chats last used before"
   },
   "cutoffAll": {
@@ -43,6 +46,9 @@
   },
   "cutoffBefore": {
     "message": "Last used before $1"
+  },
+  "cutoffRange": {
+    "message": "Last used $1"
   },
   "shown_one": {
     "message": "$1 chat"
@@ -138,7 +144,7 @@
     "message": "No archived chats."
   },
   "noMatches": {
-    "message": "No chats match. Try a later date or a different word."
+    "message": "No chats match. Try a wider date range or a different word."
   },
   "confirmDelete_one": {
     "message": "Delete $1 chat?"

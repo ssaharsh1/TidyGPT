@@ -6,9 +6,10 @@
 // message box.
 (() => {
   const Tidy = globalThis.Tidy;
-  const { t, tn, n, monthYear, shortMonth, dayMonth, language, direction } = Tidy.text;
+  const { t, tn, n, monthYear, shortMonth, monthRange, dayMonth, language, direction } = Tidy.text;
 
   const ROWS_PER_CHUNK = 200;
+  const HANDLE = 18; // width of a timeline handle, as in ui/styles.js
   const SVG = "http://www.w3.org/2000/svg";
   const ICONS = {
     close: "M5 5l10 10M15 5L5 15",
@@ -74,7 +75,10 @@
       this.items = [];
       this.selected = new Set();
       this.query = "";
-      this.cutoff = null; // index into this.months, or null for all time
+      // The dates being shown, as the first moment of a month: from `after`, up
+      // to but not including `before`. Null means no limit on that side.
+      this.after = null;
+      this.before = null;
       this.onlySelected = false;
       this.busy = false;
       this.stopping = false;
@@ -223,7 +227,7 @@
       this.loading?.abort();
       const controller = (this.loading = new AbortController());
       this.onlySelected = false;
-      this.cutoff = null;
+      this.after = this.before = null;
 
       const count = h("p", { role: "status" }, tn("loadingCount", 0));
       this.stage(
@@ -316,18 +320,29 @@
     dropProtected() {
       for (const item of this.items) if (this.keepReason(item)) this.selected.delete(item.id);
     }
-    get before() {
-      return this.cutoff === null ? null : this.months[this.cutoff].start;
+    /** The same dates as places on the timeline: `from` is in, `to` is out. */
+    get range() {
+      const place = (date) => this.months.findIndex((month) => month.start === date);
+      return {
+        from: this.after === null ? 0 : place(this.after),
+        to: this.before === null ? this.months.length : place(this.before),
+      };
+    }
+    inRange() {
+      return Tidy.filterItems(this.items, { after: this.after, before: this.before });
     }
     visible() {
       if (this.onlySelected) return this.items.filter((item) => this.selected.has(item.id));
-      return Tidy.filterItems(this.items, { query: this.query, before: this.before });
+      return Tidy.filterItems(this.items, { query: this.query, after: this.after, before: this.before });
     }
 
     // --- List ---------------------------------------------------------------------
     showList() {
       this.months = Tidy.timeline(this.items);
-      if (this.cutoff !== null && this.cutoff >= this.months.length) this.cutoff = null;
+      // Cleaning up can shorten the timeline, or empty the part being shown.
+      if (this.months.length < 2 || !this.inRange().length) this.after = this.before = null;
+      if (this.after !== null && this.after <= this.months[0].start) this.after = null;
+      if (this.before !== null && this.before >= this.months.at(-1).end) this.before = null;
 
       if (!this.items.length) {
         this.stage(
@@ -401,37 +416,97 @@
         bar.style.height = count ? `${Math.max(5, Math.sqrt(count / peak) * 100)}%` : "0";
         return bar;
       });
-      this.slider = h("input", {
-        type: "range",
-        min: "0",
-        max: String(total),
-        step: "1",
-        "aria-label": t("cutoffLabel"),
-        oninput: (event) => {
-          // Zero would always be an empty list, so the handle stops at one.
-          const value = Math.max(1, Number(event.target.value));
-          event.target.value = value;
-          this.cutoff = value === total ? null : value;
-          this.onlySelected = false;
-          this.renderList();
-        },
-        // "Last used before June" is a promise about what can be deleted, so
-        // on release, let go of anything newer. (Searching is different: it's
-        // how people gather a selection from several searches.)
-        onchange: () => {
-          if (this.before === null) return;
-          const inside = new Set(Tidy.filterItems(this.items, { before: this.before }).map((item) => item.id));
-          for (const id of this.selected) if (!inside.has(id)) this.selected.delete(id);
-          this.sync();
-        },
-      });
-      this.slider.value = this.cutoff ?? total;
-      return h(
-        "section",
-        { class: "timeline" },
-        h("div", { class: "plot" }, h("div", { class: "bars", "aria-hidden": "true" }, this.bars), this.slider),
-        h("div", { class: "scale" }, this.cutoffText, this.shownText)
+      const handle = (isStart, label) =>
+        h("input", {
+          type: "range",
+          class: isStart ? "start" : "end",
+          min: "0",
+          max: String(total),
+          step: "1",
+          "aria-label": label,
+          oninput: (event) => this.moveHandle(isStart, Number(event.target.value)),
+          onchange: () => this.dropOutside(),
+        });
+      this.startHandle = handle(true, t("cutoffStart"));
+      this.endHandle = handle(false, t("cutoffEnd"));
+
+      const plot = h(
+        "div",
+        { class: "plot" },
+        h("div", { class: "bars", "aria-hidden": "true" }, this.bars),
+        this.startHandle,
+        this.endHandle
       );
+      this.dragHandles(plot);
+      return h("section", { class: "timeline" }, plot, h("div", { class: "scale" }, this.cutoffText, this.shownText));
+    }
+
+    /** Moves one end of the range. The two always stay a month apart. */
+    moveHandle(isStart, place) {
+      const total = this.months.length;
+      const now = this.range;
+      const from = isStart ? Math.min(Math.max(place, 0), now.to - 1) : now.from;
+      const to = isStart ? now.to : Math.max(Math.min(place, total), now.from + 1);
+      this.startHandle.value = from;
+      this.endHandle.value = to;
+      if (from === now.from && to === now.to) return;
+      this.after = from === 0 ? null : this.months[from].start;
+      this.before = to === total ? null : this.months[to].start;
+      this.onlySelected = false;
+      this.renderList();
+    }
+
+    /**
+     * "Last used before June" is a promise about what can be deleted, so once
+     * a handle is let go, so is anything outside the range. (Searching is
+     * different: it's how people gather a selection from several searches.)
+     */
+    dropOutside() {
+      if (this.after === null && this.before === null) return;
+      const inside = new Set(this.inRange().map((item) => item.id));
+      for (const id of this.selected) if (!inside.has(id)) this.selected.delete(id);
+      this.sync();
+    }
+
+    /**
+     * Mouse and touch. The two inputs lie on top of each other, so left to the
+     * browser only the upper one could ever be dragged. They still do the
+     * keyboard and screen reader side themselves.
+     */
+    dragHandles(plot) {
+      let drag = null;
+      const x = (event) => {
+        const box = plot.getBoundingClientRect();
+        return direction === "rtl" ? box.right - event.clientX : event.clientX - box.left;
+      };
+      const month = () => (plot.clientWidth - HANDLE) / this.months.length;
+      const middle = (place) => HANDLE / 2 + place * month();
+      const follow = (event) => this.moveHandle(drag.isStart, Math.round((x(event) - drag.grip - HANDLE / 2) / month()));
+
+      plot.addEventListener("pointerdown", (event) => {
+        if (event.button !== 0 || !event.isPrimary) return;
+        event.preventDefault(); // or the press would take the focus away again
+        const { from, to } = this.range;
+        const [toStart, toEnd] = [from, to].map((place) => x(event) - middle(place));
+        // Clearing out everything old is the usual job, so until the start
+        // handle has been moved, a press elsewhere is always about the end.
+        const isStart = Math.abs(toStart) < Math.abs(toEnd) && (from > 0 || Math.abs(toStart) <= HANDLE);
+        const off = isStart ? toStart : toEnd;
+        // Held by its edge, a handle shouldn't jump to the pointer.
+        drag = { isStart, grip: Math.abs(off) <= HANDLE / 2 ? off : 0 };
+        (isStart ? this.startHandle : this.endHandle).focus({ preventScroll: true });
+        plot.classList.add("pressed");
+        plot.setPointerCapture(event.pointerId);
+        follow(event);
+      });
+      plot.addEventListener("pointermove", (event) => drag && follow(event));
+      // The focus ring is for people using the keyboard.
+      for (const type of ["keydown", "focusout"]) plot.addEventListener(type, () => plot.classList.remove("pressed"));
+      // Comes after letting go, and also if the browser cuts the drag short.
+      plot.addEventListener("lostpointercapture", () => {
+        drag = null;
+        this.dropOutside();
+      });
     }
 
     /** Rebuilds the rows. Needed when what's showing changes. */
@@ -553,6 +628,7 @@
 
     syncTimeline() {
       if (this.months.length < 2) return;
+      const { from, to } = this.range;
       const tally = new Map(this.months.map((month) => [month.start, { going: 0, staying: 0 }]));
       for (const item of this.items) {
         if (item.updatedAt === null) continue;
@@ -567,11 +643,16 @@
         const entry = tally.get(month.start);
         going.style.height = month.count ? `${(entry.going / month.count) * 100}%` : "0";
         staying.style.height = month.count ? `${(entry.staying / month.count) * 100}%` : "0";
-        bar.classList.toggle("out", this.cutoff !== null && index >= this.cutoff);
+        bar.classList.toggle("out", index < from || index >= to);
       });
-      const label = this.cutoff === null ? t("cutoffAll") : t("cutoffBefore", shortMonth(this.before));
+      let label = t("cutoffAll");
+      if (this.after !== null) label = t("cutoffRange", monthRange(this.after, this.months[to - 1].start));
+      else if (this.before !== null) label = t("cutoffBefore", shortMonth(this.before));
       this.cutoffText.textContent = label;
-      this.slider.setAttribute("aria-valuetext", label);
+      for (const [handle, place] of [[this.startHandle, from], [this.endHandle, to]]) {
+        handle.value = place;
+        handle.setAttribute("aria-valuetext", label);
+      }
       this.shownText.textContent = tn("shown", this.shown.length);
     }
 

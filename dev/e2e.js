@@ -170,7 +170,17 @@ const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
         const { data } = await send("Page.captureScreenshot", { format: "png" }, sessionId);
         fs.writeFileSync(file, Buffer.from(data, "base64"));
       };
-      return { evaluate, until, shot, close: () => send("Target.closeTarget", { targetId }) };
+      /** A real drag, through the browser's own idea of what's under the mouse. */
+      const drag = async (from, to, y) => {
+        const mouse = (type, x, buttons) => send("Input.dispatchMouseEvent", { type, x, y, button: "left", buttons, clickCount: 1 }, sessionId);
+        await mouse("mousePressed", from, 1);
+        for (let step = 1; step <= 8; step++) await mouse("mouseMoved", from + ((to - from) * step) / 8, 1);
+        await mouse("mouseReleased", to, 0);
+      };
+      const press = async (key, code) => {
+        for (const type of ["keyDown", "keyUp"]) await send("Input.dispatchKeyEvent", { type, key, code: key, windowsVirtualKeyCode: code }, sessionId);
+      };
+      return { evaluate, until, shot, drag, press, close: () => send("Target.closeTarget", { targetId }) };
     }
 
     const ROOT_JS = `document.getElementById("tidy-cleaner").shadowRoot`;
@@ -246,6 +256,69 @@ const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
       check(`${site.id}: deletes the 60 picked and nothing else`, heading === sayCount("doneDelete", 60) && left.size === 90 && picked.every((id) => !left.has(id)), `${heading}, ${left.size} left`);
       await page.close();
     }));
+
+    // The timeline: drag either handle to narrow the list to a stretch of months.
+    const range = await openScreen();
+    await range.until(`${ROOT_JS}.querySelector(".row")`);
+    const timeline = () => range.evaluate(`(() => {
+      const root = ${ROOT_JS}, plot = root.querySelector(".plot"), box = plot.getBoundingClientRect(), rtl = getComputedStyle(plot).direction === "rtl";
+      const [start, end] = plot.querySelectorAll("input"), total = Number(start.max);
+      const x = (place) => { const along = 9 + (place / total) * (box.width - 18); return rtl ? box.right - along : box.left + along; };
+      return { total, from: Number(start.value), to: Number(end.value), xs: Array.from({ length: total + 1 }, (_, i) => x(i)), knob: box.bottom + 5, middle: box.top + 20,
+        label: root.querySelector(".scale strong").innerText, shown: root.querySelector(".scale span").innerText, focus: root.activeElement?.className,
+        lit: [...root.querySelectorAll(".bar")].map((bar, i) => (bar.classList.contains("out") ? null : i)).filter((i) => i !== null),
+        picked: root.querySelector("footer .count").innerText };
+    })()`);
+    // What the site itself has in those months, counted without our code.
+    const newest = new Date(Math.max(...mocks["chatgpt.com"].db.chats.map((c) => c.at)));
+    const oldest = new Date(Math.min(...mocks["chatgpt.com"].db.chats.map((c) => c.at)));
+    const monthAt = (place) => new Date(oldest.getFullYear(), oldest.getMonth() + place, 1);
+    const between = (from, to) => mocks["chatgpt.com"].db.chats.filter((c) => c.at >= monthAt(from) && c.at < monthAt(to));
+    const short = new Intl.DateTimeFormat(TAG, { month: "short", year: "numeric" });
+    // Node and Chromium differ in which space they put around the dash.
+    const same = (a, b) => a.replace(/\s/g, " ") === b.replace(/\s/g, " ");
+
+    const whole = await timeline();
+    check("the timeline starts with everything", whole.from === 0 && whole.to === whole.total && whole.label === say("cutoffAll") && +monthAt(whole.total - 1) === +new Date(newest.getFullYear(), newest.getMonth(), 1), JSON.stringify(whole));
+    const mid = Math.floor(whole.total / 2);
+    await range.drag(whole.xs[mid], whole.xs[mid], whole.middle);
+    let now = await timeline();
+    check("a click on the bars still means older than that", now.from === 0 && now.to === mid && now.label === say("cutoffBefore", short.format(monthAt(mid))) && now.shown === sayCount("shown", between(0, mid).length), JSON.stringify(now));
+    await range.evaluate(`${ROOT_JS}.querySelector(".all input").click()`); // select them all, then narrow
+    const [low, high] = [mid - 6, whole.total - 4];
+    await range.drag(whole.xs[mid], whole.xs[high], whole.knob);
+    await range.drag(whole.xs[0], whole.xs[low], whole.knob);
+    now = await timeline();
+    check("both handles can be dragged, to a start and an end", now.from === low && now.to === high && now.focus === "start" && now.lit[0] === low && now.lit.at(-1) === high - 1 && now.lit.length === high - low, JSON.stringify(now));
+    check("only chats from those months are shown", now.shown === sayCount("shown", between(low, high).length) && same(now.label, say("cutoffRange", short.formatRange(monthAt(low), monthAt(high - 1)))), `${now.label}, ${now.shown}`);
+    const stillPicked = between(low, mid).filter((c) => !c.starred).length;
+    check("narrowing lets go of selected chats outside it", now.picked === sayCount("selected", stillPicked), `${now.picked}, meant ${stillPicked}`);
+    if (process.env.SHOTS) await range.shot(path.join(process.env.SHOTS, "range.png"));
+    await range.drag(whole.xs[low], whole.xs[whole.total], whole.middle);
+    now = await timeline();
+    check("the handles can't pass each other", now.from === high - 1 && now.to === high && same(now.label, say("cutoffRange", short.format(monthAt(high - 1)))), JSON.stringify(now));
+    await range.press(TAG === "ar" || TAG === "he" ? "ArrowRight" : "ArrowLeft", TAG === "ar" || TAG === "he" ? 39 : 37);
+    now = await timeline();
+    check("the arrow keys move the handle too", now.from === high - 2 && now.to === high, JSON.stringify(now));
+
+    // Clearing out part of the timeline, then carrying on.
+    await range.drag(whole.xs[high - 2], whole.xs[0], whole.middle);
+    await range.drag(whole.xs[high], whole.xs[mid], whole.middle);
+    const { db: before } = mocks["chatgpt.com"];
+    const going = between(0, mid).filter((c) => !c.starred);
+    const total = before.chats.length;
+    await range.evaluate(`(() => { const box = ${ROOT_JS}.querySelector(".all input"); if (!box.checked) box.click(); })()`);
+    await range.evaluate(`${buttonJs(say("deleteN", number.format(going.length)))}.click()`);
+    await range.until(`${ROOT_JS}.querySelector(".names")`);
+    await range.evaluate(`${buttonJs(say("deleteN", number.format(going.length)))}.click()`);
+    await range.until(`${buttonJs(say("keepCleaning"))}`, 30000);
+    const spared = before.chats.filter((c) => c.at < monthAt(mid));
+    check("deleting a range removes exactly that", before.chats.length === total - going.length && going.every((c) => !before.chats.includes(c)) && spared.every((c) => c.starred), `${total} -> ${before.chats.length}, meant ${going.length}`);
+    await range.evaluate(`${buttonJs(say("keepCleaning"))}.click()`);
+    await range.until(`${ROOT_JS}.querySelector(".row")`);
+    now = await timeline();
+    check("the dates stay put after cleaning up", spared.length ? now.label === say("cutoffBefore", short.format(monthAt(mid))) && now.shown === sayCount("shown", spared.length) : now.label === say("cutoffAll"), JSON.stringify(now));
+    await range.close();
 
     const login = await openPage("https://chatgpt.com/auth/login");
     await sleep(2500); // past the first few attempts to place the card

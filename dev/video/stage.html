@@ -3,24 +3,16 @@
 <html lang="en"><meta charset="utf-8"><title>TidyGPT video stage</title>
 <style>
   * { margin: 0; box-sizing: border-box; }
-  body { position: relative; overflow: hidden; width: 1920px; height: 1080px; font-family: "Avenir Next Condensed"; }
-  .bars i, .wipe i { position: absolute; bottom: 0; border-radius: 9px 9px 0 0; }
-  h1, h2 { position: absolute; font-weight: 800; line-height: 0.94; letter-spacing: -0.022em; white-space: nowrap; font-variant-numeric: tabular-nums; }
-  h2 { font-weight: 600; line-height: 1.15; letter-spacing: -0.008em; }
-  .line { display: block; clip-path: inset(-0.1em -1em -0.14em); } .line span { display: inline-block; }
-  .shot { position: absolute; overflow: hidden; background: #fff; box-shadow: 0 40px 110px rgb(0 0 0 / 0.36), 0 0 0 1.5px rgb(0 0 0 / 0.12); }
-  .cam { position: absolute; transform-origin: 0 0; } iframe { display: block; border: 0; }
-  .cursor { position: absolute; left: 0; top: 0; width: 64px; z-index: 9; filter: drop-shadow(0 5px 9px rgb(0 0 0 / 0.38)); }
-  .ring { position: absolute; width: 130px; height: 130px; margin: -65px; border-radius: 50%; border: 7px solid #17181b; z-index: 8; opacity: 0; }
-  .fast { position: absolute; font-weight: 600; font-size: 34px; padding: 8px 22px; border-radius: 99px; opacity: 0; }
-
-  /* The one-at-a-time way: no site in particular. */
-  .list { position: absolute; background: #fbfaf7; border-radius: 34px; overflow: hidden; box-shadow: 0 40px 110px rgb(0 0 0 / 0.45); font: 34px -apple-system, system-ui; color: #1c1b1a; }
-  .item { display: flex; align-items: center; height: 92px; margin: 0 22px; padding: 0 26px; border-radius: 18px; overflow: hidden; white-space: nowrap; }
-  .item.on { background: #ecebe6; } .item b { margin-inline-start: auto; font-weight: 700; letter-spacing: 3px; color: #5d5a56; opacity: 0; } .item.on b { opacity: 1; }
-  .menu, .ask { position: absolute; z-index: 5; background: #fff; border-radius: 24px; box-shadow: 0 24px 70px rgb(0 0 0 / 0.3), 0 0 0 1.5px rgb(0 0 0 / 0.09); font: 34px -apple-system, system-ui; color: #1c1b1a; opacity: 0; transform-origin: 100% 0; }
-  .menu { width: 300px; padding: 14px; } .menu p { padding: 15px 22px; border-radius: 14px; } .menu p.del { color: #c23723; background: #f8e9e5; }
-  .ask { width: 600px; padding: 40px; transform-origin: 50% 50%; } .ask strong { font-weight: 650; font-size: 40px; } .ask div { display: flex; justify-content: flex-end; gap: 18px; margin-top: 46px; }
-  .ask span { padding: 16px 32px; border-radius: 16px; background: #ecebe6; font-weight: 550; } .ask span.del { background: #c93a26; color: #fff; }
+  body { position: relative; overflow: hidden; width: 1920px; height: 1080px; font-family: "Helvetica Neue"; -webkit-font-smoothing: antialiased; }
+  .view { position: absolute; inset: 0; } /* the picture slides under the words at the top */
+  .view.under { mask-image: linear-gradient(rgb(0 0 0 / calc(1 - var(--under))) 190px, #000 244px); }
+  .world { position: absolute; left: 0; top: 0; transform-origin: 0 0; }
+  .window, .card { position: absolute; overflow: hidden; background: #1d1c1e; }
+  iframe { display: block; border: 0; }
+  .words { position: absolute; left: 0; right: 0; text-align: center; font-weight: 500; letter-spacing: -0.03em; white-space: nowrap; }
+  .fast { position: absolute; right: 56px; bottom: 44px; font-size: 26px; font-weight: 500; }
+  .cursor { position: absolute; left: 0; top: 0; width: 46px; filter: drop-shadow(0 4px 7px rgb(0 0 0 / 0.5)); }
+  .ring { position: absolute; width: 76px; height: 76px; margin: -38px; border-radius: 50%; background: rgb(255 255 255 / 0.3); opacity: 0; }
+  .icon { display: block; }
 </style>
 <body><script src="stage.js"></script></body></html>
